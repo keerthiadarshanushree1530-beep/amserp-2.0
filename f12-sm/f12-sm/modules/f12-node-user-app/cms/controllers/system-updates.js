@@ -366,7 +366,7 @@ function getAutoUpdateCapability() {
     mode: 'github-token-required',
     label: 'Cloud Workflow Token Required',
     description:
-      `Set encrypted env var GITHUB_UPDATE_TOKEN (GitHub PAT with Actions read/write on ${GITHUB_OWNER}/${GITHUB_REPO}) in Vercel amserp-backend to enable one-click cloud auto-updates.`,
+      `Set encrypted env var GITHUB_UPDATE_TOKEN (GitHub PAT with Actions read/write on ${GITHUB_OWNER}/${GITHUB_REPO}) in Vercel amserp2-backend to enable one-click cloud auto-updates.`,
   };
 }
 
@@ -717,7 +717,7 @@ exports.applyStackUpdates = async (req, res) => {
     return res.status(RESPONSE_CODES.INVALID_REQUEST).json(
       createErrorResp(
         'AutoUpdateTokenRequired',
-        'Super Admin password verified, but cloud auto-update is not linked yet. Add GITHUB_UPDATE_TOKEN (GitHub PAT with Actions read/write) to Vercel amserp-backend env vars to trigger automatic cloud updates.'
+        'Super Admin password verified, but cloud auto-update is not linked yet. Add GITHUB_UPDATE_TOKEN (GitHub PAT with Actions read/write) to Vercel amserp2-backend env vars to trigger automatic cloud updates.'
       )
     );
   } catch (exception) {

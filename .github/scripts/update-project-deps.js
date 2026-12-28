@@ -69,12 +69,12 @@ function run(cmd, cwd) {
     env: {
       ...process.env,
       CYPRESS_INSTALL_BINARY: '0',
-      BASE_URL: process.env.BASE_URL || 'https://amserp-root-cms.vercel.app/',
-      APIURL: process.env.APIURL || 'https://amserp-backend.vercel.app',
-      USER: process.env.USER || 'https://amserp-user-cms.vercel.app/',
-      UTL: process.env.UTL || 'https://amserp-utl-cms.vercel.app/',
+      BASE_URL: process.env.BASE_URL || 'https://amserp2-root-cms.vercel.app/',
+      APIURL: process.env.APIURL || 'https://amserp2-backend.vercel.app',
+      USER: process.env.USER || 'https://amserp2-user-cms.vercel.app/',
+      UTL: process.env.UTL || 'https://amserp2-utl-cms.vercel.app/',
       SHORT_CODE: process.env.SHORT_CODE || 'local',
-      NEXTAUTH_URL: process.env.NEXTAUTH_URL || 'https://amserp-root-cms.vercel.app',
+      NEXTAUTH_URL: process.env.NEXTAUTH_URL || 'https://amserp2-root-cms.vercel.app',
       NEXTAUTH_SECRET: process.env.NEXTAUTH_SECRET || 'ci-build-verification-secret',
     },
   });

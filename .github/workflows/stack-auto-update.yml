@@ -142,6 +142,7 @@ jobs:
           "
 
       - name: Commit and push verified stack updates
+        id: commit_step
         env:
           TRIGGERED_BY: ${{ github.event.inputs.triggered_by }}
           UPDATE_MODE: ${{ github.event.inputs.mode }}
@@ -155,11 +156,39 @@ jobs:
             amserp-mobile/pubspec.yaml amserp-mobile/pubspec.lock
           if git diff --cached --quiet; then
             echo "No package manifest changes to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git commit -m "chore(deps): auto-update stacks ($UPDATE_MODE) via Super Admin ($TRIGGERED_BY)"
           git pull --rebase origin main || true
           git push origin main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Redeploy Updated Services to Vercel
+        if: steps.commit_step.outputs.changed == 'true'
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: team_REFVAymUiN8pxNBNGcTmiSR5
+          UPDATE_TARGETS: ${{ github.event.inputs.targets }}
+        run: |
+          set -e
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "VERCEL_TOKEN secret not set; skipping direct CLI redeploy."
+            exit 0
+          fi
+          deploy_if_selected() {
+            local key="$1"
+            local dir="$2"
+            local pid="$3"
+            if echo ",$UPDATE_TARGETS," | grep -q ",$key,"; then
+              echo "Redeploying $key ($pid) to Vercel production..."
+              (cd "$dir" && VERCEL_PROJECT_ID="$pid" npx --yes vercel deploy --prod --yes --token "$VERCEL_TOKEN")
+            fi
+          }
+          deploy_if_selected "backend" "f12-sm/f12-sm" "prj_TWujI9Dq0XBLVXR6Y6Lhyd5fTXvo"
+          deploy_if_selected "utlCms" "f12-sm-utilities-cms-sparkit/f12-sm-utilities-cms-sparkit" "prj_7Gq8C9nsqMy31ifXIM7ptpbK2OYy"
+          deploy_if_selected "userCms" "f12-sm-user-cms-sparkit/f12-sm-user-cms-sparkit" "prj_vhL9ZgKFwogro34XIBGWOeY4Yb3V"
+          deploy_if_selected "rootCms" "f12-sm-root-cms-sparkit/f12-sm-root-cms-sparkit" "prj_FSequaK7NpQYXgK3lqj2FuUOTV4D"
 
   build-mobile-ios:
     needs: update-and-build-web-android

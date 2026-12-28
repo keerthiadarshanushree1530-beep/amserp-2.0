@@ -45,7 +45,7 @@
       }
     },
     "rootCms": {
-      "name": "Main CMS Host (amserp-root-cms)",
+      "name": "Main CMS Host (amserp2-root-cms)",
       "path": "f12-sm-root-cms-sparkit/f12-sm-root-cms-sparkit",
       "ecosystem": "npm",
       "dependencies": {
@@ -103,7 +103,7 @@
       }
     },
     "userCms": {
-      "name": "User CMS Remote (amserp-user-cms)",
+      "name": "User CMS Remote (amserp2-user-cms)",
       "path": "f12-sm-user-cms-sparkit/f12-sm-user-cms-sparkit",
       "ecosystem": "npm",
       "dependencies": {
@@ -147,7 +147,7 @@
       }
     },
     "utlCms": {
-      "name": "Utilities CMS Remote (amserp-utl-cms)",
+      "name": "Utilities CMS Remote (amserp2-utl-cms)",
       "path": "f12-sm-utilities-cms-sparkit/f12-sm-utilities-cms-sparkit",
       "ecosystem": "npm",
       "dependencies": {

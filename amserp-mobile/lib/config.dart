@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 class AppConfig {
-  static const String apiBaseUrl = 'https://amserp-backend.vercel.app';
+  static const String apiBaseUrl = 'https://amserp2-backend.vercel.app';
   static const String defaultShortCode = 'local';
-  static const String webAdminUrl = 'https://amserp-root-cms.vercel.app';
+  static const String webAdminUrl = 'https://amserp2-root-cms.vercel.app';
 
   static const Color primary = Color(0xFF039C7F);
   static const Color primaryDark = Color(0xFF02735E);
