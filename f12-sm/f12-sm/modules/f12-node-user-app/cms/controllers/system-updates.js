@@ -9,7 +9,7 @@ const { Logger } = require('../../utils/logger');
 
 const logger = new Logger(process.env.LOG_LEVEL);
 
-const GITHUB_OWNER = process.env.GITHUB_REPO_OWNER || 'keerthiadarshmp2003';
+const GITHUB_OWNER = process.env.GITHUB_REPO_OWNER || 'keerthiadarshanushree1530-beep';
 const GITHUB_REPO = process.env.GITHUB_REPO_NAME || 'amserp-2.0';
 const GITHUB_BRANCH = process.env.GITHUB_REPO_BRANCH || 'main';
 const WORKFLOW_FILE = 'stack-auto-update.yml';
@@ -366,7 +366,7 @@ function getAutoUpdateCapability() {
     mode: 'github-token-required',
     label: 'Cloud Workflow Token Required',
     description:
-      'Set encrypted env var GITHUB_UPDATE_TOKEN (GitHub PAT with Actions read/write on keerthiadarshmp2003/amserp-2.0) in Vercel amserp-backend to enable one-click cloud auto-updates.',
+      `Set encrypted env var GITHUB_UPDATE_TOKEN (GitHub PAT with Actions read/write on ${GITHUB_OWNER}/${GITHUB_REPO}) in Vercel amserp-backend to enable one-click cloud auto-updates.`,
   };
 }
 
