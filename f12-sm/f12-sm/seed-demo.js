@@ -7,6 +7,16 @@ const crypto = require('crypto');
  */
 async function seedDemoData(db) {
   const now = new Date();
+  const seedTodayStr = now.toISOString().split('T')[0];
+  const [hasOrg, hasSuperAdmin, hasTodayAttendance] = await Promise.all([
+    db.collection('organizations').findOne({ shortCode: 'local', deletedDate: null }, { projection: { _id: 1 } }),
+    db.collection('users').findOne({ id: '22222222-2222-4222-8222-222222222222', deletedDate: null }, { projection: { _id: 1 } }),
+    db.collection('attendances').findOne({ dateVal: seedTodayStr, deletedDate: null }, { projection: { _id: 1 } }),
+  ]);
+  if (hasOrg && hasSuperAdmin && hasTodayAttendance) {
+    return;
+  }
+
   const passwordHash = bcrypt.hashSync('LocalTest123', bcrypt.genSaltSync(10));
 
   // 1. Seed clearly identifiable Local Demo School organization
