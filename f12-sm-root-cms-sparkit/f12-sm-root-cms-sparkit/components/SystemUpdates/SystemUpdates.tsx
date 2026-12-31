@@ -584,8 +584,8 @@ export default function SystemUpdates() {
                   alignItems={{ xs: "flex-start", md: "center" }}
                   spacing={2}
                 >
-                  <Box sx={{ flex: 1 }}>
-                    <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }}>
+                  <Box sx={{ flex: 1, minWidth: 0, width: "100%" }}>
+                    <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap sx={{ mb: 0.5 }}>
                       <Security sx={{ color: "#4F46E5", fontSize: 20 }} />
                       <Typography variant="subtitle1" sx={{ fontWeight: 800, color: "#0F172A" }}>
                         Website &amp; Mobile Auto-Update Configuration
@@ -596,7 +596,7 @@ export default function SystemUpdates() {
                         color={data.autoUpdateCapability.supported ? "success" : "warning"}
                       />
                     </Stack>
-                    <Typography variant="body2" sx={{ mb: 1.5, color: "#334155", fontWeight: 500 }}>
+                    <Typography variant="body2" sx={{ mb: 1.5, color: "#334155", fontWeight: 500, wordBreak: "break-word" }}>
                       {data.autoUpdateCapability.description}
                     </Typography>
 
