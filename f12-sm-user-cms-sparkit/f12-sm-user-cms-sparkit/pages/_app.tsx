@@ -83,7 +83,7 @@ function ComponentWrapper({
       <Component {...pageProps} />
       <ToastContainer
         position="bottom-center"
-        theme="dark"
+        theme="light"
         autoClose={4000}
         hideProgressBar={false}
         newestOnTop

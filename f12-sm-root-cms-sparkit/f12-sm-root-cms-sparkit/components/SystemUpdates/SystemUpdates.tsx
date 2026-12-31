@@ -366,12 +366,12 @@ export default function SystemUpdates() {
         sx={{ mb: 2.5 }}
       >
         <Box>
-          <Typography variant="h5" sx={{ fontWeight: 700, color: "#F8FAFC" }}>
-            Platform Stack Monitor & Auto-Updater
+          <Typography variant="h5" sx={{ fontWeight: 800, color: "#0F172A" }}>
+            Platform Stack Monitor &amp; Auto-Updater
           </Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{ color: "#334155", fontWeight: 500 }}>
             Super Admin security console to inspect outdated technologies across
-            Backend, Web CMS modules, and Mobile App (Android APK & iOS), and authorize verified full-system updates.
+            Backend, Web CMS modules, and Mobile App (Android APK &amp; iOS), and authorize verified full-system updates.
           </Typography>
         </Box>
         <Stack direction="row" spacing={1.5} sx={{ flexShrink: 0 }}>
@@ -380,7 +380,13 @@ export default function SystemUpdates() {
             startIcon={loading ? <CircularProgress size={16} /> : <Refresh />}
             onClick={refreshStatus}
             disabled={loading}
-            sx={{ borderColor: "rgba(129, 140, 248, 0.5)", color: "#A5B4FC", whiteSpace: "nowrap" }}
+            sx={{
+              borderColor: "rgba(79, 70, 229, 0.45)",
+              color: "#312E81",
+              background: "linear-gradient(135deg, #EEF2FF, #F5F3FF)",
+              fontWeight: 700,
+              whiteSpace: "nowrap",
+            }}
           >
             Re-Scan Stacks
           </Button>
@@ -390,12 +396,14 @@ export default function SystemUpdates() {
             onClick={handleOpenConfirm}
             disabled={loading || !data}
             sx={{
-              background: "linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)",
-              "&:hover": { background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%)" },
+              background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #C026D3 100%)",
+              color: "#FFFFFF",
+              fontWeight: 700,
+              "&:hover": { background: "linear-gradient(135deg, #4338CA 0%, #6D28D9 55%, #A21CAF 100%)" },
               whiteSpace: "nowrap",
             }}
           >
-            Auto-Update Entire Website & App
+            Auto-Update Entire Website &amp; App
           </Button>
         </Stack>
       </Stack>
@@ -408,8 +416,8 @@ export default function SystemUpdates() {
 
       {loading && !data ? (
         <Card sx={{ p: 6, textAlign: "center" }}>
-          <CircularProgress sx={{ color: "#818CF8", mb: 2 }} />
-          <Typography variant="body1">
+          <CircularProgress sx={{ color: "#4F46E5", mb: 2 }} />
+          <Typography variant="body1" sx={{ color: "#0F172A", fontWeight: 600 }}>
             Checking live npm, pub.dev, and Node.js LTS registries across all stacks...
           </Typography>
         </Card>
@@ -420,8 +428,8 @@ export default function SystemUpdates() {
               <Card
                 sx={{
                   mb: 2.5,
-                  border: "1px solid rgba(129, 140, 248, 0.45)",
-                  background: "linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(6, 182, 212, 0.10))",
+                  border: "1px solid rgba(79, 70, 229, 0.38)",
+                  background: "linear-gradient(135deg, #EEF2FF 0%, #ECFEFF 100%)",
                 }}
               >
                 <CardContent>
@@ -433,10 +441,10 @@ export default function SystemUpdates() {
                     sx={{ mb: 1 }}
                   >
                     <Box>
-                      <Typography variant="subtitle1" sx={{ fontWeight: 700, color: "#A5B4FC" }}>
+                      <Typography variant="subtitle1" sx={{ fontWeight: 800, color: "#312E81" }}>
                         Real-Time Cloud Auto-Update Running...
                       </Typography>
-                      <Typography variant="body2" color="text.secondary">
+                      <Typography variant="body2" sx={{ color: "#334155", fontWeight: 500 }}>
                         {activeRun
                           ? `GitHub Actions Run #${activeRun.id} (${activeRun.status}) — upgrading packages, building Web & Mobile APK/iOS, and redeploying Vercel. Auto-refreshing every 5s.`
                           : "Dispatching workflow to GitHub Actions... Auto-refreshing every 5s."}
@@ -450,7 +458,7 @@ export default function SystemUpdates() {
                         target="_blank"
                         rel="noreferrer"
                         endIcon={<OpenInNew fontSize="small" />}
-                        sx={{ borderColor: "rgba(129, 140, 248, 0.5)", color: "#A5B4FC" }}
+                        sx={{ borderColor: "#4F46E5", color: "#312E81", fontWeight: 700 }}
                       >
                         Live Build Log
                       </Button>
@@ -459,9 +467,9 @@ export default function SystemUpdates() {
                   <LinearProgress
                     sx={{
                       borderRadius: 2,
-                      backgroundColor: "rgba(255,255,255,0.08)",
+                      backgroundColor: "rgba(99, 102, 241, 0.16)",
                       "& .MuiLinearProgress-bar": {
-                        background: "linear-gradient(90deg, #6366F1, #EC4899)",
+                        background: "linear-gradient(90deg, #4F46E5, #DB2777)",
                       },
                     }}
                   />
@@ -494,64 +502,64 @@ export default function SystemUpdates() {
             {/* Summary KPI Cards */}
             <Grid container spacing={2} sx={{ mb: 2.5 }}>
               <Grid item xs={6} md={3}>
-                <Card>
+                <Card sx={{ background: "linear-gradient(145deg, #FFFBEB 0%, #FEF3C7 35%, #FFFFFF 100%) !important", borderColor: "rgba(245, 158, 11, 0.3) !important" }}>
                   <CardContent>
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography variant="caption" sx={{ color: "#334155", fontWeight: 700 }}>
                       Outdated Packages
                     </Typography>
                     <Typography
                       variant="h4"
                       className="tabular-nums"
-                      sx={{ fontWeight: 700, color: data.summary.outdatedCount > 0 ? "#FBBF24" : "#34D399" }}
+                      sx={{ fontWeight: 800, color: data.summary.outdatedCount > 0 ? "#B45309" : "#047857" }}
                     >
                       {data.summary.outdatedCount}
                     </Typography>
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography variant="caption" sx={{ color: "#475569", fontWeight: 500 }}>
                       out of {data.summary.totalChecked} tracked
                     </Typography>
                   </CardContent>
                 </Card>
               </Grid>
               <Grid item xs={6} md={3}>
-                <Card>
+                <Card sx={{ background: "linear-gradient(145deg, #ECFEFF 0%, #CFFAFE 35%, #FFFFFF 100%) !important", borderColor: "rgba(6, 182, 212, 0.3) !important" }}>
                   <CardContent>
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography variant="caption" sx={{ color: "#334155", fontWeight: 700 }}>
                       Safe Auto-Updates
                     </Typography>
-                    <Typography variant="h4" className="tabular-nums" sx={{ fontWeight: 700, color: "#38BDF8" }}>
+                    <Typography variant="h4" className="tabular-nums" sx={{ fontWeight: 800, color: "#0369A1" }}>
                       {data.summary.safeUpdateCount}
                     </Typography>
-                    <Typography variant="caption" color="text.secondary">
-                      Patch & minor releases
+                    <Typography variant="caption" sx={{ color: "#475569", fontWeight: 500 }}>
+                      Patch &amp; minor releases
                     </Typography>
                   </CardContent>
                 </Card>
               </Grid>
               <Grid item xs={6} md={3}>
-                <Card>
+                <Card sx={{ background: "linear-gradient(145deg, #FFF1F2 0%, #FFE4E6 35%, #FFFFFF 100%) !important", borderColor: "rgba(244, 63, 94, 0.3) !important" }}>
                   <CardContent>
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography variant="caption" sx={{ color: "#334155", fontWeight: 700 }}>
                       Major Upgrades
                     </Typography>
-                    <Typography variant="h4" className="tabular-nums" sx={{ fontWeight: 700, color: "#FB7185" }}>
+                    <Typography variant="h4" className="tabular-nums" sx={{ fontWeight: 800, color: "#BE123C" }}>
                       {data.summary.majorUpdateCount}
                     </Typography>
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography variant="caption" sx={{ color: "#475569", fontWeight: 500 }}>
                       May contain breaking changes
                     </Typography>
                   </CardContent>
                 </Card>
               </Grid>
               <Grid item xs={6} md={3}>
-                <Card>
+                <Card sx={{ background: "linear-gradient(145deg, #ECFDF5 0%, #D1FAE5 35%, #FFFFFF 100%) !important", borderColor: "rgba(16, 185, 129, 0.3) !important" }}>
                   <CardContent>
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography variant="caption" sx={{ color: "#334155", fontWeight: 700 }}>
                       Up to Date
                     </Typography>
-                    <Typography variant="h4" className="tabular-nums" sx={{ fontWeight: 700, color: "#34D399" }}>
+                    <Typography variant="h4" className="tabular-nums" sx={{ fontWeight: 800, color: "#047857" }}>
                       {data.summary.upToDateCount}
                     </Typography>
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography variant="caption" sx={{ color: "#475569", fontWeight: 500 }}>
                       Checked {new Date(data.checkedAt).toLocaleTimeString()}
                     </Typography>
                   </CardContent>
@@ -570,9 +578,9 @@ export default function SystemUpdates() {
                 >
                   <Box sx={{ flex: 1 }}>
                     <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 0.5 }}>
-                      <Security sx={{ color: "#818CF8", fontSize: 20 }} />
-                      <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
-                        Website & Mobile Auto-Update Configuration
+                      <Security sx={{ color: "#4F46E5", fontSize: 20 }} />
+                      <Typography variant="subtitle1" sx={{ fontWeight: 800, color: "#0F172A" }}>
+                        Website &amp; Mobile Auto-Update Configuration
                       </Typography>
                       <Chip
                         size="small"
@@ -580,7 +588,7 @@ export default function SystemUpdates() {
                         color={data.autoUpdateCapability.supported ? "success" : "warning"}
                       />
                     </Stack>
-                    <Typography variant="body2" color="text.secondary" sx={{ mb: 1.5 }}>
+                    <Typography variant="body2" sx={{ mb: 1.5, color: "#334155", fontWeight: 500 }}>
                       {data.autoUpdateCapability.description}
                     </Typography>
 
@@ -593,11 +601,13 @@ export default function SystemUpdates() {
                         value="safe"
                         control={<Radio size="small" />}
                         label="Safe Updates Only (Patch & Minor — Recommended)"
+                        sx={{ color: "#0F172A" }}
                       />
                       <FormControlLabel
                         value="all"
                         control={<Radio size="small" />}
                         label="Full Upgrade (Includes Major Versions)"
+                        sx={{ color: "#0F172A" }}
                       />
                     </RadioGroup>
 
@@ -619,6 +629,7 @@ export default function SystemUpdates() {
                             />
                           }
                           label={target.label}
+                          sx={{ color: "#1E293B" }}
                         />
                       ))}
                     </Stack>
@@ -630,12 +641,14 @@ export default function SystemUpdates() {
                     startIcon={<LockOutlined />}
                     onClick={handleOpenConfirm}
                     sx={{
-                      background: "linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)",
-                      "&:hover": { background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%)" },
+                      background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #C026D3 100%)",
+                      color: "#FFFFFF",
+                      fontWeight: 700,
+                      "&:hover": { background: "linear-gradient(135deg, #4338CA 0%, #6D28D9 55%, #A21CAF 100%)" },
                       whiteSpace: "nowrap",
                     }}
                   >
-                    Password & Update System
+                    Password &amp; Update System
                   </Button>
                 </Stack>
               </CardContent>
@@ -653,7 +666,7 @@ export default function SystemUpdates() {
                 placeholder="Filter package or project..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                sx={{ minWidth: 260, backgroundColor: "rgba(255,255,255,0.04)", borderRadius: 2 }}
+                sx={{ minWidth: 260, backgroundColor: "#FFFFFF", borderRadius: 2 }}
               />
               <FormControlLabel
                 control={
@@ -663,6 +676,7 @@ export default function SystemUpdates() {
                   />
                 }
                 label="Show outdated packages only"
+                sx={{ color: "#0F172A", fontWeight: 600 }}
               />
             </Stack>
 
@@ -717,7 +731,7 @@ export default function SystemUpdates() {
                         <TableContainer>
                           <Table size="small">
                             <TableHead>
-                              <TableRow sx={{ backgroundColor: "rgba(255, 255, 255, 0.04)" }}>
+                              <TableRow>
                                 <TableCell sx={{ fontWeight: 700 }}>Stack / Package</TableCell>
                                 <TableCell sx={{ fontWeight: 700 }}>Current Version</TableCell>
                                 <TableCell sx={{ fontWeight: 700 }}>Latest Stable</TableCell>
@@ -732,17 +746,17 @@ export default function SystemUpdates() {
                                 const chip = statusChipProps(item.status);
                                 return (
                                   <TableRow key={`${proj.id}-${item.name}`}>
-                                    <TableCell sx={{ fontFamily: "monospace", fontWeight: 600 }}>
+                                    <TableCell sx={{ fontFamily: "monospace", fontWeight: 700, color: "#0F172A" }}>
                                       {item.name}
                                     </TableCell>
-                                    <TableCell sx={{ fontFamily: "monospace" }}>
+                                    <TableCell sx={{ fontFamily: "monospace", color: "#334155" }}>
                                       {item.current}
                                     </TableCell>
                                     <TableCell
                                       sx={{
                                         fontFamily: "monospace",
-                                        fontWeight: item.outdated ? 700 : 400,
-                                        color: item.outdated ? "#FBBF24" : "inherit",
+                                        fontWeight: item.outdated ? 700 : 500,
+                                        color: item.outdated ? "#B45309" : "#047857",
                                       }}
                                     >
                                       {item.latest}
@@ -870,7 +884,7 @@ export default function SystemUpdates() {
                 ) : (
                   <Table size="small">
                     <TableHead>
-                      <TableRow sx={{ backgroundColor: "rgba(255, 255, 255, 0.04)" }}>
+                      <TableRow>
                         <TableCell>Timestamp</TableCell>
                         <TableCell>Status</TableCell>
                         <TableCell>Mode</TableCell>
@@ -969,8 +983,10 @@ export default function SystemUpdates() {
               disabled={applying}
               startIcon={applying ? <CircularProgress size={16} color="inherit" /> : <LockOutlined />}
               sx={{
-                background: "linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)",
-                "&:hover": { background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%)" },
+                background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #C026D3 100%)",
+                color: "#FFFFFF",
+                fontWeight: 700,
+                "&:hover": { background: "linear-gradient(135deg, #4338CA 0%, #6D28D9 55%, #A21CAF 100%)" },
               }}
             >
               {applying ? "Verifying & Updating..." : "Verify Password & Start Update"}

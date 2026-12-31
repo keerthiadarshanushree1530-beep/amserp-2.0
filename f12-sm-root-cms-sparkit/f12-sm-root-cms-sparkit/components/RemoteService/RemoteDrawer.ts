@@ -9,8 +9,8 @@ function DrawerSkeleton() {
       style: {
         minHeight: "100vh",
         display: "flex",
-        background: "#070913",
-        color: "#F1F5F9",
+        background: "#FFFFFF",
+        color: "#0F172A",
       },
     },
     React.createElement(
@@ -19,8 +19,9 @@ function DrawerSkeleton() {
         className: "hidden sm:block",
         style: {
           width: 248,
-          borderRight: "1px solid rgba(255,255,255,0.08)",
-          background: "rgba(13, 17, 34, 0.92)",
+          borderRight: "1px solid rgba(99, 102, 241, 0.25)",
+          background:
+            "linear-gradient(175deg, #312E81 0%, #4338CA 45%, #6D28D9 82%, #7E22CE 100%)",
           padding: 16,
         },
       },

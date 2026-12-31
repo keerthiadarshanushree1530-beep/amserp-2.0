@@ -29,37 +29,37 @@ export default function DashboardAcademic({
         flexDirection: "column",
         justifyContent: "space-between",
         animationDelay: "360ms",
+        background: "linear-gradient(145deg, #FFFFFF 0%, #F5F3FF 52%, #FCE7F3 100%)",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <span
             style={{
-              width: 28,
-              height: 28,
-              borderRadius: 8,
-              background: "rgba(139, 92, 246, 0.2)",
-              border: "1px solid rgba(167, 139, 250, 0.35)",
+              width: 30,
+              height: 30,
+              borderRadius: 9,
+              background: "linear-gradient(135deg, #7C3AED, #6366F1)",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#A78BFA",
+              color: "#FFFFFF",
             }}
           >
             <EventNote sx={{ fontSize: 16 }} />
           </span>
-          <span style={{ fontSize: 14, fontWeight: 700, color: "#F8FAFC" }}>
+          <span style={{ fontSize: 14.5, fontWeight: 800, color: "#0F172A" }}>
             Academic Core
           </span>
         </div>
         <span
           style={{
             fontSize: 10.5,
-            fontWeight: 600,
-            padding: "2px 8px",
+            fontWeight: 700,
+            padding: "2px 9px",
             borderRadius: 999,
-            background: "rgba(99, 102, 241, 0.16)",
-            color: "#A5B4FC",
+            background: "linear-gradient(135deg, #E0E7FF, #EDE9FE)",
+            color: "#312E81",
           }}
         >
           Active
@@ -67,10 +67,10 @@ export default function DashboardAcademic({
       </div>
 
       <div style={{ margin: "12px 0" }}>
-        <div style={{ fontSize: 22, fontWeight: 700, color: "#F8FAFC", letterSpacing: "-0.02em" }}>
+        <div style={{ fontSize: 22, fontWeight: 800, color: "#0F172A", letterSpacing: "-0.02em" }}>
           {academic?.n ?? "--"}
         </div>
-        <div style={{ fontSize: 12, color: "#94A3B8", marginTop: 4 }}>
+        <div style={{ fontSize: 12.5, color: "#334155", fontWeight: 500, marginTop: 4 }}>
           {academic?.n ? moment(academic?.s).format("DD MMM YYYY") : "--"} —{" "}
           {academic?.n ? moment(academic?.e).format("DD MMM YYYY") : "--"}
         </div>
@@ -82,8 +82,8 @@ export default function DashboardAcademic({
           style={{
             padding: "10px 12px",
             borderRadius: 12,
-            background: "rgba(255, 255, 255, 0.04)",
-            border: "1px solid rgba(129, 140, 248, 0.25)",
+            background: "linear-gradient(135deg, #FFFFFF 0%, #EEF2FF 100%)",
+            border: "1px solid rgba(99, 102, 241, 0.28)",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
@@ -91,29 +91,30 @@ export default function DashboardAcademic({
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <VerifiedUser sx={{ fontSize: 16, color: "#34D399" }} />
+            <VerifiedUser sx={{ fontSize: 17, color: "#059669" }} />
             <div>
-              <div style={{ fontSize: 12, fontWeight: 600, color: "#F1F5F9" }}>
+              <div style={{ fontSize: 12.5, fontWeight: 700, color: "#0F172A" }}>
                 Stack Monitor
               </div>
-              <div style={{ fontSize: 11, color: "#94A3B8" }}>
+              <div style={{ fontSize: 11, color: "#334155", fontWeight: 500 }}>
                 {outdatedSummary
                   ? `${outdatedSummary.safeUpdateCount} safe · ${outdatedSummary.outdatedCount} outdated`
                   : "All stacks synced"}
               </div>
             </div>
           </div>
-          <OpenInNew sx={{ fontSize: 15, color: "#818CF8" }} />
+          <OpenInNew sx={{ fontSize: 15, color: "#4F46E5" }} />
         </div>
       ) : (
         <div
           style={{
             padding: "10px 12px",
             borderRadius: 12,
-            background: "rgba(255, 255, 255, 0.035)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            background: "#FFFFFF",
+            border: "1px solid rgba(99, 102, 241, 0.2)",
             fontSize: 12,
-            color: "#94A3B8",
+            fontWeight: 500,
+            color: "#334155",
           }}
         >
           Current term calendar is active for attendance, fee billing &amp; promotions.

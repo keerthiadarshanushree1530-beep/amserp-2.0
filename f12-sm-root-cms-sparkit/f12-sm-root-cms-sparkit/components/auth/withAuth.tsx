@@ -33,7 +33,7 @@ export default function withAuth(
 
     if (authorisationRequired && status === "loading") {
       return (
-        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 14, background: "#FFFFFF" }}>
           <div className="cosmic-bento-skeleton" style={{ height: 120 }} />
           <div className="cosmic-bento-skeleton" style={{ height: 280 }} />
         </div>
@@ -62,10 +62,10 @@ export default function withAuth(
           }}
         >
           <Paper elevation={2} sx={{ maxWidth: 480, width: "100%", p: 4, borderRadius: 3 }}>
-            <Typography variant="h5" fontWeight={700} color="#dc2626" gutterBottom>
+            <Typography variant="h5" fontWeight={700} color="#be123c" gutterBottom>
               Access Restricted
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+            <Typography variant="body2" sx={{ mb: 3, color: "#334155", fontWeight: 500 }}>
               Your account role (<strong>{effectiveRole}</strong>) does not have permission to access{" "}
               <code>{router.pathname}</code>.
               {effectiveRole === "PARENT"
@@ -76,7 +76,10 @@ export default function withAuth(
               <Button
                 variant="contained"
                 onClick={() => router.push("/")}
-                sx={{ bgcolor: "#039c7f", "&:hover": { bgcolor: "#02826a" }, textTransform: "none" }}
+                sx={{
+                  backgroundImage: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%)",
+                  textTransform: "none",
+                }}
               >
                 Go to Home
               </Button>

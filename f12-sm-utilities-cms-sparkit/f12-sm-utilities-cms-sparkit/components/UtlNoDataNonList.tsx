@@ -22,15 +22,15 @@ export default function UtlNoDataNonList({
         alt="No data"
         className="w-40 sm:w-52 mb-5 opacity-85 drop-shadow-[0_10px_30px_rgba(99,102,241,0.3)]"
       />
-      <p className="text-xl sm:text-2xl font-bold text-slate-100 flex items-center mb-2">
+      <p className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center mb-2">
         <span>{title ? title : "There is No Data"}</span>
         {Icon ? (
-          <Icon className="inline-block ml-2 text-indigo-400" />
+          <Icon className="inline-block ml-2 text-indigo-600" />
         ) : (
-          <Folder className="inline-block ml-2 text-indigo-400" />
+          <Folder className="inline-block ml-2 text-indigo-600" />
         )}
       </p>
-      <p className="text-sm text-slate-400 mb-5 max-w-md">
+      <p className="text-sm text-slate-600 mb-5 max-w-md font-medium">
         {description
           ? description
           : "This page currently contains no data. Select a filter or refresh."}
@@ -39,12 +39,12 @@ export default function UtlNoDataNonList({
         <Button
           sx={{
             textTransform: "none",
-            background: "linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)",
+            background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%)",
             color: "#fff",
             px: 2.5,
             py: 1.1,
             borderRadius: "12px",
-            boxShadow: "0 8px 24px -4px rgba(99, 102, 241, 0.55)",
+            boxShadow: "0 8px 24px -4px rgba(79, 70, 229, 0.45)",
           }}
           onClick={handleOpen}
         >

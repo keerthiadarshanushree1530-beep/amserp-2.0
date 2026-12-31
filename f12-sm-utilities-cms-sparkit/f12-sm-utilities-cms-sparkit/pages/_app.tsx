@@ -13,7 +13,7 @@ export default function App({ Component, pageProps }: AppProps) {
       <Component {...pageProps} />
       <ToastContainer
         position="bottom-center"
-        theme="dark"
+        theme="light"
         autoClose={4000}
         hideProgressBar={false}
         newestOnTop

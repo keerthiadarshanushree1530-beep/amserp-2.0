@@ -11,7 +11,7 @@ function LoginSkeleton() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: "#070913",
+        background: "#FFFFFF",
         padding: 20,
       },
     },

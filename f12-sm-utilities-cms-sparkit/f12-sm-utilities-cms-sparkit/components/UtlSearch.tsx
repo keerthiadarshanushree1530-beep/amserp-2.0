@@ -54,7 +54,7 @@ export default function UtlSearch({
         placeholder={`Search ${title ?? ""}`}
         InputProps={{
           disableUnderline: true,
-          sx: { fontSize: "13.5px", fontWeight: 500, color: "#F1F5F9" },
+          sx: { fontSize: "13.5px", fontWeight: 500, color: "#0F172A" },
           endAdornment: (
             <InputAdornment position={"end"}>
               <IconButton onClick={handleSearchClick} size="small" />
@@ -66,7 +66,7 @@ export default function UtlSearch({
         onChange={handleChange}
         onKeyDown={handleKeyDown}
       />
-      <SearchOutlined sx={{ color: "#818CF8", fontSize: 19 }} />
+      <SearchOutlined sx={{ color: "#4F46E5", fontSize: 19 }} />
     </div>
   );
 }

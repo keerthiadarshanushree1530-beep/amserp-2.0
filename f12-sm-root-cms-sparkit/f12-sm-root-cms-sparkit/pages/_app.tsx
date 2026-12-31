@@ -37,14 +37,15 @@ interface PopperComponentProps {
 
 const StyledAutocompletePopper = styled("div")(() => ({
   [`& .${autocompleteClasses.paper}`]: {
-    backgroundColor: "#0F1426",
-    border: "1px solid rgba(129, 140, 248, 0.3)",
-    color: "#F1F5F9",
+    backgroundColor: "#FFFFFF",
+    backgroundImage: "linear-gradient(155deg, #FFFFFF 0%, #F5F7FF 60%, #FAF5FF 100%)",
+    border: "1px solid rgba(99, 102, 241, 0.28)",
+    color: "#0F172A",
     fontSize: 13,
     borderRadius: 14,
     padding: 8,
     marginTop: 8,
-    boxShadow: "0 20px 50px rgba(0, 0, 0, 0.8)",
+    boxShadow: "0 20px 50px -10px rgba(79, 70, 229, 0.24)",
   },
 }));
 
@@ -206,7 +207,7 @@ function ComponentWrapper({
             <>
               <EscalatorWarning
                 sx={{
-                  color: "#818CF8",
+                  color: "#4F46E5",
                   position: "absolute",
                   zIndex: "10",
                   top: "9px",
@@ -252,8 +253,8 @@ function ComponentWrapper({
                         handleGlobalSearch();
                       }}
                     >
-                      <strong className="text-slate-100">{option.name}</strong>
-                      <div className="text-xs text-slate-400">
+                      <strong className="text-slate-900">{option.name}</strong>
+                      <div className="text-xs text-slate-600 font-medium">
                         Adm. No: {option.admission} · Class: {option.class} · Div:{" "}
                         {option.batch ?? "--"}
                       </div>
@@ -272,15 +273,15 @@ function ComponentWrapper({
                     sx={{
                       "& .MuiOutlinedInput-root": {
                         borderRadius: "14px",
-                        backgroundColor: "rgba(15, 20, 38, 0.96)",
-                        color: "#F1F5F9",
+                        backgroundColor: "#FFFFFF",
+                        color: "#0F172A",
                         padding: "6px 10px",
-                        "& fieldset": { borderColor: "rgba(129, 140, 248, 0.45)" },
-                        "&.Mui-focused fieldset": { borderColor: "#818CF8", borderWidth: 2 },
+                        "& fieldset": { borderColor: "rgba(99, 102, 241, 0.38)" },
+                        "&.Mui-focused fieldset": { borderColor: "#4F46E5", borderWidth: 2 },
                       },
                       "& .MuiInputBase-input": {
                         marginLeft: "28px",
-                        color: "#F1F5F9",
+                        color: "#0F172A",
                       },
                     }}
                   />
@@ -294,7 +295,7 @@ function ComponentWrapper({
         <Component {...pageProps} />
         <ToastContainer
           position="bottom-center"
-          theme="dark"
+          theme="light"
           autoClose={4000}
           hideProgressBar={false}
           newestOnTop

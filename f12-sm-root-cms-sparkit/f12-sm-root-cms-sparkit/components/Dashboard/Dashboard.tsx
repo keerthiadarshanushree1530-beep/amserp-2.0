@@ -154,21 +154,21 @@ export default function Dashboard() {
       sub: `${studentTotal} enrolled`,
       url: "/student",
       badge: "Manage",
-      icon: <EscalatorWarning sx={{ fontSize: 16, color: "#818CF8" }} />,
+      icon: <EscalatorWarning sx={{ fontSize: 16, color: "#4F46E5" }} />,
     },
     {
       label: "Attendance Register",
       sub: "Daily roll call",
       url: "/attendance",
       badge: "Today",
-      icon: <ChecklistRtl sx={{ fontSize: 16, color: "#34D399" }} />,
+      icon: <ChecklistRtl sx={{ fontSize: 16, color: "#059669" }} />,
     },
     {
       label: "Fee Collection",
       sub: "Invoices & dues",
       url: "/fee/collection",
       badge: "Finance",
-      icon: <Payment sx={{ fontSize: 16, color: "#F472B6" }} />,
+      icon: <Payment sx={{ fontSize: 16, color: "#DB2777" }} />,
     },
     ...(isSuperAdmin
       ? [
@@ -177,7 +177,7 @@ export default function Dashboard() {
             sub: "Tenant branches",
             url: "/school",
             badge: "Active",
-            icon: <School sx={{ fontSize: 16, color: "#22D3EE" }} />,
+            icon: <School sx={{ fontSize: 16, color: "#0891B2" }} />,
           },
         ]
       : []),
@@ -192,9 +192,10 @@ export default function Dashboard() {
             mb: 2,
             alignItems: "center",
             background:
-              "linear-gradient(90deg, rgba(245, 158, 11, 0.14) 0%, rgba(99, 102, 241, 0.12) 100%)",
-            border: "1px solid rgba(251, 191, 36, 0.35)",
-            color: "#FDE68A",
+              "linear-gradient(90deg, #FFFBEB 0%, #EEF2FF 100%)",
+            border: "1px solid rgba(217, 119, 6, 0.38)",
+            color: "#78350F",
+            fontWeight: 600,
           }}
           action={
             <Button
@@ -202,8 +203,9 @@ export default function Dashboard() {
               variant="contained"
               onClick={() => router.push("/system-updates")}
               sx={{
-                background: "linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)",
+                background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%)",
                 color: "#fff",
+                whiteSpace: "nowrap",
               }}
             >
               Review &amp; Auto-Update
@@ -258,14 +260,15 @@ export default function Dashboard() {
                     flexDirection: "column",
                     justifyContent: "space-between",
                     animationDelay: "300ms",
+                    background: "linear-gradient(145deg, #FFFFFF 0%, #EEF2FF 55%, #FAF5FF 100%)",
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
                     <div>
-                      <h3 style={{ margin: 0, fontSize: 14.5, fontWeight: 700, color: "#F8FAFC" }}>
+                      <h3 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: "#0F172A" }}>
                         Quick Modules
                       </h3>
-                      <p style={{ margin: "2px 0 0 0", fontSize: 11.5, color: "#94A3B8" }}>
+                      <p style={{ margin: "2px 0 0 0", fontSize: 12, color: "#334155", fontWeight: 500 }}>
                         Direct operational shortcuts
                       </p>
                     </div>
@@ -275,9 +278,9 @@ export default function Dashboard() {
                       style={{
                         background: "transparent",
                         border: "none",
-                        color: "#A5B4FC",
+                        color: "#4338CA",
                         fontSize: 12,
-                        fontWeight: 600,
+                        fontWeight: 700,
                         cursor: "pointer",
                         display: "inline-flex",
                         alignItems: "center",
@@ -299,18 +302,18 @@ export default function Dashboard() {
                           justifyContent: "space-between",
                           padding: "8px 11px",
                           borderRadius: 11,
-                          background: "rgba(255, 255, 255, 0.03)",
-                          border: "1px solid rgba(255, 255, 255, 0.06)",
+                          background: "#FFFFFF",
+                          border: "1px solid rgba(99, 102, 241, 0.18)",
                           cursor: "pointer",
                         }}
                       >
                         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                           <span
                             style={{
-                              width: 28,
-                              height: 28,
+                              width: 30,
+                              height: 30,
                               borderRadius: 8,
-                              background: "rgba(255,255,255,0.05)",
+                              background: "linear-gradient(135deg, #EEF2FF, #F5F3FF)",
                               display: "inline-flex",
                               alignItems: "center",
                               justifyContent: "center",
@@ -319,20 +322,20 @@ export default function Dashboard() {
                             {act.icon}
                           </span>
                           <div>
-                            <div style={{ fontSize: 12.5, fontWeight: 600, color: "#F1F5F9" }}>
+                            <div style={{ fontSize: 12.5, fontWeight: 700, color: "#0F172A" }}>
                               {act.label}
                             </div>
-                            <div style={{ fontSize: 11, color: "#64748B" }}>{act.sub}</div>
+                            <div style={{ fontSize: 11, color: "#475569", fontWeight: 500 }}>{act.sub}</div>
                           </div>
                         </div>
                         <span
                           style={{
                             fontSize: 10.5,
-                            fontWeight: 600,
+                            fontWeight: 700,
                             padding: "2px 9px",
                             borderRadius: 999,
-                            background: "rgba(99, 102, 241, 0.16)",
-                            color: "#A5B4FC",
+                            background: "linear-gradient(135deg, #E0E7FF, #EDE9FE)",
+                            color: "#312E81",
                           }}
                         >
                           {act.badge}
@@ -355,13 +358,14 @@ export default function Dashboard() {
                   flexDirection: "column",
                   justifyContent: "space-between",
                   animationDelay: "330ms",
+                  background: "linear-gradient(145deg, #FFFFFF 0%, #FDF2F8 45%, #EEF2FF 100%)",
                 }}
               >
                 <div style={{ marginBottom: 12 }}>
-                  <h3 style={{ margin: 0, fontSize: 14.5, fontWeight: 700, color: "#F8FAFC" }}>
+                  <h3 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: "#0F172A" }}>
                     Campus Breakdown
                   </h3>
-                  <p style={{ margin: "2px 0 0 0", fontSize: 11.5, color: "#94A3B8" }}>
+                  <p style={{ margin: "2px 0 0 0", fontSize: 12, color: "#334155", fontWeight: 500 }}>
                     Active headcount &amp; structure share
                   </p>
                 </div>
@@ -377,19 +381,19 @@ export default function Dashboard() {
                           marginBottom: 5,
                         }}
                       >
-                        <span style={{ color: "#CBD5E1", fontWeight: 500 }}>
+                        <span style={{ color: "#1E293B", fontWeight: 600 }}>
                           {row.label}
                         </span>
-                        <span className="tabular-nums" style={{ color: "#F8FAFC", fontWeight: 600 }}>
-                          {row.value} <span style={{ color: "#64748B", fontWeight: 400 }}>({row.pct}%)</span>
+                        <span className="tabular-nums" style={{ color: "#0F172A", fontWeight: 700 }}>
+                          {row.value} <span style={{ color: "#475569", fontWeight: 500 }}>({row.pct}%)</span>
                         </span>
                       </div>
                       <div
                         style={{
                           width: "100%",
-                          height: 6,
+                          height: 7,
                           borderRadius: 999,
-                          background: "rgba(255, 255, 255, 0.06)",
+                          background: "rgba(99, 102, 241, 0.14)",
                           overflow: "hidden",
                         }}
                       >

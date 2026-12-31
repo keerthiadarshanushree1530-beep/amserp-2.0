@@ -86,9 +86,8 @@ export default function Login({
         alignItems: "center",
         justifyContent: "center",
         padding: "24px 16px",
-        backgroundColor: "#070913",
-        backgroundImage:
-          "radial-gradient(ellipse 65% 55% at 32% 24%, rgba(79,70,229,0.28) 0%, transparent 65%), radial-gradient(ellipse 52% 48% at 82% 22%, rgba(6,182,212,0.2) 0%, transparent 62%), radial-gradient(ellipse 55% 50% at 62% 85%, rgba(236,72,153,0.22) 0%, transparent 70%)",
+        backgroundColor: "#FFFFFF",
+        backgroundImage: "none",
       }}
     >
       <div
@@ -100,14 +99,13 @@ export default function Login({
           borderRadius: 24,
           overflow: "hidden",
           background:
-            "linear-gradient(145deg, rgba(18, 24, 44, 0.88) 0%, rgba(10, 14, 28, 0.86) 100%)",
-          backdropFilter: "blur(12px)",
-          border: "1px solid rgba(255, 255, 255, 0.1)",
+            "linear-gradient(145deg, #FFFFFF 0%, #F5F7FF 56%, #FAF5FF 100%)",
+          border: "1px solid rgba(99, 102, 241, 0.24)",
           boxShadow:
-            "inset 0 1px 0 rgba(255,255,255,0.1), 0 32px 80px -20px rgba(0,0,0,0.85)",
+            "0 28px 70px -18px rgba(79, 70, 229, 0.24), 0 6px 20px rgba(15, 23, 42, 0.06)",
         }}
       >
-        {/* Left Cosmic Visual Panel */}
+        {/* Left Gradient Visual Panel */}
         <div
           className="hidden sm:flex"
           style={{
@@ -117,8 +115,8 @@ export default function Login({
             justifyContent: "space-between",
             padding: 36,
             background:
-              "linear-gradient(160deg, rgba(67, 56, 202, 0.45) 0%, rgba(15, 23, 42, 0.85) 60%, rgba(190, 24, 93, 0.35) 100%)",
-            borderRight: "1px solid rgba(255, 255, 255, 0.08)",
+              "linear-gradient(160deg, #312E81 0%, #4F46E5 50%, #7C3AED 82%, #DB2777 100%)",
+            borderRight: "1px solid rgba(99, 102, 241, 0.2)",
           }}
         >
           <img
@@ -130,7 +128,7 @@ export default function Login({
               width: "100%",
               height: "100%",
               objectFit: "cover",
-              opacity: 0.28,
+              opacity: 0.2,
               mixBlendMode: "luminosity",
             }}
           />
@@ -140,27 +138,28 @@ export default function Login({
                 width: 38,
                 height: 38,
                 borderRadius: 11,
-                background: "linear-gradient(135deg, #6366F1 0%, #8B5CF6 60%, #EC4899 100%)",
+                background: "linear-gradient(135deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.14) 100%)",
+                border: "1px solid rgba(255,255,255,0.4)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                boxShadow: "0 8px 24px -4px rgba(99, 102, 241, 0.7)",
+                boxShadow: "0 8px 24px -4px rgba(15, 23, 42, 0.35)",
               }}
             >
               <AutoAwesome sx={{ fontSize: 20, color: "#fff" }} />
             </div>
-            <span style={{ color: "#F8FAFC", fontWeight: 700, fontSize: 18, letterSpacing: "-0.02em" }}>
+            <span style={{ color: "#FFFFFF", fontWeight: 700, fontSize: 18, letterSpacing: "-0.02em" }}>
               Spark-It SM
             </span>
             <span
               style={{
                 fontSize: 11,
-                fontWeight: 600,
+                fontWeight: 700,
                 padding: "2px 8px",
                 borderRadius: 999,
-                background: "rgba(255,255,255,0.1)",
-                border: "1px solid rgba(255,255,255,0.16)",
-                color: "#E2E8F0",
+                background: "rgba(255,255,255,0.2)",
+                border: "1px solid rgba(255,255,255,0.34)",
+                color: "#FFFFFF",
               }}
             >
               2027 OS
@@ -173,18 +172,18 @@ export default function Login({
               zIndex: 1,
               padding: 22,
               borderRadius: 18,
-              background: "rgba(10, 14, 28, 0.62)",
-              backdropFilter: "blur(18px)",
-              border: "1px solid rgba(255, 255, 255, 0.1)",
+              background: "rgba(15, 23, 42, 0.42)",
+              backdropFilter: "blur(12px)",
+              border: "1px solid rgba(255, 255, 255, 0.28)",
             }}
           >
-            <p style={{ margin: "0 0 6px 0", fontSize: 12, fontWeight: 600, color: "#A5B4FC", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+            <p style={{ margin: "0 0 6px 0", fontSize: 12, fontWeight: 700, color: "#E0E7FF", letterSpacing: "0.06em", textTransform: "uppercase" }}>
               School Command Workspace
             </p>
-            <h2 style={{ margin: "0 0 8px 0", fontSize: 22, fontWeight: 700, color: "#F8FAFC", lineHeight: 1.3 }}>
+            <h2 style={{ margin: "0 0 8px 0", fontSize: 22, fontWeight: 700, color: "#FFFFFF", lineHeight: 1.3 }}>
               Unified Admissions, Attendance, Academics &amp; Fees
             </h2>
-            <p style={{ margin: 0, fontSize: 13, color: "#94A3B8", lineHeight: 1.55 }}>
+            <p style={{ margin: 0, fontSize: 13, color: "#F1F5F9", lineHeight: 1.55 }}>
               Real-time analytics for Super Admins, School Admins, and Faculty with automated cloud stack monitoring.
             </p>
           </div>
@@ -198,6 +197,7 @@ export default function Login({
             flexDirection: "column",
             justifyContent: "center",
             padding: "40px 36px",
+            background: "linear-gradient(160deg, #FFFFFF 0%, #F8FAFF 65%, #FAF5FF 100%)",
           }}
         >
           <div style={{ maxWidth: 360, width: "100%", margin: "0 auto" }}>
@@ -206,18 +206,18 @@ export default function Login({
                 style={{
                   display: "inline-block",
                   fontSize: 12,
-                  fontWeight: 600,
-                  color: "#A5B4FC",
+                  fontWeight: 700,
+                  color: "#4338CA",
                   marginBottom: 8,
                   letterSpacing: "0.04em",
                 }}
               >
                 AMSERP 2.0 PORTAL
               </span>
-              <h1 style={{ margin: "0 0 6px 0", fontSize: 26, fontWeight: 700, color: "#F8FAFC", letterSpacing: "-0.02em" }}>
+              <h1 style={{ margin: "0 0 6px 0", fontSize: 26, fontWeight: 800, color: "#0F172A", letterSpacing: "-0.02em" }}>
                 Welcome Back
               </h1>
-              <p style={{ margin: 0, fontSize: 14, color: "#94A3B8" }}>
+              <p style={{ margin: 0, fontSize: 14, color: "#334155", fontWeight: 500 }}>
                 Please login to your account
               </p>
             </div>
@@ -225,7 +225,7 @@ export default function Login({
             <form onSubmit={onSubmit}>
               <Grid container spacing={2.2}>
                 <Grid xs={12} item>
-                  <label style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#CBD5E1", marginBottom: 6 }}>
+                  <label style={{ display: "block", fontSize: 12.5, fontWeight: 700, color: "#1E293B", marginBottom: 6 }}>
                     Mobile Number
                   </label>
                   <Controller
@@ -257,7 +257,7 @@ export default function Login({
                           specialLabel=""
                         />
                         {fieldErr && (
-                          <span style={{ color: "#FB7185", fontSize: "12px", marginTop: 4, display: "block" }}>
+                          <span style={{ color: "#BE123C", fontSize: "12px", fontWeight: 600, marginTop: 4, display: "block" }}>
                             Phone Number is required
                           </span>
                         )}
@@ -267,7 +267,7 @@ export default function Login({
                 </Grid>
 
                 <Grid xs={12} item>
-                  <label style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#CBD5E1", marginBottom: 6 }}>
+                  <label style={{ display: "block", fontSize: 12.5, fontWeight: 700, color: "#1E293B", marginBottom: 6 }}>
                     Password
                   </label>
                   <Controller
@@ -289,12 +289,16 @@ export default function Login({
                         sx={{
                           "& .MuiOutlinedInput-root": {
                             borderRadius: "10px",
-                            backgroundColor: "rgba(255,255,255,0.045)",
-                            color: "#F1F5F9",
+                            backgroundColor: "#FFFFFF",
+                            color: "#0F172A",
                             height: 44,
-                            "& fieldset": { borderColor: "rgba(255,255,255,0.14)" },
-                            "&:hover fieldset": { borderColor: "rgba(129,140,248,0.55)" },
-                            "&.Mui-focused fieldset": { borderColor: "#818CF8", borderWidth: "1.5px" },
+                            "& fieldset": { borderColor: "rgba(99, 102, 241, 0.3)" },
+                            "&:hover fieldset": { borderColor: "#6366F1" },
+                            "&.Mui-focused fieldset": { borderColor: "#4F46E5", borderWidth: "1.5px" },
+                          },
+                          "& input::placeholder": {
+                            color: "#475569",
+                            opacity: 1,
                           },
                         }}
                         InputProps={{
@@ -302,12 +306,12 @@ export default function Login({
                             <InputAdornment position="end">
                               {showPassword ? (
                                 <VisibilityOff
-                                  sx={{ color: "#94A3B8", cursor: "pointer", fontSize: 19 }}
+                                  sx={{ color: "#475569", cursor: "pointer", fontSize: 19 }}
                                   onClick={() => setShowPassword(false)}
                                 />
                               ) : (
                                 <Visibility
-                                  sx={{ color: "#94A3B8", cursor: "pointer", fontSize: 19 }}
+                                  sx={{ color: "#475569", cursor: "pointer", fontSize: 19 }}
                                   onClick={() => setShowPassword(true)}
                                 />
                               )}
@@ -326,16 +330,17 @@ export default function Login({
                   sx={{
                     mt: 2,
                     borderRadius: "10px",
-                    background: "rgba(244, 63, 94, 0.14)",
-                    border: "1px solid rgba(244, 63, 94, 0.35)",
-                    color: "#FECDD3",
+                    background: "linear-gradient(135deg, #FFF1F2, #FFE4E6)",
+                    border: "1px solid #FDA4AF",
+                    color: "#9F1239",
+                    fontWeight: 600,
                   }}
                 >
                   {error}
                 </Alert>
               )}
 
-              <p style={{ fontSize: 13, textAlign: "right", color: "#94A3B8", margin: "14px 0 18px 0" }}>
+              <p style={{ fontSize: 13, textAlign: "right", color: "#4338CA", fontWeight: 600, margin: "14px 0 18px 0" }}>
                 Forgot Password?
               </p>
 
@@ -348,12 +353,12 @@ export default function Login({
                   py: 1.35,
                   borderRadius: "12px",
                   fontSize: "15px",
-                  fontWeight: 600,
+                  fontWeight: 700,
                   color: "#FFFFFF",
-                  background: "linear-gradient(135deg, #6366F1 0%, #8B5CF6 60%, #EC4899 100%)",
-                  boxShadow: "0 10px 28px -6px rgba(99, 102, 241, 0.65)",
+                  background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #DB2777 100%)",
+                  boxShadow: "0 10px 26px -6px rgba(79, 70, 229, 0.55)",
                   "&:hover": {
-                    background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 60%, #DB2777 100%)",
+                    background: "linear-gradient(135deg, #4338CA 0%, #6D28D9 55%, #BE185D 100%)",
                   },
                 }}
               >

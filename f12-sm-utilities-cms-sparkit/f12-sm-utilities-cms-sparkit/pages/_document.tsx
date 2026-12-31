@@ -2,7 +2,7 @@ import { Html, Head, Main, NextScript } from "next/document";
 
 export default function Document() {
   return (
-    <Html lang="en" className="dark">
+    <Html lang="en">
       <Head>
         <title>AMSERP Utilities Remote</title>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,7 +12,7 @@ export default function Document() {
           rel="stylesheet"
         />
       </Head>
-      <body className="cosmic-theme">
+      <body className="cosmic-light-theme bg-white text-slate-900">
         <Main />
         <NextScript />
       </body>

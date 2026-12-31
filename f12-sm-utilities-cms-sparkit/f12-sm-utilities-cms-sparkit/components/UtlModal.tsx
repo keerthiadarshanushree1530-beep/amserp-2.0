@@ -17,7 +17,7 @@ const UtlModal = (props: ModalProps) => {
       <UtlButton
         title={props.closeText}
         onClick={() => props.handleClose!()}
-        className="!bg-rose-500/20 hover:!bg-rose-500/35 !border !border-rose-400/30 !text-rose-200 !shadow-none"
+        className="!bg-rose-50 hover:!bg-rose-100 !border !border-rose-300 !text-rose-700 !shadow-none"
         isForm={true}
       />
     );
@@ -49,17 +49,16 @@ const UtlModal = (props: ModalProps) => {
         style: {
           borderRadius: 18,
           minHeight: 70,
-          color: "#F1F5F9",
+          color: "#0F172A",
           background: props?.isTransperantBackground
             ? "transparent"
-            : "linear-gradient(155deg, rgba(18, 24, 44, 0.96) 0%, rgba(10, 14, 28, 0.96) 100%)",
+            : "linear-gradient(155deg, #FFFFFF 0%, #F5F7FF 60%, #FAF5FF 100%)",
           border: props?.isTransperantBackground
             ? "none"
-            : "1px solid rgba(129, 140, 248, 0.25)",
-          backdropFilter: props?.isTransperantBackground ? "none" : "blur(26px)",
+            : "1px solid rgba(99, 102, 241, 0.25)",
           boxShadow: props?.isTransperantBackground
             ? "none"
-            : "0 24px 64px rgba(0, 0, 0, 0.85)",
+            : "0 24px 64px -12px rgba(79, 70, 229, 0.24)",
         },
       }}
     >
@@ -68,23 +67,23 @@ const UtlModal = (props: ModalProps) => {
         color="default"
         elevation={0}
         sx={{
-          borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
+          borderBottom: "1px solid rgba(99, 102, 241, 0.22)",
           background:
-            "linear-gradient(90deg, rgba(99, 102, 241, 0.25) 0%, rgba(139, 92, 246, 0.14) 100%)",
+            "linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #C026D3 100%)",
         }}
       >
         <Toolbar className={`!min-h-12`}>
           <Grid container spacing={2} alignItems="center">
             <Grid item xs={10} sm={11}>
               <h3
-                className={`text-left text-[17px] font-bold text-slate-100 ${
+                className={`text-left text-[17px] font-bold text-white ${
                   props.subTitle ? "pt-[8px]" : ""
                 }`}
               >
                 {props.modalTitle}
               </h3>
               {props?.subTitle && (
-                <p className="text-[11px] text-slate-300 pb-[8px] mt-[0px]">
+                <p className="text-[11px] text-indigo-100 pb-[8px] mt-[0px]">
                   {props?.subTitle}
                 </p>
               )}
@@ -92,7 +91,7 @@ const UtlModal = (props: ModalProps) => {
             <Grid item xs={2} sm={1}>
               <IconButton
                 onClick={props.handleClose}
-                style={{ float: "right", color: "#CBD5E1" }}
+                style={{ float: "right", color: "#FFFFFF" }}
               >
                 <CloseIcon />
               </IconButton>
@@ -100,14 +99,14 @@ const UtlModal = (props: ModalProps) => {
           </Grid>
         </Toolbar>
       </AppBar>
-      <div className={`${props.okText ? "p-[28px]" : "p-2"} text-slate-200`}>
+      <div className={`${props.okText ? "p-[28px]" : "p-2"} text-slate-900`}>
         {props.modalBody}
       </div>
       {(closeBtn || okBtn) && (
         <DialogActions
           style={{
             padding: "12px 24px 18px 24px",
-            borderTop: "1px solid rgba(255,255,255,0.06)",
+            borderTop: "1px solid rgba(99, 102, 241, 0.14)",
           }}
         >
           {closeBtn}

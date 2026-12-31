@@ -8,10 +8,10 @@ function NoticeList({ row }: any) {
 
   const badgeColor =
     row.priority === "MEDIUM"
-      ? "#38BDF8"
+      ? "#0284C7"
       : row.priority === "LOW"
-      ? "#34D399"
-      : "#FB7185";
+      ? "#059669"
+      : "#E11D48";
 
   return (
     <div
@@ -19,8 +19,8 @@ function NoticeList({ row }: any) {
       style={{
         padding: "10px 12px",
         borderRadius: 12,
-        background: "rgba(255, 255, 255, 0.035)",
-        border: "1px solid rgba(255, 255, 255, 0.07)",
+        background: "#FFFFFF",
+        border: "1px solid rgba(99, 102, 241, 0.18)",
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
@@ -35,15 +35,14 @@ function NoticeList({ row }: any) {
             height: 8,
             borderRadius: "50%",
             background: badgeColor,
-            boxShadow: `0 0 8px ${badgeColor}`,
             flexShrink: 0,
           }}
         />
         <div>
-          <p style={{ margin: 0, fontSize: 12.5, color: "#E2E8F0", fontWeight: 500 }}>
+          <p style={{ margin: 0, fontSize: 12.5, color: "#0F172A", fontWeight: 600 }}>
             {isExpand ? row.m : LimitWords(row.m, 8)}
           </p>
-          <p style={{ margin: "2px 0 0 0", fontSize: 10.5, color: "#64748B" }}>
+          <p style={{ margin: "2px 0 0 0", fontSize: 11, color: "#475569", fontWeight: 500 }}>
             {moment(row.cd).format("DD MMM YYYY")}
           </p>
         </div>
@@ -73,30 +72,30 @@ export default function DashboardNotification({ notifications }: any) {
         display: "flex",
         flexDirection: "column",
         animationDelay: "300ms",
+        background: "linear-gradient(145deg, #FFFFFF 0%, #ECFDF5 48%, #EFF6FF 100%)",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
           <span
             style={{
-              width: 28,
-              height: 28,
-              borderRadius: 8,
-              background: "rgba(16, 185, 129, 0.18)",
-              border: "1px solid rgba(52, 211, 153, 0.35)",
+              width: 30,
+              height: 30,
+              borderRadius: 9,
+              background: "linear-gradient(135deg, #059669, #0891B2)",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#34D399",
+              color: "#FFFFFF",
             }}
           >
             <NotificationsActive sx={{ fontSize: 16 }} />
           </span>
-          <span style={{ fontSize: 14, fontWeight: 700, color: "#F8FAFC" }}>
+          <span style={{ fontSize: 14.5, fontWeight: 800, color: "#0F172A" }}>
             Recent Notices
           </span>
         </div>
-        <span style={{ fontSize: 11, color: "#94A3B8" }}>
+        <span style={{ fontSize: 11.5, color: "#334155", fontWeight: 600 }}>
           {Array.isArray(notifications) ? notifications.length : 0} active
         </span>
       </div>
@@ -107,7 +106,7 @@ export default function DashboardNotification({ notifications }: any) {
             <NoticeList key={row?.id} row={row} />
           ))
         ) : (
-          <div style={{ fontSize: 12.5, color: "#64748B", paddingTop: 14 }}>
+          <div style={{ fontSize: 12.5, color: "#475569", paddingTop: 14, fontWeight: 500 }}>
             No unread school notices posted today.
           </div>
         )}

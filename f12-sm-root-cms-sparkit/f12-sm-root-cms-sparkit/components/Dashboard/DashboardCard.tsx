@@ -20,6 +20,8 @@ interface KpiItem {
   icon: React.ReactNode;
   accent: string;
   glow: string;
+  cardGradient: string;
+  cardBorder: string;
   sparkPath: string;
 }
 
@@ -33,7 +35,7 @@ const SPARKLINES = [
 function KpiCard({ item, index }: { item: KpiItem; index: number }) {
   return (
     <div
-      className="cosmic-glass cosmic-enter"
+      className="cosmic-enter"
       style={{
         padding: "16px 18px",
         height: "100%",
@@ -43,6 +45,11 @@ function KpiCard({ item, index }: { item: KpiItem; index: number }) {
         animationDelay: `${index * 60}ms`,
         position: "relative",
         overflow: "hidden",
+        borderRadius: 16,
+        background: item.cardGradient,
+        border: `1px solid ${item.cardBorder}`,
+        boxShadow:
+          "0 10px 26px -12px rgba(79, 70, 229, 0.16), 0 2px 8px rgba(15, 23, 42, 0.04)",
       }}
     >
       {/* Top Row: Icon Badge + Label + Trend Chip */}
@@ -50,32 +57,33 @@ function KpiCard({ item, index }: { item: KpiItem; index: number }) {
         <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
           <span
             style={{
-              width: 30,
-              height: 30,
-              borderRadius: 9,
+              width: 32,
+              height: 32,
+              borderRadius: 10,
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
-              background: `${item.accent}22`,
-              border: `1px solid ${item.accent}44`,
+              background: "#FFFFFF",
+              border: `1px solid ${item.cardBorder}`,
               color: item.accent,
+              boxShadow: "0 2px 8px rgba(15, 23, 42, 0.06)",
             }}
           >
             {item.icon}
           </span>
-          <span style={{ fontSize: 12.5, fontWeight: 500, color: "#94A3B8" }}>
+          <span style={{ fontSize: 13, fontWeight: 700, color: "#1E293B" }}>
             {item.label}
           </span>
         </div>
         <span
           style={{
             fontSize: 11,
-            fontWeight: 600,
-            padding: "2px 8px",
+            fontWeight: 700,
+            padding: "2px 9px",
             borderRadius: 999,
-            background: "rgba(16, 185, 129, 0.14)",
-            border: "1px solid rgba(16, 185, 129, 0.28)",
-            color: "#34D399",
+            background: "linear-gradient(135deg, #D1FAE5, #ECFDF5)",
+            border: "1px solid rgba(16, 185, 129, 0.35)",
+            color: "#065F46",
           }}
         >
           {item.badge}
@@ -97,15 +105,15 @@ function KpiCard({ item, index }: { item: KpiItem; index: number }) {
             className="tabular-nums"
             style={{
               fontSize: 28,
-              fontWeight: 700,
+              fontWeight: 800,
               lineHeight: 1.1,
               letterSpacing: "-0.025em",
-              color: "#F8FAFC",
+              color: "#0F172A",
             }}
           >
             <CountUp end={Number(item.value) || 0} duration={1.4} separator="," />
           </div>
-          <div style={{ fontSize: 11, color: "#64748B", marginTop: 4 }}>
+          <div style={{ fontSize: 11.5, color: "#334155", fontWeight: 500, marginTop: 4 }}>
             {item.subtitle}
           </div>
         </div>
@@ -113,7 +121,7 @@ function KpiCard({ item, index }: { item: KpiItem; index: number }) {
         <svg width="104" height="28" viewBox="0 0 104 28" style={{ flexShrink: 0, overflow: "visible" }}>
           <defs>
             <linearGradient id={`sparkGrad-${index}`} x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor={item.accent} stopOpacity="0.45" />
+              <stop offset="0%" stopColor={item.accent} stopOpacity="0.65" />
               <stop offset="100%" stopColor={item.glow} stopOpacity="1" />
             </linearGradient>
           </defs>
@@ -121,9 +129,8 @@ function KpiCard({ item, index }: { item: KpiItem; index: number }) {
             d={item.sparkPath}
             fill="none"
             stroke={`url(#sparkGrad-${index})`}
-            strokeWidth="2.2"
+            strokeWidth="2.5"
             strokeLinecap="round"
-            style={{ filter: `drop-shadow(0 0 6px ${item.glow}80)` }}
           />
         </svg>
       </div>
@@ -158,8 +165,10 @@ const DashboardCard = ({
           subtitle: "Assigned roster",
           badge: "Active",
           icon: <SchoolOutlined sx={{ fontSize: 17 }} />,
-          accent: "#34D399",
-          glow: "#10B981",
+          accent: "#047857",
+          glow: "#059669",
+          cardGradient: "linear-gradient(145deg, #ECFDF5 0%, #D1FAE5 32%, #FFFFFF 100%)",
+          cardBorder: "rgba(16, 185, 129, 0.3)",
           sparkPath: SPARKLINES[0],
         },
         {
@@ -168,8 +177,10 @@ const DashboardCard = ({
           subtitle: "Published tasks",
           badge: "Diary",
           icon: <House sx={{ fontSize: 17 }} />,
-          accent: "#818CF8",
-          glow: "#6366F1",
+          accent: "#4338CA",
+          glow: "#4F46E5",
+          cardGradient: "linear-gradient(145deg, #EEF2FF 0%, #E0E7FF 36%, #FFFFFF 100%)",
+          cardBorder: "rgba(99, 102, 241, 0.28)",
           sparkPath: SPARKLINES[1],
         },
         {
@@ -178,8 +189,10 @@ const DashboardCard = ({
           subtitle: "Session logs",
           badge: "Live",
           icon: <AutoStories sx={{ fontSize: 17 }} />,
-          accent: "#FBBF24",
-          glow: "#F59E0B",
+          accent: "#B45309",
+          glow: "#D97706",
+          cardGradient: "linear-gradient(145deg, #FFFBEB 0%, #FEF3C7 36%, #FFFFFF 100%)",
+          cardBorder: "rgba(245, 158, 11, 0.3)",
           sparkPath: SPARKLINES[2],
         },
         {
@@ -188,8 +201,10 @@ const DashboardCard = ({
           subtitle: "Class updates",
           badge: "Sent",
           icon: <NotificationsActive sx={{ fontSize: 17 }} />,
-          accent: "#F472B6",
-          glow: "#EC4899",
+          accent: "#BE185D",
+          glow: "#DB2777",
+          cardGradient: "linear-gradient(145deg, #FDF2F8 0%, #FCE7F3 36%, #FFFFFF 100%)",
+          cardBorder: "rgba(236, 72, 153, 0.28)",
           sparkPath: SPARKLINES[3],
         },
       ]
@@ -200,8 +215,10 @@ const DashboardCard = ({
           subtitle: "Active enrollments",
           badge: "+Live",
           icon: <SchoolOutlined sx={{ fontSize: 17 }} />,
-          accent: "#34D399",
-          glow: "#10B981",
+          accent: "#047857",
+          glow: "#059669",
+          cardGradient: "linear-gradient(145deg, #ECFDF5 0%, #D1FAE5 32%, #FFFFFF 100%)",
+          cardBorder: "rgba(16, 185, 129, 0.3)",
           sparkPath: SPARKLINES[0],
         },
         {
@@ -210,8 +227,10 @@ const DashboardCard = ({
           subtitle: "Staff & faculty",
           badge: "Active",
           icon: <GroupOutlined sx={{ fontSize: 17 }} />,
-          accent: "#818CF8",
-          glow: "#6366F1",
+          accent: "#4338CA",
+          glow: "#4F46E5",
+          cardGradient: "linear-gradient(145deg, #EEF2FF 0%, #E0E7FF 36%, #FFFFFF 100%)",
+          cardBorder: "rgba(99, 102, 241, 0.28)",
           sparkPath: SPARKLINES[1],
         },
         {
@@ -220,8 +239,10 @@ const DashboardCard = ({
           subtitle: "Academic grades",
           badge: "Synced",
           icon: <MeetingRoomOutlined sx={{ fontSize: 17 }} />,
-          accent: "#FBBF24",
-          glow: "#F59E0B",
+          accent: "#B45309",
+          glow: "#D97706",
+          cardGradient: "linear-gradient(145deg, #FFFBEB 0%, #FEF3C7 36%, #FFFFFF 100%)",
+          cardBorder: "rgba(245, 158, 11, 0.3)",
           sparkPath: SPARKLINES[2],
         },
         {
@@ -230,8 +251,10 @@ const DashboardCard = ({
           subtitle: "Active sections",
           badge: "100%",
           icon: <RoomPreferencesOutlined sx={{ fontSize: 17 }} />,
-          accent: "#22D3EE",
-          glow: "#06B6D4",
+          accent: "#0E7490",
+          glow: "#0891B2",
+          cardGradient: "linear-gradient(145deg, #ECFEFF 0%, #CFFAFE 36%, #FFFFFF 100%)",
+          cardBorder: "rgba(6, 182, 212, 0.28)",
           sparkPath: SPARKLINES[3],
         },
       ];
