@@ -1,7 +1,7 @@
 import React from "react";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
-import { IconButton } from "@mui/material";
+import { Button, IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import Toolbar from "@mui/material/Toolbar";
 import Grid from "@mui/material/Grid";
@@ -14,12 +14,27 @@ const UtlModal = (props: ModalProps) => {
 
   if (props.closeText) {
     closeBtn = (
-      <UtlButton
-        title={props.closeText}
+      <Button
+        variant="outlined"
         onClick={() => props.handleClose!()}
-        className="!bg-rose-50 hover:!bg-rose-100 !border !border-rose-300 !text-rose-700 !shadow-none"
-        isForm={true}
-      />
+        sx={{
+          textTransform: "none",
+          fontWeight: 700,
+          fontSize: "13px",
+          borderRadius: "10px",
+          px: 2.5,
+          py: 0.75,
+          color: "#BE123C",
+          backgroundColor: "#FFF1F2",
+          borderColor: "#FDA4AF",
+          "&:hover": {
+            backgroundColor: "#FFE4E6",
+            borderColor: "#FB7185",
+          },
+        }}
+      >
+        {props.closeText}
+      </Button>
     );
   }
 
@@ -45,11 +60,20 @@ const UtlModal = (props: ModalProps) => {
       aria-describedby="alert-dialog-description"
       fullWidth
       maxWidth={props.width ? props.width : "md"}
+      slotProps={{
+        backdrop: {
+          sx: {
+            backgroundColor: "rgba(15, 23, 42, 0.45)",
+            backdropFilter: "blur(3px)",
+          },
+        },
+      }}
       PaperProps={{
         style: {
           borderRadius: 18,
           minHeight: 70,
           color: "#0F172A",
+          backgroundColor: props?.isTransperantBackground ? "transparent" : "#FFFFFF",
           background: props?.isTransperantBackground
             ? "transparent"
             : "linear-gradient(155deg, #FFFFFF 0%, #F5F7FF 60%, #FAF5FF 100%)",
@@ -58,7 +82,7 @@ const UtlModal = (props: ModalProps) => {
             : "1px solid rgba(99, 102, 241, 0.25)",
           boxShadow: props?.isTransperantBackground
             ? "none"
-            : "0 24px 64px -12px rgba(79, 70, 229, 0.24)",
+            : "0 24px 64px -12px rgba(79, 70, 229, 0.28)",
         },
       }}
     >

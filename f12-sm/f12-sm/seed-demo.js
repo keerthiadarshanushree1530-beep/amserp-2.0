@@ -1,6 +1,19 @@
 const bcrypt = require('bcryptjs');
 const crypto = require('crypto');
 
+function getCurrentWeekDates(now) {
+  const dayOfWeek = now.getDay(); // 0=Sun..6=Sat matching dashboard.js
+  const startOfWeek = new Date(now);
+  startOfWeek.setDate(now.getDate() - dayOfWeek);
+  const dates = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(startOfWeek);
+    d.setDate(startOfWeek.getDate() + i);
+    dates.push(d.toISOString().split('T')[0]);
+  }
+  return dates;
+}
+
 /**
  * Idempotently seeds synthetic demo data for an isolated demo/local database.
  * Uses $setOnInsert so existing records are never overwritten.
@@ -8,46 +21,133 @@ const crypto = require('crypto');
 async function seedDemoData(db) {
   const now = new Date();
   const seedTodayStr = now.toISOString().split('T')[0];
-  const [hasOrg, hasSuperAdmin, hasTodayAttendance] = await Promise.all([
+  const todayMmDd = now.toISOString().slice(5, 10);
+
+  const [hasOrg, hasSuperAdmin, hasTodayAttendance, hasExpandedDemoV2] = await Promise.all([
     db.collection('organizations').findOne({ shortCode: 'local', deletedDate: null }, { projection: { _id: 1 } }),
     db.collection('users').findOne({ id: '22222222-2222-4222-8222-222222222222', deletedDate: null }, { projection: { _id: 1 } }),
     db.collection('attendances').findOne({ dateVal: seedTodayStr, deletedDate: null }, { projection: { _id: 1 } }),
+    db.collection('students').findOne({ uniqueId: 'LOCAL-STU-018', deletedDate: null }, { projection: { _id: 1 } }),
   ]);
-  if (hasOrg && hasSuperAdmin && hasTodayAttendance) {
+  if (hasOrg && hasSuperAdmin && hasTodayAttendance && hasExpandedDemoV2) {
     return;
   }
 
   const passwordHash = bcrypt.hashSync('LocalTest123', bcrypt.genSaltSync(10));
 
-  // 1. Seed clearly identifiable Local Demo School organization
+  // 1. Seed Primary Demo School ('local') + 3 Multi-Campus Demo Schools
   const orgId = '11111111-1111-4111-8111-111111111111';
-  await db.collection('organizations').updateOne(
-    { shortCode: 'local', deletedDate: null },
+  const orgDefs = [
     {
-      $setOnInsert: {
-        id: orgId,
-        name: 'Local Demo School',
-        description: 'Isolated local development school',
-        regNo: 'LOCAL-REG-001',
-        shortCode: 'local',
-        email: 'school@localhost.local',
-        phone: '+919999999999',
-        timezone: 'Asia/Kolkata',
-        status: 'ACTIVE',
-        module: ['school'],
-        settings: [{ key: 'instance_id', value: 'local-mock-instance' }],
-        createdDate: now,
-        createdBy: 'local-seed',
-        deletedDate: null,
-      },
+      id: orgId,
+      name: 'Local Demo School',
+      description: 'Flagship K-12 CBSE & STEM Campus (Primary Workspace)',
+      regNo: 'LOCAL-REG-001',
+      shortCode: 'local',
+      email: 'school@localhost.local',
+      phone: '+919999999999',
+      city: 'Bengaluru',
+      state: 'Karnataka',
+      country: 'India',
+      timezone: 'Asia/Kolkata',
+      status: 'ACTIVE',
+      module: ['school'],
+      memberCount: 18,
+      studentCount: 18,
+      receiptCount: 1006,
+      settings: [
+        { key: 'instance_id', value: 'local-mock-instance' },
+        { key: 'prefix', value: 'ADM' },
+      ],
+      createdDate: now,
+      createdBy: 'local-seed',
+      deletedDate: null,
     },
-    { upsert: true }
-  );
+    {
+      id: '11111111-1111-4111-8111-111111111112',
+      name: 'Greenwood International Academy',
+      description: 'IB & Cambridge Early Years Campus',
+      regNo: 'GW-REG-2026-02',
+      shortCode: 'greenwood',
+      email: 'admissions@greenwood-demo.local',
+      phone: '+919845011223',
+      city: 'Hyderabad',
+      state: 'Telangana',
+      country: 'India',
+      timezone: 'Asia/Kolkata',
+      status: 'ACTIVE',
+      module: ['school'],
+      memberCount: 24,
+      studentCount: 120,
+      receiptCount: 10,
+      settings: [{ key: 'instance_id', value: 'local-mock-instance' }],
+      createdDate: new Date(now.getTime() - 10 * 86400000),
+      createdBy: 'local-seed',
+      deletedDate: null,
+    },
+    {
+      id: '11111111-1111-4111-8111-111111111113',
+      name: "St. Xavier's STEM School",
+      description: 'Science, Robotics & Senior Secondary Wing',
+      regNo: 'SX-REG-2026-03',
+      shortCode: 'stxaviers',
+      email: 'office@stxaviers-demo.local',
+      phone: '+919845099887',
+      city: 'Chennai',
+      state: 'Tamil Nadu',
+      country: 'India',
+      timezone: 'Asia/Kolkata',
+      status: 'ACTIVE',
+      module: ['school'],
+      memberCount: 31,
+      studentCount: 210,
+      receiptCount: 15,
+      settings: [{ key: 'instance_id', value: 'local-mock-instance' }],
+      createdDate: new Date(now.getTime() - 20 * 86400000),
+      createdBy: 'local-seed',
+      deletedDate: null,
+    },
+    {
+      id: '11111111-1111-4111-8111-111111111114',
+      name: 'Sunrise Montessori Campus',
+      description: 'Montessori & Foundational Literacy Center',
+      regNo: 'SR-REG-2026-04',
+      shortCode: 'sunrise',
+      email: 'hello@sunrise-demo.local',
+      phone: '+919845077665',
+      city: 'Kochi',
+      state: 'Kerala',
+      country: 'India',
+      timezone: 'Asia/Kolkata',
+      status: 'ACTIVE',
+      module: ['school'],
+      memberCount: 12,
+      studentCount: 65,
+      receiptCount: 5,
+      settings: [{ key: 'instance_id', value: 'local-mock-instance' }],
+      createdDate: new Date(now.getTime() - 30 * 86400000),
+      createdBy: 'local-seed',
+      deletedDate: null,
+    },
+  ];
 
+  for (const orgItem of orgDefs) {
+    await db.collection('organizations').updateOne(
+      { shortCode: orgItem.shortCode, deletedDate: null },
+      { $setOnInsert: orgItem },
+      { upsert: true }
+    );
+  }
   const orgDoc = await db.collection('organizations').findOne({ shortCode: 'local', deletedDate: null });
 
-  // 2. Seed synthetic demo users
-  const users = [
+  // Ensure settings prefix & counters are healthy on Local Demo School
+  await db.collection('organizations').updateOne(
+    { _id: orgDoc._id, studentCount: { $lt: 18 } },
+    { $set: { studentCount: 18, memberCount: 18, receiptCount: 1006 } }
+  );
+
+  // 2. Seed Core Login Users + Extended Faculty, Staff & Guardians
+  const userDefs = [
     {
       id: '22222222-2222-4222-8222-222222222221',
       name: 'Local School Admin',
@@ -56,12 +156,11 @@ async function seedDemoData(db) {
       phoneNumber: '+919999999999',
       mobile: '9999999999',
       email: 'local.admin@localhost.local',
-      password: passwordHash,
       roles: ['ADMIN'],
-      isActive: true,
-      isLoggedIn: false,
-      createdDate: now,
-      deletedDate: null,
+      orgRole: ['ADMIN'],
+      uId: 'LOC001',
+      designation: 'Principal / School Admin',
+      department: 'Administration',
     },
     {
       id: '22222222-2222-4222-8222-222222222222',
@@ -71,12 +170,11 @@ async function seedDemoData(db) {
       phoneNumber: '+918888888888',
       mobile: '8888888888',
       email: 'local.superadmin@localhost.local',
-      password: passwordHash,
       roles: ['SUPER_ADMIN'],
-      isActive: true,
-      isLoggedIn: false,
-      createdDate: now,
-      deletedDate: null,
+      orgRole: ['SUPER_ADMIN'],
+      uId: 'SUP001',
+      designation: 'Platform Super Admin',
+      department: 'Executive Board',
     },
     {
       id: '22222222-2222-4222-8222-222222222223',
@@ -86,12 +184,11 @@ async function seedDemoData(db) {
       phoneNumber: '+917777777777',
       mobile: '7777777777',
       email: 'local.teacher@localhost.local',
-      password: passwordHash,
       roles: ['USER'],
-      isActive: true,
-      isLoggedIn: false,
-      createdDate: now,
-      deletedDate: null,
+      orgRole: ['TEACHER'],
+      uId: 'LOC002',
+      designation: 'Senior Mathematics Teacher',
+      department: 'Mathematics',
     },
     {
       id: '22222222-2222-4222-8222-222222222224',
@@ -101,50 +198,243 @@ async function seedDemoData(db) {
       phoneNumber: '+916666666666',
       mobile: '6666666666',
       email: 'local.guardian@localhost.local',
-      password: passwordHash,
       roles: ['USER'],
+      orgRole: ['PARENT'],
+      uId: 'LOC003',
+      designation: 'Parent / Guardian',
+      department: 'Family',
+    },
+    // Extra Teachers
+    {
+      id: '22222222-2222-4222-8222-222222222225',
+      name: 'Priya Nair',
+      firstName: 'Priya',
+      lastName: 'Nair',
+      phoneNumber: '+919845100001',
+      mobile: '9845100001',
+      email: 'priya.nair@localhost.local',
+      roles: ['USER'],
+      orgRole: ['TEACHER'],
+      uId: 'TCH002',
+      designation: 'English Literature Teacher',
+      department: 'Languages',
+    },
+    {
+      id: '22222222-2222-4222-8222-222222222226',
+      name: 'Arjun Menon',
+      firstName: 'Arjun',
+      lastName: 'Menon',
+      phoneNumber: '+919845100002',
+      mobile: '9845100002',
+      email: 'arjun.menon@localhost.local',
+      roles: ['USER'],
+      orgRole: ['TEACHER'],
+      uId: 'TCH003',
+      designation: 'Science & STEM Faculty',
+      department: 'Science',
+    },
+    {
+      id: '22222222-2222-4222-8222-222222222227',
+      name: 'Kavita Sharma',
+      firstName: 'Kavita',
+      lastName: 'Sharma',
+      phoneNumber: '+919845100003',
+      mobile: '9845100003',
+      email: 'kavita.sharma@localhost.local',
+      roles: ['USER'],
+      orgRole: ['TEACHER'],
+      uId: 'TCH004',
+      designation: 'Social Studies Lead',
+      department: 'Humanities',
+    },
+    {
+      id: '22222222-2222-4222-8222-222222222228',
+      name: 'Rohan Verma',
+      firstName: 'Rohan',
+      lastName: 'Verma',
+      phoneNumber: '+919845100004',
+      mobile: '9845100004',
+      email: 'rohan.verma@localhost.local',
+      roles: ['USER'],
+      orgRole: ['TEACHER'],
+      uId: 'TCH005',
+      designation: 'Computer Science Instructor',
+      department: 'Computer Lab',
+    },
+    {
+      id: '22222222-2222-4222-8222-222222222229',
+      name: 'Meera Krishnan',
+      firstName: 'Meera',
+      lastName: 'Krishnan',
+      phoneNumber: '+919845100005',
+      mobile: '9845100005',
+      email: 'meera.krishnan@localhost.local',
+      roles: ['USER'],
+      orgRole: ['TEACHER'],
+      uId: 'TCH006',
+      designation: 'Hindi & Classical Arts',
+      department: 'Languages',
+    },
+    // Extra Administrative / Support Staff
+    {
+      id: '22222222-2222-4222-8222-222222222230',
+      name: 'Suresh Babu',
+      firstName: 'Suresh',
+      lastName: 'Babu',
+      phoneNumber: '+919845100006',
+      mobile: '9845100006',
+      email: 'suresh.babu@localhost.local',
+      roles: ['USER'],
+      orgRole: ['ADMIN'],
+      uId: 'STF001',
+      designation: 'Accounts & Fee Coordinator',
+      department: 'Finance',
+    },
+    {
+      id: '22222222-2222-4222-8222-222222222231',
+      name: 'Anita Joseph',
+      firstName: 'Anita',
+      lastName: 'Joseph',
+      phoneNumber: '+919845100007',
+      mobile: '9845100007',
+      email: 'anita.joseph@localhost.local',
+      roles: ['USER'],
+      orgRole: ['ADMIN'],
+      uId: 'STF002',
+      designation: 'Admissions Counselor',
+      department: 'Admissions',
+    },
+    {
+      id: '22222222-2222-4222-8222-222222222232',
+      name: 'Deepak Rao',
+      firstName: 'Deepak',
+      lastName: 'Rao',
+      phoneNumber: '+919845100008',
+      mobile: '9845100008',
+      email: 'deepak.rao@localhost.local',
+      roles: ['USER'],
+      orgRole: ['STAFF'],
+      uId: 'STF003',
+      designation: 'Transport & Safety Supervisor',
+      department: 'Operations',
+    },
+    // Extra Guardians
+    {
+      id: '22222222-2222-4222-8222-222222222233',
+      name: 'Rajesh Pillai',
+      firstName: 'Rajesh',
+      lastName: 'Pillai',
+      phoneNumber: '+919845200001',
+      mobile: '9845200001',
+      email: 'rajesh.pillai@localhost.local',
+      roles: ['USER'],
+      orgRole: ['PARENT'],
+      uId: 'GRD002',
+    },
+    {
+      id: '22222222-2222-4222-8222-222222222234',
+      name: 'Lakshmi Iyer',
+      firstName: 'Lakshmi',
+      lastName: 'Iyer',
+      phoneNumber: '+919845200002',
+      mobile: '9845200002',
+      email: 'lakshmi.iyer@localhost.local',
+      roles: ['USER'],
+      orgRole: ['PARENT'],
+      uId: 'GRD003',
+    },
+    {
+      id: '22222222-2222-4222-8222-222222222235',
+      name: 'Vikram Bhat',
+      firstName: 'Vikram',
+      lastName: 'Bhat',
+      phoneNumber: '+919845200003',
+      mobile: '9845200003',
+      email: 'vikram.bhat@localhost.local',
+      roles: ['USER'],
+      orgRole: ['PARENT'],
+      uId: 'GRD004',
+    },
+    {
+      id: '22222222-2222-4222-8222-222222222236',
+      name: 'Sunita Reddy',
+      firstName: 'Sunita',
+      lastName: 'Reddy',
+      phoneNumber: '+919845200004',
+      mobile: '9845200004',
+      email: 'sunita.reddy@localhost.local',
+      roles: ['USER'],
+      orgRole: ['PARENT'],
+      uId: 'GRD005',
+    },
+    {
+      id: '22222222-2222-4222-8222-222222222237',
+      name: 'Manoj Nair',
+      firstName: 'Manoj',
+      lastName: 'Nair',
+      phoneNumber: '+919845200005',
+      mobile: '9845200005',
+      email: 'manoj.nair@localhost.local',
+      roles: ['USER'],
+      orgRole: ['PARENT'],
+      uId: 'GRD006',
+    },
+    {
+      id: '22222222-2222-4222-8222-222222222238',
+      name: 'Divya Kapoor',
+      firstName: 'Divya',
+      lastName: 'Kapoor',
+      phoneNumber: '+919845200006',
+      mobile: '9845200006',
+      email: 'divya.kapoor@localhost.local',
+      roles: ['USER'],
+      orgRole: ['PARENT'],
+      uId: 'GRD007',
+    },
+  ];
+
+  const userDocsById = {};
+  for (const u of userDefs) {
+    const docData = {
+      id: u.id,
+      name: u.name,
+      firstName: u.firstName,
+      lastName: u.lastName,
+      phoneNumber: u.phoneNumber,
+      mobile: u.mobile,
+      email: u.email,
+      password: passwordHash,
+      roles: u.roles,
       isActive: true,
       isLoggedIn: false,
       createdDate: now,
       deletedDate: null,
-    },
-  ];
-
-  for (const u of users) {
+    };
     await db.collection('users').updateOne(
       { phoneNumber: u.phoneNumber },
-      { $setOnInsert: u },
+      { $setOnInsert: docData },
       { upsert: true }
     );
-  }
+    const savedUser = await db.collection('users').findOne({ phoneNumber: u.phoneNumber });
+    userDocsById[u.id] = savedUser;
 
-  const adminUser = await db.collection('users').findOne({ phoneNumber: '+919999999999' });
-  const superAdminUser = await db.collection('users').findOne({ phoneNumber: '+918888888888' });
-  const teacherUser = await db.collection('users').findOne({ phoneNumber: '+917777777777' });
-  const guardianUser = await db.collection('users').findOne({ phoneNumber: '+916666666666' });
-
-  // 3. OrganizationMemberLinks
-  const links = [
-    { user: adminUser, role: ['ADMIN'], uId: 'LOC001' },
-    { user: superAdminUser, role: ['SUPER_ADMIN'], uId: 'SUP001' },
-    { user: teacherUser, role: ['TEACHER'], uId: 'LOC002' },
-    { user: guardianUser, role: ['PARENT'], uId: 'LOC003' },
-  ];
-  for (const l of links) {
     await db.collection('organizationmemberlinks').updateOne(
-      { orgId: orgDoc.id, user: l.user._id, deletedDate: null },
+      { orgId: orgDoc.id, user: savedUser._id, deletedDate: null },
       {
         $setOnInsert: {
           id: crypto.randomUUID(),
           orgId: orgDoc.id,
-          user: l.user._id,
-          uId: l.uId,
-          role: l.role,
+          user: savedUser._id,
+          uId: u.uId,
+          role: u.orgRole,
+          designation: u.designation || '',
+          department: u.department || '',
+          employeeId: u.uId,
           status: 'ACTIVE',
           isActive: true,
           requestStatus: 'ACCEPTED',
           createdDate: now,
-          createdBy: adminUser.id,
+          createdBy: userDocsById['22222222-2222-4222-8222-222222222221']?.id || u.id,
           deletedDate: null,
         },
       },
@@ -152,7 +442,15 @@ async function seedDemoData(db) {
     );
   }
 
-  // 4. Active Academic Year
+  const adminUser = userDocsById['22222222-2222-4222-8222-222222222221'];
+  const teacherUser = userDocsById['22222222-2222-4222-8222-222222222223'];
+  const guardianUser = userDocsById['22222222-2222-4222-8222-222222222224'];
+  const teacherPriya = userDocsById['22222222-2222-4222-8222-222222222225'];
+  const teacherArjun = userDocsById['22222222-2222-4222-8222-222222222226'];
+  const teacherKavita = userDocsById['22222222-2222-4222-8222-222222222227'];
+  const teacherRohan = userDocsById['22222222-2222-4222-8222-222222222228'];
+
+  // 3. Academic Years (Active 2026-2027 + Archived 2025-2026)
   const academicId = '33333333-3333-4333-8333-333333333331';
   await db.collection('academics').updateOne(
     { orgId: orgDoc.id, name: '2026-2027', deletedDate: null },
@@ -176,107 +474,359 @@ async function seedDemoData(db) {
     },
     { upsert: true }
   );
+  await db.collection('academics').updateOne(
+    { orgId: orgDoc.id, name: '2025-2026', deletedDate: null },
+    {
+      $setOnInsert: {
+        id: '33333333-3333-4333-8333-333333333330',
+        orgId: orgDoc.id,
+        name: '2025-2026',
+        isActive: false,
+        startDate: new Date('2025-06-01T00:00:00.000Z'),
+        endDate: new Date('2026-03-31T00:00:00.000Z'),
+        startYear: '2025',
+        endYear: '2026',
+        startMonth: '06',
+        endMonth: '03',
+        createdBy: adminUser.id,
+        createdDate: new Date(now.getTime() - 365 * 86400000),
+        lastUpdatedDate: now,
+        deletedDate: null,
+      },
+    },
+    { upsert: true }
+  );
   const academicDoc = await db.collection('academics').findOne({ orgId: orgDoc.id, name: '2026-2027', deletedDate: null });
 
-  // 5. Sample Class & Division
-  const classId = '44444444-4444-4444-8444-444444444441';
-  await db.collection('classes').updateOne(
-    { orgId: orgDoc.id, name: 'Grade 1', deletedDate: null },
-    {
-      $setOnInsert: {
-        id: classId,
-        orgId: orgDoc.id,
-        academicId: academicDoc.id,
-        academic: academicDoc._id,
-        name: 'Grade 1',
-        code: 'G1',
-        isActive: true,
-        minAttendance: '75',
-        totalWorkingDays: '200',
-        syllabus: 'CBSE',
-        createdBy: adminUser.id,
-        createdDate: now,
-        lastUpdatedDate: now,
-        deletedDate: null,
+  // 4. Classes (Grade 1 to Grade 5)
+  const classDefs = [
+    { id: '44444444-4444-4444-8444-444444444441', name: 'Grade 1', code: 'G1', minAttendance: '75', syllabus: 'CBSE' },
+    { id: '44444444-4444-4444-8444-444444444442', name: 'Grade 2', code: 'G2', minAttendance: '75', syllabus: 'CBSE' },
+    { id: '44444444-4444-4444-8444-444444444443', name: 'Grade 3', code: 'G3', minAttendance: '75', syllabus: 'CBSE' },
+    { id: '44444444-4444-4444-8444-444444444444', name: 'Grade 4', code: 'G4', minAttendance: '80', syllabus: 'CBSE' },
+    { id: '44444444-4444-4444-8444-444444444445', name: 'Grade 5', code: 'G5', minAttendance: '80', syllabus: 'CBSE' },
+  ];
+  const classDocs = {};
+  for (const c of classDefs) {
+    await db.collection('classes').updateOne(
+      { orgId: orgDoc.id, name: c.name, deletedDate: null },
+      {
+        $setOnInsert: {
+          id: c.id,
+          orgId: orgDoc.id,
+          academicId: academicDoc.id,
+          academic: academicDoc._id,
+          name: c.name,
+          code: c.code,
+          isActive: true,
+          minAttendance: c.minAttendance,
+          totalWorkingDays: '210',
+          syllabus: c.syllabus,
+          description: `${c.name} Core Curriculum`,
+          createdBy: adminUser.id,
+          createdDate: now,
+          lastUpdatedDate: now,
+          deletedDate: null,
+        },
       },
-    },
-    { upsert: true }
-  );
-  const classDoc = await db.collection('classes').findOne({ orgId: orgDoc.id, name: 'Grade 1', deletedDate: null });
+      { upsert: true }
+    );
+    classDocs[c.code] = await db.collection('classes').findOne({ orgId: orgDoc.id, name: c.name, deletedDate: null });
+  }
 
-  const divisionId = '55555555-5555-4555-8555-555555555551';
-  await db.collection('divisions').updateOne(
-    { orgId: orgDoc.id, classId: classDoc.id, name: 'A', deletedDate: null },
-    {
-      $setOnInsert: {
-        id: divisionId,
-        orgId: orgDoc.id,
-        classId: classDoc.id,
-        class: classDoc._id,
-        name: 'A',
-        maxNumberStudents: 40,
-        teacher: teacherUser._id,
-        teacherId: teacherUser.id,
-        isActive: true,
-        studentCount: 1,
-        createdBy: adminUser.id,
-        createdDate: now,
-        lastUpdatedDate: now,
-        deletedDate: null,
+  // 5. Divisions across Grades
+  const divDefs = [
+    { id: '55555555-5555-4555-8555-555555555551', classCode: 'G1', name: 'A', teacher: teacherUser, studentCount: 4 },
+    { id: '55555555-5555-4555-8555-555555555552', classCode: 'G1', name: 'B', teacher: teacherPriya, studentCount: 3 },
+    { id: '55555555-5555-4555-8555-555555555553', classCode: 'G2', name: 'A', teacher: teacherArjun, studentCount: 3 },
+    { id: '55555555-5555-4555-8555-555555555554', classCode: 'G2', name: 'B', teacher: teacherKavita, studentCount: 2 },
+    { id: '55555555-5555-4555-8555-555555555555', classCode: 'G3', name: 'A', teacher: teacherRohan, studentCount: 2 },
+    { id: '55555555-5555-4555-8555-555555555556', classCode: 'G4', name: 'A', teacher: teacherPriya, studentCount: 2 },
+    { id: '55555555-5555-4555-8555-555555555557', classCode: 'G5', name: 'A', teacher: teacherArjun, studentCount: 2 },
+  ];
+  const divDocs = {};
+  for (const d of divDefs) {
+    const cDoc = classDocs[d.classCode];
+    await db.collection('divisions').updateOne(
+      { orgId: orgDoc.id, classId: cDoc.id, name: d.name, deletedDate: null },
+      {
+        $setOnInsert: {
+          id: d.id,
+          orgId: orgDoc.id,
+          classId: cDoc.id,
+          class: cDoc._id,
+          name: d.name,
+          maxNumberStudents: 40,
+          teacher: d.teacher._id,
+          teacherId: d.teacher.id,
+          isActive: true,
+          studentCount: d.studentCount,
+          createdBy: adminUser.id,
+          createdDate: now,
+          lastUpdatedDate: now,
+          deletedDate: null,
+        },
       },
-    },
-    { upsert: true }
-  );
-  const divDoc = await db.collection('divisions').findOne({ orgId: orgDoc.id, classId: classDoc.id, name: 'A', deletedDate: null });
+      { upsert: true }
+    );
+    const savedDiv = await db.collection('divisions').findOne({ orgId: orgDoc.id, classId: cDoc.id, name: d.name, deletedDate: null });
+    divDocs[`${d.classCode}-${d.name}`] = savedDiv;
+  }
 
-  // 6. Sample Student
-  const studentId = '66666666-6666-4666-8666-666666666661';
-  await db.collection('students').updateOne(
-    { orgId: orgDoc.id, uniqueId: 'LOCAL-STU-001', deletedDate: null },
-    {
-      $setOnInsert: {
-        id: studentId,
-        orgId: orgDoc.id,
-        parent: guardianUser._id,
-        parentId: guardianUser.id,
-        class: classDoc._id,
-        classId: classDoc.id,
-        division: divDoc._id,
-        divisionId: divDoc.id,
-        academicYear: academicDoc._id,
-        academicYearId: academicDoc.id,
-        uniqueId: 'LOCAL-STU-001',
-        regNo: 'REG-2026-001',
-        joiningDate: now,
-        firstName: 'Aarav',
-        lastName: 'Demo',
-        dob: '2019-05-15',
-        dobDate: '05-15',
-        gender: 'Male',
-        blood: 'O+',
-        rollNo: '1',
-        aadhar: '000000000001',
-        guardianName: 'Local Guardian',
-        guardianPhone: '+916666666666',
-        isActive: true,
-        isWithdraw: false,
-        isArchived: false,
-        createdBy: adminUser.id,
-        createdDate: now,
-        deletedDate: null,
+  // 6. Student Metadata Lookups: Religions, Castes, Categories, Houses, FeeWaiverCategories
+  const religionNames = ['Hindu', 'Christian', 'Muslim', 'Sikh'];
+  const religionDocs = [];
+  for (let i = 0; i < religionNames.length; i++) {
+    await db.collection('religions').updateOne(
+      { orgId: orgDoc.id, name: religionNames[i], deletedDate: null },
+      {
+        $setOnInsert: {
+          id: `61111111-1111-4111-8111-11111111110${i + 1}`,
+          orgId: orgDoc.id,
+          academicYearId: academicDoc.id,
+          name: religionNames[i],
+          isActive: true,
+          createdBy: adminUser.id,
+          createdDate: now,
+          lastUpdatedDate: now,
+          deletedDate: null,
+        },
       },
-    },
-    { upsert: true }
-  );
-  const studentDoc = await db.collection('students').findOne({ orgId: orgDoc.id, uniqueId: 'LOCAL-STU-001', deletedDate: null });
+      { upsert: true }
+    );
+    religionDocs.push(await db.collection('religions').findOne({ orgId: orgDoc.id, name: religionNames[i], deletedDate: null }));
+  }
 
-  // 7. Subjects & Division-Subject-Teacher Links (for Teacher Mobile App)
-  const mathId = '77777777-7777-4777-8777-777777777771';
-  const engId = '77777777-7777-4777-8777-777777777772';
-  for (const s of [
-    { id: mathId, name: 'Mathematics', code: 'MATH101' },
-    { id: engId, name: 'English', code: 'ENG101' },
-  ]) {
+  const casteNames = ['General', 'OBC', 'SC', 'ST'];
+  const casteDocs = [];
+  for (let i = 0; i < casteNames.length; i++) {
+    await db.collection('castes').updateOne(
+      { orgId: orgDoc.id, name: casteNames[i], deletedDate: null },
+      {
+        $setOnInsert: {
+          id: `62222222-2222-4222-8222-22222222220${i + 1}`,
+          orgId: orgDoc.id,
+          academicYearId: academicDoc.id,
+          religionId: religionDocs[0].id,
+          name: casteNames[i],
+          isActive: true,
+          createdBy: adminUser.id,
+          createdDate: now,
+          lastUpdatedDate: now,
+          deletedDate: null,
+        },
+      },
+      { upsert: true }
+    );
+    casteDocs.push(await db.collection('castes').findOne({ orgId: orgDoc.id, name: casteNames[i], deletedDate: null }));
+  }
+
+  const categoryNames = ['Regular', 'RTE Quota', 'Staff Child', 'Merit Entry'];
+  const categoryDocs = [];
+  for (let i = 0; i < categoryNames.length; i++) {
+    await db.collection('categories').updateOne(
+      { orgId: orgDoc.id, name: categoryNames[i], deletedDate: null },
+      {
+        $setOnInsert: {
+          id: `63333333-3333-4333-8333-33333333330${i + 1}`,
+          orgId: orgDoc.id,
+          academicYearId: academicDoc.id,
+          name: categoryNames[i],
+          isActive: true,
+          createdBy: adminUser.id,
+          createdDate: now,
+          lastUpdatedDate: now,
+          deletedDate: null,
+        },
+      },
+      { upsert: true }
+    );
+    categoryDocs.push(await db.collection('categories').findOne({ orgId: orgDoc.id, name: categoryNames[i], deletedDate: null }));
+  }
+
+  const houseNames = ['Ruby House', 'Sapphire House', 'Emerald House', 'Topaz House'];
+  const houseDocs = [];
+  for (let i = 0; i < houseNames.length; i++) {
+    await db.collection('houses').updateOne(
+      { orgId: orgDoc.id, name: houseNames[i], deletedDate: null },
+      {
+        $setOnInsert: {
+          id: `64444444-4444-4444-8444-44444444440${i + 1}`,
+          orgId: orgDoc.id,
+          academicYearId: academicDoc.id,
+          name: houseNames[i],
+          isActive: true,
+          createdBy: adminUser.id,
+          createdDate: now,
+          lastUpdatedDate: now,
+          deletedDate: null,
+        },
+      },
+      { upsert: true }
+    );
+    houseDocs.push(await db.collection('houses').findOne({ orgId: orgDoc.id, name: houseNames[i], deletedDate: null }));
+  }
+
+  const waiverCatNames = ['Merit Scholarship', 'Sibling Discount', 'Staff Ward Concession'];
+  const waiverCatDocs = [];
+  for (let i = 0; i < waiverCatNames.length; i++) {
+    await db.collection('feewaivercategories').updateOne(
+      { orgId: orgDoc.id, name: waiverCatNames[i], deletedDate: null },
+      {
+        $setOnInsert: {
+          id: `65555555-5555-4555-8555-55555555550${i + 1}`,
+          orgId: orgDoc.id,
+          academicYearId: academicDoc.id,
+          name: waiverCatNames[i],
+          isActive: true,
+          createdBy: adminUser.id,
+          createdDate: now,
+          lastUpdatedDate: now,
+          deletedDate: null,
+        },
+      },
+      { upsert: true }
+    );
+    waiverCatDocs.push(await db.collection('feewaivercategories').findOne({ orgId: orgDoc.id, name: waiverCatNames[i], deletedDate: null }));
+  }
+
+  // 7. Students (18 Students distributed across Grade 1 to Grade 5, with 2 Birthdays Today)
+  const parentPool = [
+    guardianUser,
+    userDocsById['22222222-2222-4222-8222-222222222233'],
+    userDocsById['22222222-2222-4222-8222-222222222234'],
+    userDocsById['22222222-2222-4222-8222-222222222235'],
+    userDocsById['22222222-2222-4222-8222-222222222236'],
+    userDocsById['22222222-2222-4222-8222-222222222237'],
+    userDocsById['22222222-2222-4222-8222-222222222238'],
+  ];
+
+  const studentSeeds = [
+    { num: '01', first: 'Aarav', last: 'Demo', gender: 'Male', blood: 'O+', divKey: 'G1-A', dob: '2019-05-15', dobDate: '05-15', roll: '1', parentIdx: 0 },
+    { num: '02', first: 'Diya', last: 'Pillai', gender: 'Female', blood: 'A+', divKey: 'G1-A', dob: `2019-${todayMmDd}`, dobDate: todayMmDd, roll: '2', parentIdx: 1 },
+    { num: '03', first: 'Vivaan', last: 'Iyer', gender: 'Male', blood: 'B+', divKey: 'G1-A', dob: '2019-08-22', dobDate: '08-22', roll: '3', parentIdx: 2 },
+    { num: '04', first: 'Ananya', last: 'Bhat', gender: 'Female', blood: 'AB+', divKey: 'G1-A', dob: '2019-11-04', dobDate: '11-04', roll: '4', parentIdx: 3 },
+    { num: '05', first: 'Ishaan', last: 'Reddy', gender: 'Male', blood: 'O+', divKey: 'G1-B', dob: '2019-03-18', dobDate: '03-18', roll: '1', parentIdx: 4 },
+    { num: '06', first: 'Saanvi', last: 'Nair', gender: 'Female', blood: 'A-', divKey: 'G1-B', dob: `2019-${todayMmDd}`, dobDate: todayMmDd, roll: '2', parentIdx: 5 },
+    { num: '07', first: 'Kabir', last: 'Kapoor', gender: 'Male', blood: 'B-', divKey: 'G1-B', dob: '2019-09-10', dobDate: '09-10', roll: '3', parentIdx: 6 },
+    { num: '08', first: 'Meera', last: 'Menon', gender: 'Female', blood: 'O-', divKey: 'G2-A', dob: '2018-04-12', dobDate: '04-12', roll: '1', parentIdx: 0 },
+    { num: '09', first: 'Reyansh', last: 'Sharma', gender: 'Male', blood: 'A+', divKey: 'G2-A', dob: '2018-07-19', dobDate: '07-19', roll: '2', parentIdx: 1 },
+    { num: '10', first: 'Aadhya', last: 'Verma', gender: 'Female', blood: 'B+', divKey: 'G2-A', dob: '2018-10-25', dobDate: '10-25', roll: '3', parentIdx: 2 },
+    { num: '11', first: 'Arnav', last: 'Krishnan', gender: 'Male', blood: 'O+', divKey: 'G2-B', dob: '2018-02-14', dobDate: '02-14', roll: '1', parentIdx: 3 },
+    { num: '12', first: 'Pari', last: 'Joseph', gender: 'Female', blood: 'AB-', divKey: 'G2-B', dob: '2018-06-30', dobDate: '06-30', roll: '2', parentIdx: 4 },
+    { num: '13', first: 'Rohan', last: 'Rao', gender: 'Male', blood: 'A+', divKey: 'G3-A', dob: '2017-01-21', dobDate: '01-21', roll: '1', parentIdx: 5 },
+    { num: '14', first: 'Niharika', last: 'Nair', gender: 'Female', blood: 'B+', divKey: 'G3-A', dob: '2017-12-03', dobDate: '12-03', roll: '2', parentIdx: 6 },
+    { num: '15', first: 'Siddharth', last: 'Iyer', gender: 'Male', blood: 'O+', divKey: 'G4-A', dob: '2016-05-09', dobDate: '05-09', roll: '1', parentIdx: 1 },
+    { num: '16', first: 'Tara', last: 'Pillai', gender: 'Female', blood: 'A+', divKey: 'G4-A', dob: '2016-08-17', dobDate: '08-17', roll: '2', parentIdx: 2 },
+    { num: '17', first: 'Yuvraj', last: 'Bhat', gender: 'Male', blood: 'B+', divKey: 'G5-A', dob: '2015-03-27', dobDate: '03-27', roll: '1', parentIdx: 3 },
+    { num: '18', first: 'Kavya', last: 'Reddy', gender: 'Female', blood: 'O+', divKey: 'G5-A', dob: '2015-11-11', dobDate: '11-11', roll: '2', parentIdx: 4 },
+  ];
+
+  const studentDocs = [];
+  for (let i = 0; i < studentSeeds.length; i++) {
+    const s = studentSeeds[i];
+    const [cCode] = s.divKey.split('-');
+    const cDoc = classDocs[cCode];
+    const dDoc = divDocs[s.divKey];
+    const pUser = parentPool[s.parentIdx];
+    const sUuid = s.num === '01' ? '66666666-6666-4666-8666-666666666661' : `66666666-6666-4666-8666-6666666666${s.num}`;
+    const relDoc = religionDocs[i % religionDocs.length];
+    const cstDoc = casteDocs[i % casteDocs.length];
+    const catDoc = categoryDocs[i % categoryDocs.length];
+    const hsDoc = houseDocs[i % houseDocs.length];
+    const wvDoc = i % 3 === 0 ? waiverCatDocs[0] : i % 4 === 0 ? waiverCatDocs[1] : null;
+
+    await db.collection('students').updateOne(
+      { orgId: orgDoc.id, uniqueId: `LOCAL-STU-0${s.num}`, deletedDate: null },
+      {
+        $setOnInsert: {
+          id: sUuid,
+          orgId: orgDoc.id,
+          parent: pUser._id,
+          parentId: pUser.id,
+          class: cDoc._id,
+          classId: cDoc.id,
+          division: dDoc._id,
+          divisionId: dDoc.id,
+          academicYear: academicDoc._id,
+          academicYearId: academicDoc.id,
+          uniqueId: `LOCAL-STU-0${s.num}`,
+          regNo: `REG-2026-0${s.num}`,
+          joiningDate: now,
+          firstName: s.first,
+          lastName: s.last,
+          dob: s.dob,
+          dobDate: s.dobDate,
+          gender: s.gender,
+          blood: s.blood,
+          rollNo: s.roll,
+          religion: relDoc.id,
+          religionVal: relDoc._id,
+          caste: cstDoc.id,
+          casteVal: cstDoc._id,
+          category: catDoc.id,
+          categoryVal: catDoc._id,
+          house: hsDoc.id,
+          houseVal: hsDoc._id,
+          ...(wvDoc ? { feeWaiverCategory: wvDoc.id, feeWaiverCategoryVal: wvDoc._id } : {}),
+          aadhar: `0000000000${s.num}`,
+          city: 'Bengaluru',
+          state: 'Karnataka',
+          country: 'India',
+          pin: '560001',
+          guardianName: pUser.name,
+          guardianPhone: pUser.phoneNumber,
+          isActive: true,
+          isWithdraw: false,
+          isArchived: false,
+          createdBy: adminUser.id,
+          createdDate: now,
+          deletedDate: null,
+        },
+      },
+      { upsert: true }
+    );
+
+    const sDoc = await db.collection('students').findOne({ orgId: orgDoc.id, uniqueId: `LOCAL-STU-0${s.num}`, deletedDate: null });
+    studentDocs.push(sDoc);
+
+    await db.collection('studentclasslinks').updateOne(
+      { orgId: orgDoc.id, studentId: sDoc.id, academicId: academicDoc.id, deletedDate: null },
+      {
+        $setOnInsert: {
+          id: crypto.randomUUID(),
+          orgId: orgDoc.id,
+          student: sDoc._id,
+          studentId: sDoc.id,
+          class: cDoc._id,
+          classId: cDoc.id,
+          division: dDoc._id,
+          divisionId: dDoc.id,
+          academic: academicDoc._id,
+          academicId: academicDoc.id,
+          isActive: true,
+          createdBy: adminUser.id,
+          createdDate: now,
+          deletedDate: null,
+        },
+      },
+      { upsert: true }
+    );
+  }
+  const studentDoc = studentDocs[0];
+
+  // 8. Subjects & Division-Subject-Teacher Links
+  const subjectDefs = [
+    { id: '77777777-7777-4777-8777-777777777771', name: 'Mathematics', code: 'MATH101' },
+    { id: '77777777-7777-4777-8777-777777777772', name: 'English', code: 'ENG101' },
+    { id: '77777777-7777-4777-8777-777777777773', name: 'Science & Discovery', code: 'SCI101' },
+    { id: '77777777-7777-4777-8777-777777777774', name: 'Social Studies', code: 'SOC101' },
+    { id: '77777777-7777-4777-8777-777777777775', name: 'Computer Science', code: 'CS101' },
+    { id: '77777777-7777-4777-8777-777777777776', name: 'Hindi', code: 'HIN101' },
+    { id: '77777777-7777-4777-8777-777777777777', name: 'Art & Robotics', code: 'ART101' },
+  ];
+  const subDocs = [];
+  for (const s of subjectDefs) {
     await db.collection('subjects').updateOne(
       { orgId: orgDoc.id, code: s.code, deletedDate: null },
       {
@@ -293,188 +843,637 @@ async function seedDemoData(db) {
       },
       { upsert: true }
     );
+    subDocs.push(await db.collection('subjects').findOne({ orgId: orgDoc.id, code: s.code, deletedDate: null }));
   }
-  const mathDoc = await db.collection('subjects').findOne({ orgId: orgDoc.id, code: 'MATH101', deletedDate: null });
+  const mathDoc = subDocs[0];
+  const engDoc = subDocs[1];
+  const sciDoc = subDocs[2];
 
-  await db.collection('divisionsubjectteacherlinks').updateOne(
-    { orgId: orgDoc.id, divisionId: divDoc.id, teacherId: teacherUser.id, deletedDate: null },
+  for (const dDef of divDefs) {
+    const divDoc = divDocs[`${dDef.classCode}-${dDef.name}`];
+    const clsDoc = classDocs[dDef.classCode];
+    await db.collection('divisionsubjectteacherlinks').updateOne(
+      { orgId: orgDoc.id, divisionId: divDoc.id, teacherId: dDef.teacher.id, deletedDate: null },
+      {
+        $setOnInsert: {
+          id: crypto.randomUUID(),
+          orgId: orgDoc.id,
+          academicId: academicDoc.id,
+          academic: academicDoc._id,
+          classId: clsDoc.id,
+          class: clsDoc._id,
+          divisionId: divDoc.id,
+          division: divDoc._id,
+          subjectId: subDocs.slice(0, 4).map((x) => x.id).join(','),
+          teacherId: dDef.teacher.id,
+          teacher: dDef.teacher._id,
+          createdBy: adminUser.id,
+          createdDate: now,
+          deletedDate: null,
+        },
+      },
+      { upsert: true }
+    );
+  }
+
+  // 9. Notices, Homeworks, Classworks & Study Materials
+  const g1ADiv = divDocs['G1-A'];
+  const g1Class = classDocs['G1'];
+  const noticeDefs = [
+    {
+      id: '99999999-9999-4999-8999-999999999991',
+      name: 'Welcome to Term 2026-27',
+      message: 'Classes for Grade 1 - A run Mon to Fri, 9:00 AM to 3:00 PM.',
+      priority: 'HIGH',
+    },
+    {
+      id: '99999999-9999-4999-8999-999999999992',
+      name: 'STEM & Robotics Exhibition',
+      message: 'Annual school Science & Robotics Exhibition will be held next Friday in Main Auditorium.',
+      priority: 'MEDIUM',
+    },
+    {
+      id: '99999999-9999-4999-8999-999999999993',
+      name: 'Parent-Teacher Conference',
+      message: 'Term 1 progress review scheduled on Saturday from 9:30 AM to 1:00 PM.',
+      priority: 'HIGH',
+    },
+    {
+      id: '99999999-9999-4999-8999-999999999994',
+      name: 'Sports Day Practice',
+      message: 'All students should carry house T-shirts every Wednesday for relay practice.',
+      priority: 'LOW',
+    },
+  ];
+  for (const nItem of noticeDefs) {
+    await db.collection('notices').updateOne(
+      { orgId: orgDoc.id, id: nItem.id },
+      {
+        $setOnInsert: {
+          id: nItem.id,
+          orgId: orgDoc.id,
+          academicYearId: academicDoc.id,
+          name: nItem.name,
+          message: nItem.message,
+          priority: nItem.priority,
+          isActive: true,
+          isPublic: true,
+          reference: 'DIVISION',
+          classId: [g1Class.id],
+          divisionId: [g1ADiv.id],
+          teacher: teacherUser._id,
+          createdBy: teacherUser.id,
+          createdDate: now,
+          deletedDate: null,
+        },
+      },
+      { upsert: true }
+    );
+  }
+
+  const hwDefs = [
+    {
+      id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1',
+      title: 'Numbers 1 to 50 Practice',
+      description: 'Complete worksheet exercises 1 to 10 in your Maths notebook.',
+      subj: mathDoc,
+    },
+    {
+      id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa3',
+      title: 'English Reading & Phonics',
+      description: 'Read Chapter 2 aloud and underline 10 action verbs.',
+      subj: engDoc,
+    },
+    {
+      id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa4',
+      title: 'Plant Parts Observation',
+      description: 'Draw and label root, stem, leaf, and flower in Science workbook.',
+      subj: sciDoc,
+    },
+  ];
+  for (const hw of hwDefs) {
+    const dueStr = new Date(now.getTime() + 2 * 86400000).toISOString().slice(0, 10);
+    await db.collection('homeworks').updateOne(
+      { orgId: orgDoc.id, id: hw.id },
+      {
+        $setOnInsert: {
+          id: hw.id,
+          orgId: orgDoc.id,
+          academicYearId: academicDoc.id,
+          title: hw.title,
+          description: hw.description,
+          subjectId: hw.subj.id,
+          subject: hw.subj._id,
+          dueDate: dueStr,
+          teacher: teacherUser._id,
+          reference: 'DIVISION',
+          classId: g1Class.id,
+          divisionId: g1ADiv.id,
+          isActive: true,
+          createdBy: teacherUser.id,
+          createdDate: now,
+          deletedDate: null,
+        },
+      },
+      { upsert: true }
+    );
+    const hwDoc = await db.collection('homeworks').findOne({ orgId: orgDoc.id, id: hw.id });
+    for (const stu of studentDocs.filter((st) => st.divisionId === g1ADiv.id)) {
+      await db.collection('homeworkstudentlinks').updateOne(
+        { orgId: orgDoc.id, homeworkId: hwDoc.id, studentId: stu.id },
+        {
+          $setOnInsert: {
+            id: crypto.randomUUID(),
+            orgId: orgDoc.id,
+            homeworkId: hwDoc.id,
+            homework: hwDoc._id,
+            subjectId: hw.subj.id,
+            subject: hw.subj._id,
+            studentId: stu.id,
+            student: stu._id,
+            classId: g1Class.id,
+            divisionId: g1ADiv.id,
+            dueDate: dueStr,
+            isCompleted: false,
+            addedBy: teacherUser._id,
+            createdBy: teacherUser.id,
+            createdDate: now,
+            deletedDate: null,
+          },
+        },
+        { upsert: true }
+      );
+    }
+  }
+
+  const cwDefs = [
+    {
+      id: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1',
+      title: 'Addition & Place Value Intro',
+      description: 'Practiced single-digit addition tables on the board.',
+      subj: mathDoc,
+    },
+    {
+      id: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb3',
+      title: 'Sentence Building Workshop',
+      description: 'Practiced nouns and verbs with interactive flashcards.',
+      subj: engDoc,
+    },
+  ];
+  for (const cw of cwDefs) {
+    await db.collection('classworks').updateOne(
+      { orgId: orgDoc.id, id: cw.id },
+      {
+        $setOnInsert: {
+          id: cw.id,
+          orgId: orgDoc.id,
+          academicYearId: academicDoc.id,
+          title: cw.title,
+          description: cw.description,
+          subjectId: cw.subj.id,
+          subject: cw.subj._id,
+          teacher: teacherUser._id,
+          reference: 'DIVISION',
+          classId: g1Class.id,
+          divisionId: g1ADiv.id,
+          isActive: true,
+          createdBy: teacherUser.id,
+          createdDate: now,
+          deletedDate: null,
+        },
+      },
+      { upsert: true }
+    );
+    const cwDoc = await db.collection('classworks').findOne({ orgId: orgDoc.id, id: cw.id });
+    for (const stu of studentDocs.filter((st) => st.divisionId === g1ADiv.id)) {
+      await db.collection('classworkstudentlinks').updateOne(
+        { orgId: orgDoc.id, classworkId: cwDoc.id, studentId: stu.id },
+        {
+          $setOnInsert: {
+            id: crypto.randomUUID(),
+            orgId: orgDoc.id,
+            classworkId: cwDoc.id,
+            classwork: cwDoc._id,
+            subjectId: cw.subj.id,
+            subject: cw.subj._id,
+            studentId: stu.id,
+            student: stu._id,
+            classId: g1Class.id,
+            divisionId: g1ADiv.id,
+            isCompleted: true,
+            addedBy: teacherUser._id,
+            createdBy: teacherUser.id,
+            createdDate: now,
+            deletedDate: null,
+          },
+        },
+        { upsert: true }
+      );
+    }
+  }
+
+  // Study Materials & Albums
+  const smDefs = [
+    { id: 'sm-demo-001', title: 'Grade 1 Mental Math Handbook', description: 'Number bonds and visual counting exercises', subj: mathDoc },
+    { id: 'sm-demo-002', title: 'Reading Comprehension Workbook', description: 'Short illustrated stories with questions', subj: engDoc },
+    { id: 'sm-demo-003', title: 'Everyday Science Experiments', description: 'Safe home experiments for young learners', subj: sciDoc },
+  ];
+  for (const sm of smDefs) {
+    await db.collection('studymaterials').updateOne(
+      { orgId: orgDoc.id, id: sm.id },
+      {
+        $setOnInsert: {
+          id: sm.id,
+          orgId: orgDoc.id,
+          academicYearId: academicDoc.id,
+          title: sm.title,
+          description: sm.description,
+          subjectId: sm.subj.id,
+          subject: sm.subj._id,
+          teacher: teacherUser._id,
+          reference: 'DIVISION',
+          classId: g1Class.id,
+          divisionId: [g1ADiv.id],
+          isActive: true,
+          createdBy: teacherUser.id,
+          createdDate: now,
+          deletedDate: null,
+        },
+      },
+      { upsert: true }
+    );
+  }
+
+  await db.collection('albums').updateOne(
+    { orgId: orgDoc.id, id: 'alb-demo-001' },
     {
       $setOnInsert: {
-        id: '88888888-8888-4888-8888-888888888881',
+        id: 'alb-demo-001',
+        orgId: orgDoc.id,
+        academicYearId: academicDoc.id,
+        title: 'Annual STEM & Robotics Fair 2026',
+        reference: 'DIVISION',
+        classId: g1Class.id,
+        divisionId: [g1ADiv.id],
+        teacher: teacherUser._id,
+        isActive: true,
+        likeCount: 14,
+        createdBy: teacherUser.id,
+        createdDate: now,
+        deletedDate: null,
+      },
+    },
+    { upsert: true }
+  );
+
+  // 10. Current Week Multi-Day Attendance across Grades/Divisions for live Dashboard Curves & Bars
+  const weekDates = getCurrentWeekDates(now); // Sun..Sat (index 1..6 = Mon..Sat)
+  const g1BDiv = divDocs['G1-B'];
+  const g2ADiv = divDocs['G2-A'];
+  const divAttendanceBatches = [
+    { div: g1ADiv, cls: g1Class, list: studentDocs.filter((st) => st.divisionId === g1ADiv.id) },
+    { div: g1BDiv, cls: g1Class, list: studentDocs.filter((st) => st.divisionId === g1BDiv.id) },
+    { div: g2ADiv, cls: classDocs['G2'], list: studentDocs.filter((st) => st.divisionId === g2ADiv.id) },
+  ];
+
+  // Seed Mon..Fri (plus today) so weekly chart & Today gauge have rich realistic curves
+  for (let dIdx = 1; dIdx <= 5; dIdx++) {
+    const targetDate = weekDates[dIdx];
+    if (!targetDate || targetDate > seedTodayStr) continue;
+    for (let bIdx = 0; bIdx < divAttendanceBatches.length; bIdx++) {
+      const batch = divAttendanceBatches[bIdx];
+      const items = batch.list.map((stu, sIdx) => ({
+        id: crypto.randomUUID(),
+        si: stu.id,
+        n: `${stu.firstName} ${stu.lastName}`.trim(),
+        // Mark occasional realistic absences so curves show both Present & Absent trends
+        ip: !((dIdx + sIdx + bIdx) % 7 === 0),
+        il: false,
+        r: (dIdx + sIdx + bIdx) % 7 === 0 ? 'Medical leave' : '',
+      }));
+      await db.collection('attendances').updateOne(
+        { orgId: orgDoc.id, divisionId: batch.div.id, dateVal: targetDate, deletedDate: null },
+        {
+          $setOnInsert: {
+            id: crypto.randomUUID(),
+            orgId: orgDoc.id,
+            classId: batch.cls.id,
+            divisionId: batch.div.id,
+            dateVal: targetDate,
+            item: items,
+            createdBy: teacherUser.id,
+            createdDate: new Date(`${targetDate}T04:00:00.000Z`),
+            deletedDate: null,
+          },
+        },
+        { upsert: true }
+      );
+    }
+  }
+
+  // 11. Complete Fee Management Ecosystem (Categories, Subcategories, Due Dates, Waivers, Allocations, Collections & Paid Receipts)
+  const parentFeeCatDefs = [
+    { id: 'f1111111-1111-4111-8111-111111111101', name: 'Tuition & Academic Fee', receiptNoPrefix: 'TUI', group: 'Academic' },
+    { id: 'f1111111-1111-4111-8111-111111111102', name: 'Transport & Bus Fee', receiptNoPrefix: 'TRN', group: 'Transport' },
+    { id: 'f1111111-1111-4111-8111-111111111103', name: 'Exam & STEM Lab Fee', receiptNoPrefix: 'EXM', group: 'Labs' },
+    { id: 'f1111111-1111-4111-8111-111111111104', name: 'Annual Development Fee', receiptNoPrefix: 'DEV', group: 'Annual' },
+  ];
+  const parentFeeDocs = [];
+  for (const fc of parentFeeCatDefs) {
+    await db.collection('feecategories').updateOne(
+      { orgId: orgDoc.id, name: fc.name, parentId: null, deletedDate: null },
+      {
+        $setOnInsert: {
+          id: fc.id,
+          orgId: orgDoc.id,
+          academicId: academicDoc.id,
+          name: fc.name,
+          receiptNoPrefix: fc.receiptNoPrefix,
+          group: fc.group,
+          parentId: null,
+          description: `${fc.name} head`,
+          isActive: true,
+          createdBy: adminUser.id,
+          createdDate: now,
+          lastUpdatedDate: now,
+          deletedDate: null,
+        },
+      },
+      { upsert: true }
+    );
+    parentFeeDocs.push(await db.collection('feecategories').findOne({ orgId: orgDoc.id, name: fc.name, parentId: null, deletedDate: null }));
+  }
+
+  const subFeeCatDefs = [
+    {
+      id: 'f2222222-2222-4222-8222-222222222201',
+      parent: parentFeeDocs[0],
+      name: 'Installment Tuition Fee',
+      amount: '4500',
+      totalAmount: '13500',
+      feeType: 'Term',
+      fineAmount: '100',
+      dates: [
+        { id: 'fd-demo-001', startDate: '2026-06-01', dueDate: '2026-06-15', endDate: '2026-06-30' },
+        { id: 'fd-demo-002', startDate: '2026-10-01', dueDate: '2026-10-15', endDate: '2026-10-31' },
+        { id: 'fd-demo-003', startDate: '2027-01-01', dueDate: '2027-01-15', endDate: '2027-01-31' },
+      ],
+    },
+    {
+      id: 'f2222222-2222-4222-8222-222222222202',
+      parent: parentFeeDocs[1],
+      name: 'School Bus Zone A',
+      amount: '1500',
+      totalAmount: '4500',
+      feeType: 'Term',
+      fineAmount: '50',
+      dates: [
+        { id: 'fd-demo-004', startDate: '2026-06-01', dueDate: '2026-06-20', endDate: '2026-06-30' },
+        { id: 'fd-demo-005', startDate: '2026-10-01', dueDate: '2026-10-20', endDate: '2026-10-31' },
+        { id: 'fd-demo-006', startDate: '2027-01-01', dueDate: '2027-01-20', endDate: '2027-01-31' },
+      ],
+    },
+    {
+      id: 'f2222222-2222-4222-8222-222222222203',
+      parent: parentFeeDocs[2],
+      name: 'Robotics & Science Lab Kit',
+      amount: '1200',
+      totalAmount: '1200',
+      feeType: 'One Time',
+      fineAmount: '0',
+      dates: [
+        { id: 'fd-demo-007', startDate: '2026-07-01', dueDate: '2026-07-15', endDate: '2026-07-31' },
+      ],
+    },
+  ];
+
+  const subFeeDocs = [];
+  const feeDatesBySubId = {};
+  for (const sc of subFeeCatDefs) {
+    await db.collection('feecategories').updateOne(
+      { orgId: orgDoc.id, name: sc.name, deletedDate: null },
+      {
+        $setOnInsert: {
+          id: sc.id,
+          orgId: orgDoc.id,
+          academicId: academicDoc.id,
+          name: sc.name,
+          parentId: sc.parent.id,
+          feeCategory: sc.parent._id,
+          description: `${sc.name} for academic year 2026-2027`,
+          amount: sc.amount,
+          totalAmount: sc.totalAmount,
+          feeType: sc.feeType,
+          fineAmount: sc.fineAmount,
+          fineType: 'Fixed',
+          maxFineAmount: '500',
+          isFineAdded: sc.fineAmount !== '0',
+          dueDates: sc.dates.map((d) => d.dueDate),
+          isActive: true,
+          createdBy: adminUser.id,
+          createdDate: now,
+          lastUpdatedDate: now,
+          deletedDate: null,
+        },
+      },
+      { upsert: true }
+    );
+    const savedSub = await db.collection('feecategories').findOne({ orgId: orgDoc.id, name: sc.name, deletedDate: null });
+    subFeeDocs.push(savedSub);
+    feeDatesBySubId[savedSub.id] = [];
+    for (const dt of sc.dates) {
+      await db.collection('feedates').updateOne(
+        { orgId: orgDoc.id, subFeeCategoryId: savedSub.id, dueDate: dt.dueDate, deletedDate: null },
+        {
+          $setOnInsert: {
+            id: dt.id,
+            orgId: orgDoc.id,
+            academicId: academicDoc.id,
+            subFeeCategory: savedSub._id,
+            subFeeCategoryId: savedSub.id,
+            startDate: dt.startDate,
+            dueDate: dt.dueDate,
+            endDate: dt.endDate,
+            amount: sc.amount,
+            isActive: true,
+            createdBy: adminUser.id,
+            createdDate: now,
+            lastUpdatedDate: now,
+            deletedDate: null,
+          },
+        },
+        { upsert: true }
+      );
+      feeDatesBySubId[savedSub.id].push(
+        await db.collection('feedates').findOne({ orgId: orgDoc.id, subFeeCategoryId: savedSub.id, dueDate: dt.dueDate, deletedDate: null })
+      );
+    }
+  }
+
+  // Fee Waivers
+  await db.collection('feewaivers').updateOne(
+    { orgId: orgDoc.id, id: 'fw-demo-001' },
+    {
+      $setOnInsert: {
+        id: 'fw-demo-001',
+        orgId: orgDoc.id,
+        academicId: academicDoc.id,
+        feeCategoryId: parentFeeDocs[0].id,
+        feeCategory: parentFeeDocs[0]._id,
+        subFeeCategoryId: subFeeDocs[0].id,
+        subFeeCategory: subFeeDocs[0]._id,
+        exemptionDeduction: 'Deduction',
+        categoryGender: 'Category',
+        category: waiverCatDocs[0].id,
+        deductionType: 'Percentage',
+        deductionAmount: '25',
+        createdBy: adminUser.id,
+        createdDate: now,
+        lastUpdatedDate: now,
+        deletedDate: null,
+      },
+    },
+    { upsert: true }
+  );
+
+  // Fee Allocations & Fee Collections & Paid Receipts
+  const allDivIds = Object.values(divDocs).map((d) => d.id);
+  const allClassIds = Object.values(classDocs).map((c) => c.id);
+  const tuitionSub = subFeeDocs[0];
+  const tuitionDates = feeDatesBySubId[tuitionSub.id] || [];
+
+  await db.collection('feeallocations').updateOne(
+    { orgId: orgDoc.id, id: 'fa-demo-001' },
+    {
+      $setOnInsert: {
+        id: 'fa-demo-001',
+        orgId: orgDoc.id,
+        academicId: academicDoc.id,
+        feeFor: '1',
+        feeForVal: 'All Batches',
+        amount: tuitionSub.totalAmount,
+        feeCategory: parentFeeDocs[0]._id,
+        feeCategoryId: parentFeeDocs[0].id,
+        subFeeCategory: tuitionSub._id,
+        subFeeCategoryId: tuitionSub.id,
+        classId: allClassIds.join(','),
+        divisionId: allDivIds.join(','),
+        studentId: '',
+        isActive: true,
+        isPaid: false,
+        createdBy: adminUser.id,
+        createdDate: now,
+        lastUpdatedDate: now,
+        deletedDate: null,
+      },
+    },
+    { upsert: true }
+  );
+  const allocDoc = await db.collection('feeallocations').findOne({ orgId: orgDoc.id, id: 'fa-demo-001' });
+
+  for (let i = 0; i < studentDocs.length; i++) {
+    const stu = studentDocs[i];
+    const hasPaidTerm1 = i < 6;
+    const feeTerm = tuitionDates.map((fd, tIdx) => ({
+      id: `ft-${stu.uniqueId}-${tIdx + 1}`,
+      termId: fd.id,
+      dueDate: fd.dueDate,
+      amount: fd.amount,
+      payableAmount: Number(fd.amount),
+      isPaid: hasPaidTerm1 && tIdx === 0,
+      isFinePaid: false,
+      paidAmount: hasPaidTerm1 && tIdx === 0 ? Number(fd.amount) : 0,
+    }));
+
+    await db.collection('feecollections').updateOne(
+      { orgId: orgDoc.id, studentId: stu.id, subFeeCategoryId: tuitionSub.id, deletedDate: null },
+      {
+        $setOnInsert: {
+          id: `fc-demo-${stu.uniqueId}`,
+          orgId: orgDoc.id,
+          academicId: academicDoc.id,
+          subFeeCategory: tuitionSub._id,
+          subFeeCategoryId: tuitionSub.id,
+          feeCategoryId: parentFeeDocs[0].id,
+          feeAllocation: allocDoc._id,
+          feeTerm,
+          amount: tuitionSub.totalAmount,
+          discount: '0',
+          classId: stu.classId,
+          divisionId: stu.divisionId,
+          studentId: stu.id,
+          student: stu._id,
+          isActive: true,
+          isCompleted: false,
+          createdBy: adminUser.id,
+          createdDate: now,
+          lastUpdatedDate: now,
+          deletedDate: null,
+        },
+      },
+      { upsert: true }
+    );
+
+    if (hasPaidTerm1 && tuitionDates[0]) {
+      await db.collection('payments').updateOne(
+        { orgId: orgDoc.id, receiptNumber: `TUI-100${i + 1}`, deletedDate: null },
+        {
+          $setOnInsert: {
+            id: `pay-demo-00${i + 1}`,
+            orgId: orgDoc.id,
+            academicId: academicDoc.id,
+            reference: 'FEE_PAYMENT',
+            linkedStudent: stu._id,
+            feeDateId: tuitionDates[0].id,
+            feeDate: tuitionDates[0]._id,
+            subFeeCategoryId: tuitionSub.id,
+            feeCategoryId: parentFeeDocs[0].id,
+            subFeeCategory: tuitionSub._id,
+            paymentType: i % 2 === 0 ? 'cash' : 'upi',
+            type: i % 2 === 0 ? 'cash' : 'upi',
+            amount: '4500',
+            fine: '0',
+            discount: '0',
+            receiptNumber: `TUI-100${i + 1}`,
+            paymentDate: new Date(now.getTime() - (6 - i) * 86400000),
+            note: `Term 1 Tuition Fee received for ${stu.firstName} ${stu.lastName}`,
+            isCancelled: false,
+            createdBy: adminUser.id,
+            createdDate: new Date(now.getTime() - (6 - i) * 86400000),
+            deletedDate: null,
+          },
+        },
+        { upsert: true }
+      );
+    }
+  }
+
+  // 12. Sample Onboarding Import Jobs (for /onboarding view)
+  await db.collection('imports').updateOne(
+    { orgId: orgDoc.id, id: 'imp-demo-001' },
+    {
+      $setOnInsert: {
+        id: 'imp-demo-001',
         orgId: orgDoc.id,
         academicId: academicDoc.id,
         academic: academicDoc._id,
-        classId: classDoc.id,
-        class: classDoc._id,
-        divisionId: divDoc.id,
-        division: divDoc._id,
-        subjectId: `${mathId},${engId}`,
-        teacherId: teacherUser.id,
-        teacher: teacherUser._id,
+        reference: 'STUDENT',
+        title: 'Grade 1 & 2 Batch Onboarding 2026-27',
+        itemCount: 12,
+        importedCount: 12,
+        item: [],
+        isActive: true,
+        status: 'COMPLETED',
         createdBy: adminUser.id,
-        createdDate: now,
+        createdDate: new Date(now.getTime() - 3 * 86400000),
+        lastUpdatedDate: now,
         deletedDate: null,
       },
     },
     { upsert: true }
   );
 
-  // 8. Sample Notice, Homework, Classwork & Attendance (for Teacher & Guardian Mobile Views)
-  await db.collection('notices').updateOne(
-    { orgId: orgDoc.id, id: '99999999-9999-4999-8999-999999999991' },
-    {
-      $setOnInsert: {
-        id: '99999999-9999-4999-8999-999999999991',
-        orgId: orgDoc.id,
-        academicYearId: academicDoc.id,
-        name: 'Welcome to Term 2026-27',
-        message: 'Classes for Grade 1 - A run Mon to Fri, 9:00 AM to 3:00 PM.',
-        priority: 'HIGH',
-        isActive: true,
-        isPublic: true,
-        reference: 'DIVISION',
-        classId: classDoc.id,
-        divisionId: divDoc.id,
-        teacher: teacherUser._id,
-        createdBy: teacherUser.id,
-        createdDate: now,
-        deletedDate: null,
-      },
-    },
-    { upsert: true }
-  );
-
-  const hwId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1';
-  await db.collection('homeworks').updateOne(
-    { orgId: orgDoc.id, id: hwId },
-    {
-      $setOnInsert: {
-        id: hwId,
-        orgId: orgDoc.id,
-        academicYearId: academicDoc.id,
-        title: 'Numbers 1 to 50 Practice',
-        description: 'Complete worksheet exercises 1 to 10 in your Maths notebook.',
-        subjectId: mathDoc.id,
-        subject: mathDoc._id,
-        dueDate: new Date(now.getTime() + 2 * 86400000).toISOString().slice(0, 10),
-        teacher: teacherUser._id,
-        reference: 'DIVISION',
-        classId: classDoc.id,
-        divisionId: divDoc.id,
-        isActive: true,
-        createdBy: teacherUser.id,
-        createdDate: now,
-        deletedDate: null,
-      },
-    },
-    { upsert: true }
-  );
-  const hwDoc = await db.collection('homeworks').findOne({ orgId: orgDoc.id, id: hwId });
-
-  await db.collection('homeworkstudentlinks').updateOne(
-    { orgId: orgDoc.id, homeworkId: hwDoc.id, studentId: studentDoc.id },
-    {
-      $setOnInsert: {
-        id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2',
-        orgId: orgDoc.id,
-        homeworkId: hwDoc.id,
-        homework: hwDoc._id,
-        subjectId: mathDoc.id,
-        subject: mathDoc._id,
-        studentId: studentDoc.id,
-        student: studentDoc._id,
-        classId: classDoc.id,
-        divisionId: divDoc.id,
-        dueDate: hwDoc.dueDate,
-        isCompleted: false,
-        addedBy: teacherUser._id,
-        createdBy: teacherUser.id,
-        createdDate: now,
-        deletedDate: null,
-      },
-    },
-    { upsert: true }
-  );
-
-  const cwId = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1';
-  await db.collection('classworks').updateOne(
-    { orgId: orgDoc.id, id: cwId },
-    {
-      $setOnInsert: {
-        id: cwId,
-        orgId: orgDoc.id,
-        academicYearId: academicDoc.id,
-        title: 'Addition & Place Value Intro',
-        description: 'Practiced single-digit addition tables on the board.',
-        subjectId: mathDoc.id,
-        subject: mathDoc._id,
-        teacher: teacherUser._id,
-        reference: 'DIVISION',
-        classId: classDoc.id,
-        divisionId: divDoc.id,
-        isActive: true,
-        createdBy: teacherUser.id,
-        createdDate: now,
-        deletedDate: null,
-      },
-    },
-    { upsert: true }
-  );
-  const cwDoc = await db.collection('classworks').findOne({ orgId: orgDoc.id, id: cwId });
-
-  await db.collection('classworkstudentlinks').updateOne(
-    { orgId: orgDoc.id, classworkId: cwDoc.id, studentId: studentDoc.id },
-    {
-      $setOnInsert: {
-        id: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2',
-        orgId: orgDoc.id,
-        classworkId: cwDoc.id,
-        classwork: cwDoc._id,
-        subjectId: mathDoc.id,
-        subject: mathDoc._id,
-        studentId: studentDoc.id,
-        student: studentDoc._id,
-        classId: classDoc.id,
-        divisionId: divDoc.id,
-        isCompleted: true,
-        addedBy: teacherUser._id,
-        createdBy: teacherUser.id,
-        createdDate: now,
-        deletedDate: null,
-      },
-    },
-    { upsert: true }
-  );
-
-  const todayStr = now.toISOString().slice(0, 10);
-  await db.collection('attendances').updateOne(
-    { orgId: orgDoc.id, divisionId: divDoc.id, dateVal: todayStr, deletedDate: null },
-    {
-      $setOnInsert: {
-        id: 'cccccccc-cccc-4ccc-8ccc-ccccccccccc1',
-        orgId: orgDoc.id,
-        classId: classDoc.id,
-        divisionId: divDoc.id,
-        dateVal: todayStr,
-        item: [
-          {
-            id: crypto.randomUUID(),
-            si: studentDoc.id,
-            n: 'Aarav Demo',
-            ip: true,
-            il: false,
-            r: '',
-          },
-        ],
-        createdBy: teacherUser.id,
-        createdDate: now,
-        deletedDate: null,
-      },
-    },
-    { upsert: true }
-  );
-
-  console.log('[seedDemoData] Demo seed verified for organization shortCode: "local"');
+  console.log('[seedDemoData] Comprehensive demo data verified for organization shortCode: "local"');
 }
 
 module.exports = { seedDemoData };
