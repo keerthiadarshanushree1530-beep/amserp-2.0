@@ -1,13 +1,12 @@
-import React, { useEffect, useLayoutEffect, useState } from "react";
+import React, { useLayoutEffect, useState } from "react";
 import "tailwindcss/tailwind.css";
 import { Alert, Button, Grid, InputAdornment, TextField } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
-import { Visibility, VisibilityOff } from "@mui/icons-material";
+import { AutoAwesome, Visibility, VisibilityOff } from "@mui/icons-material";
 import { getCsrfToken } from "next-auth/react";
 import { GetServerSideProps } from "next";
 import * as yup from "yup";
 import { yupResolver } from "@hookform/resolvers/yup";
-import ShimmerImage from "./Utilities/ShimmerImage";
 import formatPhoneNumber from "./Utilities/FormatPhoneNumber";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
@@ -20,15 +19,6 @@ type LoginForm = {
   csrfToken?: Maybe<string>;
 };
 
-interface LoginProps {
-  csrfToken?: Maybe<string>;
-  shortCode?: string;
-  isAssociationLogin?: string;
-  signIn?: Function;
-  session?: any;
-  router?: any;
-}
-
 const schema = yup.object().shape({
   phoneNumber: yup.string().required(),
   password: yup.string().required(),
@@ -36,7 +26,6 @@ const schema = yup.object().shape({
 });
 
 export default function Login({
-  csrfToken,
   shortCode,
   isAssociationLogin,
   signIn,
@@ -44,15 +33,10 @@ export default function Login({
   router,
 }: any) {
   const [showPassword, setShowPassword] = useState(false);
-  const [imageLoaded, setImageLoaded] = useState(false);
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  const {
-    control,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<LoginForm>({
+  const { control, handleSubmit } = useForm<LoginForm>({
     resolver: yupResolver(schema),
     defaultValues: {
       phoneNumber: "",
@@ -66,20 +50,13 @@ export default function Login({
     }
   }, [session]);
 
-  useEffect(() => {
-    const img = new Image();
-    img.src = `${process.env.BASE_URL ?? ""}/images/LoginImage.jpeg`;
-    img.onload = () => {
-      setImageLoaded(true);
-    };
-  }, []);
-
   const onSubmit = handleSubmit(async (data) => {
     try {
       setIsLoading(true);
+      setError("");
       localStorage.setItem("shortCode", shortCode);
 
-      const { ok, error } = await signIn("credentials", {
+      const res = await signIn("credentials", {
         pn: data.phoneNumber,
         p: data.password,
         sc: shortCode,
@@ -88,57 +65,174 @@ export default function Login({
         redirect: false,
       });
 
-      if (error != null) {
+      if (res?.error != null) {
         setIsLoading(false);
         setError("User could not be validated");
       } else {
         router.replace("/");
       }
-    } catch (error) {
+    } catch (err) {
       setIsLoading(false);
       setError("An unexpected error occurred");
-      console.error("Sign-in error:", error);
+      console.error("Sign-in error:", err);
     }
   });
 
-  if (!imageLoaded) {
-    return (
-      <div className="flex space-x-2 justify-center items-center rounded-[10px] h-screen dark:invert">
-        <ShimmerImage
-          src={`${process.env.BASE_URL ?? ""}/images/logo.png`}
-          alt="logo"
-        />
-      </div>
-    );
-  }
-
   return (
-    <div className="flex justify-center items-center h-[100vh]">
-      <div className="flex shadow-2xl border-[3px] border-white rounded-[25px] w-[90%] sm:w-[70%] py-10 sm:py-0 sm:h-[90%] bg-gradient-to-b  from-transparent to-white overflow-hidden">
-        <img
-          src={`${process.env.BASE_URL ?? ""}/images/LoginImage.jpeg`}
-          className="w-[50%] object-cover rounded-[25px] h-[100%] hidden sm:!block"
-          alt="img"
-        />
-        <div className="flex items-center justify-center flex-col sm:w-[50%] h-full">
-          <span className="text-[22px] text-[#039c80bd] robot-condensed">
-            Welcome Back
-          </span>
-          <span className="text-[#6E6E6E] text-[16px] robot-condensed">
-            Please login to your account
-          </span>
-          <div>
-            <form
-              className=" sm:p-[20px] pt-[40px] sm:px-[18%] px-5 pb-0"
-              onSubmit={onSubmit}
+    <div
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: "24px 16px",
+        backgroundColor: "#070913",
+        backgroundImage:
+          "radial-gradient(ellipse 65% 55% at 32% 24%, rgba(79,70,229,0.28) 0%, transparent 65%), radial-gradient(ellipse 52% 48% at 82% 22%, rgba(6,182,212,0.2) 0%, transparent 62%), radial-gradient(ellipse 55% 50% at 62% 85%, rgba(236,72,153,0.22) 0%, transparent 70%)",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          width: "100%",
+          maxWidth: 980,
+          minHeight: 560,
+          borderRadius: 24,
+          overflow: "hidden",
+          background:
+            "linear-gradient(145deg, rgba(18, 24, 44, 0.78) 0%, rgba(10, 14, 28, 0.72) 100%)",
+          backdropFilter: "blur(26px) saturate(140%)",
+          border: "1px solid rgba(255, 255, 255, 0.1)",
+          boxShadow:
+            "inset 0 1px 0 rgba(255,255,255,0.1), 0 32px 80px -20px rgba(0,0,0,0.85)",
+        }}
+      >
+        {/* Left Cosmic Visual Panel */}
+        <div
+          className="hidden sm:flex"
+          style={{
+            width: "50%",
+            position: "relative",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            padding: 36,
+            background:
+              "linear-gradient(160deg, rgba(67, 56, 202, 0.45) 0%, rgba(15, 23, 42, 0.85) 60%, rgba(190, 24, 93, 0.35) 100%)",
+            borderRight: "1px solid rgba(255, 255, 255, 0.08)",
+          }}
+        >
+          <img
+            src={`${process.env.BASE_URL ?? ""}/images/LoginImage.jpeg`}
+            alt="Campus"
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              opacity: 0.28,
+              mixBlendMode: "luminosity",
+            }}
+          />
+          <div style={{ position: "relative", zIndex: 1, display: "flex", alignItems: "center", gap: 10 }}>
+            <div
+              style={{
+                width: 38,
+                height: 38,
+                borderRadius: 11,
+                background: "linear-gradient(135deg, #6366F1 0%, #8B5CF6 60%, #EC4899 100%)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                boxShadow: "0 8px 24px -4px rgba(99, 102, 241, 0.7)",
+              }}
             >
-              <Grid container spacing={2}>
-                <Grid xs={12} sm={12} md={12} item>
+              <AutoAwesome sx={{ fontSize: 20, color: "#fff" }} />
+            </div>
+            <span style={{ color: "#F8FAFC", fontWeight: 700, fontSize: 18, letterSpacing: "-0.02em" }}>
+              Spark-It SM
+            </span>
+            <span
+              style={{
+                fontSize: 11,
+                fontWeight: 600,
+                padding: "2px 8px",
+                borderRadius: 999,
+                background: "rgba(255,255,255,0.1)",
+                border: "1px solid rgba(255,255,255,0.16)",
+                color: "#E2E8F0",
+              }}
+            >
+              2027 OS
+            </span>
+          </div>
+
+          <div
+            style={{
+              position: "relative",
+              zIndex: 1,
+              padding: 22,
+              borderRadius: 18,
+              background: "rgba(10, 14, 28, 0.62)",
+              backdropFilter: "blur(18px)",
+              border: "1px solid rgba(255, 255, 255, 0.1)",
+            }}
+          >
+            <p style={{ margin: "0 0 6px 0", fontSize: 12, fontWeight: 600, color: "#A5B4FC", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+              School Command Workspace
+            </p>
+            <h2 style={{ margin: "0 0 8px 0", fontSize: 22, fontWeight: 700, color: "#F8FAFC", lineHeight: 1.3 }}>
+              Unified Admissions, Attendance, Academics &amp; Fees
+            </h2>
+            <p style={{ margin: 0, fontSize: 13, color: "#94A3B8", lineHeight: 1.55 }}>
+              Real-time analytics for Super Admins, School Admins, and Faculty with automated cloud stack monitoring.
+            </p>
+          </div>
+        </div>
+
+        {/* Right Sign-In Form */}
+        <div
+          style={{
+            flex: 1,
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            padding: "40px 36px",
+          }}
+        >
+          <div style={{ maxWidth: 360, width: "100%", margin: "0 auto" }}>
+            <div style={{ marginBottom: 28 }}>
+              <span
+                style={{
+                  display: "inline-block",
+                  fontSize: 12,
+                  fontWeight: 600,
+                  color: "#A5B4FC",
+                  marginBottom: 8,
+                  letterSpacing: "0.04em",
+                }}
+              >
+                AMSERP 2.0 PORTAL
+              </span>
+              <h1 style={{ margin: "0 0 6px 0", fontSize: 26, fontWeight: 700, color: "#F8FAFC", letterSpacing: "-0.02em" }}>
+                Welcome Back
+              </h1>
+              <p style={{ margin: 0, fontSize: 14, color: "#94A3B8" }}>
+                Please login to your account
+              </p>
+            </div>
+
+            <form onSubmit={onSubmit}>
+              <Grid container spacing={2.2}>
+                <Grid xs={12} item>
+                  <label style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#CBD5E1", marginBottom: 6 }}>
+                    Mobile Number
+                  </label>
                   <Controller
                     name="phoneNumber"
                     control={control}
                     rules={{ required: true }}
-                    render={({ field, fieldState: { error } }) => (
+                    render={({ field, fieldState: { error: fieldErr } }) => (
                       <>
                         <PhoneInput
                           country={"in"}
@@ -149,10 +243,10 @@ export default function Login({
                           containerStyle={{ width: "100%" }}
                           dropdownStyle={{
                             width: "auto",
-                            padding: "10px",
+                            padding: "8px",
                           }}
                           inputStyle={{
-                            paddingLeft: "45px",
+                            paddingLeft: "52px",
                           }}
                           inputProps={{
                             name: "mobileNumber",
@@ -162,8 +256,8 @@ export default function Login({
                           containerClass="phone-input-container"
                           specialLabel=""
                         />
-                        {error && (
-                          <span style={{ color: "red", fontSize: "12px" }}>
+                        {fieldErr && (
+                          <span style={{ color: "#FB7185", fontSize: "12px", marginTop: 4, display: "block" }}>
                             Phone Number is required
                           </span>
                         )}
@@ -172,66 +266,48 @@ export default function Login({
                   />
                 </Grid>
 
-                <Grid xs={12} sm={12} md={12} item>
+                <Grid xs={12} item>
+                  <label style={{ display: "block", fontSize: 12, fontWeight: 600, color: "#CBD5E1", marginBottom: 6 }}>
+                    Password
+                  </label>
                   <Controller
                     name="password"
                     control={control}
                     rules={{ required: true }}
-                    render={({ field, fieldState: { error } }) => (
+                    render={({ field, fieldState: { error: fieldErr } }) => (
                       <TextField
-                        sx={{
-                          "& .MuiOutlinedInput-root": {
-                            "& .MuiOutlinedInput-notchedOutline": {
-                              borderColor: "transparent",
-                            },
-                            "&.Mui-focused": {
-                              "& .MuiOutlinedInput-notchedOutline": {
-                                borderColor: "#A1A1A1",
-                                borderWidth: "1px",
-                              },
-                            },
-                            "&:hover:not(.Mui-focused)": {
-                              "& .MuiOutlinedInput-notchedOutline": {
-                                borderColor: "transparent",
-                              },
-                            },
-                          },
-                          "& .MuiInputLabel-outlined": {
-                            color: "#A1A1A1",
-                            fontWeight: "medium",
-                            fontFamily: "Roboto Condensed, sans-serif",
-                            fontSize: "14px",
-                            "&.Mui-focused": {
-                              color: "#A1A1A1",
-                              fontWeight: "medium",
-                            },
-                          },
-                        }}
                         name="password"
                         variant="outlined"
                         type={showPassword ? "text" : "password"}
-                        label="Password"
+                        placeholder="Enter password"
                         value={field.value}
                         onChange={field.onChange}
-                        error={!!error}
+                        error={!!fieldErr}
                         fullWidth
-                        className="common-input"
-                        helperText={error ? "Password is required" : null}
+                        helperText={fieldErr ? "Password is required" : null}
                         size="small"
+                        sx={{
+                          "& .MuiOutlinedInput-root": {
+                            borderRadius: "10px",
+                            backgroundColor: "rgba(255,255,255,0.045)",
+                            color: "#F1F5F9",
+                            height: 44,
+                            "& fieldset": { borderColor: "rgba(255,255,255,0.14)" },
+                            "&:hover fieldset": { borderColor: "rgba(129,140,248,0.55)" },
+                            "&.Mui-focused fieldset": { borderColor: "#818CF8", borderWidth: "1.5px" },
+                          },
+                        }}
                         InputProps={{
                           endAdornment: (
-                            <InputAdornment
-                              className="rounded-[10px]"
-                              position="end"
-                            >
+                            <InputAdornment position="end">
                               {showPassword ? (
                                 <VisibilityOff
-                                  className="cursor-pointer"
+                                  sx={{ color: "#94A3B8", cursor: "pointer", fontSize: 19 }}
                                   onClick={() => setShowPassword(false)}
                                 />
                               ) : (
                                 <Visibility
-                                  className="cursor-pointer"
+                                  sx={{ color: "#94A3B8", cursor: "pointer", fontSize: 19 }}
                                   onClick={() => setShowPassword(true)}
                                 />
                               )}
@@ -243,36 +319,45 @@ export default function Login({
                   />
                 </Grid>
               </Grid>
-              {error && <Alert severity="error">{error}</Alert>}
-              <p className="text-[14px] text-right text-[#6E6E6E] my-6">
+
+              {error && (
+                <Alert
+                  severity="error"
+                  sx={{
+                    mt: 2,
+                    borderRadius: "10px",
+                    background: "rgba(244, 63, 94, 0.14)",
+                    border: "1px solid rgba(244, 63, 94, 0.35)",
+                    color: "#FECDD3",
+                  }}
+                >
+                  {error}
+                </Alert>
+              )}
+
+              <p style={{ fontSize: 13, textAlign: "right", color: "#94A3B8", margin: "14px 0 18px 0" }}>
                 Forgot Password?
               </p>
-              <Button className="tw-login-button" type="submit" color="primary">
-                {isLoading ? (
-                  <>
-                    <div role="status">
-                      <svg
-                        aria-hidden="true"
-                        className="w-8 h-8 text-gray-200 animate-spin dark:text-gray-600 fill-white"
-                        viewBox="0 0 100 101"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z"
-                          fill="currentColor"
-                        />
-                        <path
-                          d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z"
-                          fill="currentFill"
-                        />
-                      </svg>
-                      <span className="sr-only">Loading...</span>
-                    </div>
-                  </>
-                ) : (
-                  "Login"
-                )}
+
+              <Button
+                className="tw-login-button"
+                type="submit"
+                disabled={isLoading}
+                sx={{
+                  textTransform: "none",
+                  py: 1.35,
+                  borderRadius: "12px",
+                  fontSize: "15px",
+                  fontWeight: 600,
+                  color: "#FFFFFF",
+                  background: "linear-gradient(135deg, #6366F1 0%, #8B5CF6 60%, #EC4899 100%)",
+                  boxShadow: "0 10px 28px -6px rgba(99, 102, 241, 0.65)",
+                  "&:hover": {
+                    background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 60%, #DB2777 100%)",
+                  },
+                }}
+              >
+                {isLoading ? "Signing in..." : "Login"}
               </Button>
             </form>
           </div>

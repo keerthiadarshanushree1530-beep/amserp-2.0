@@ -1,5 +1,5 @@
 import { Folder, RoomPreferences } from "@mui/icons-material";
-import { Button, IconButton } from "@mui/material";
+import { Button } from "@mui/material";
 import React from "react";
 
 export default function UtlNoDataNonList({
@@ -16,35 +16,39 @@ export default function UtlNoDataNonList({
   handleOpen: () => void;
 }) {
   return (
-    <div className="overflow-hidden flex flex-col items-center justify-center h-[70vh] bg-gray-100 text-center p-4 sm:p-6 sm: lg:p-8">
+    <div className="overflow-hidden flex flex-col items-center justify-center h-[58vh] text-center p-6 cosmic-glass">
       <img
         src={`${process.env.BASE_URL}/images/no-data.png`}
         alt="No data"
-        className="w-2/3 sm:w-1/4 -mt-[20px] mb-6"
+        className="w-40 sm:w-52 mb-5 opacity-85 drop-shadow-[0_10px_30px_rgba(99,102,241,0.3)]"
       />
-      <p className="text-2xl sm:text-3xl font-bold text-[#03a083] flex items-center mb-2">
+      <p className="text-xl sm:text-2xl font-bold text-slate-100 flex items-center mb-2">
         <span>{title ? title : "There is No Data"}</span>
         {Icon ? (
-          <Icon className="inline-block ml-2" />
+          <Icon className="inline-block ml-2 text-indigo-400" />
         ) : (
-          <Folder className="inline-block ml-2" />
+          <Folder className="inline-block ml-2 text-indigo-400" />
         )}
       </p>
-      <p className="text-sm sm:text-base text-gray-700 mb-4">
+      <p className="text-sm text-slate-400 mb-5 max-w-md">
         {description
           ? description
-          : "This page currently contains no data. Please check back later for select or refresh the page."}
+          : "This page currently contains no data. Select a filter or refresh."}
       </p>
       {isButton && (
         <Button
           sx={{
             textTransform: "none",
+            background: "linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)",
+            color: "#fff",
+            px: 2.5,
+            py: 1.1,
+            borderRadius: "12px",
+            boxShadow: "0 8px 24px -4px rgba(99, 102, 241, 0.55)",
           }}
           onClick={handleOpen}
-          color="primary"
-          className="bg-gradient-to-r from-[#03a083] to-[#03a083] hover:from-[#028f74] hover:to-[#028f74] !text-white p-3  shadow-sm"
         >
-          <RoomPreferences className="!text-white transition-all duration-300 ease-in-out transform hover:scale-110 mr-2" />{" "}
+          <RoomPreferences className="!text-white mr-2" />
           Select Class & Division
         </Button>
       )}

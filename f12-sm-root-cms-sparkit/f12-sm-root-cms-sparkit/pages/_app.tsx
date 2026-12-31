@@ -5,11 +5,14 @@ import {
   TeacherMenuItem,
 } from "@/components/Utilities/MenuItem";
 import { getEffectiveRole } from "@/lib/roles";
+import { cosmicTheme } from "@/lib/cosmicTheme";
 import RemoteDrawer from "@/components/RemoteService/RemoteDrawer";
 import store from "@/redux/store";
 import "react-image-gallery/styles/css/image-gallery.css";
 import "@/styles/globals.css";
 import "react-toastify/dist/ReactToastify.css";
+import { ThemeProvider } from "@mui/material/styles";
+import CssBaseline from "@mui/material/CssBaseline";
 import { SessionProvider, useSession } from "next-auth/react";
 import type { AppProps } from "next/app";
 import { usePathname } from "next/navigation";
@@ -18,24 +21,12 @@ import { ToastContainer } from "react-toastify";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import ProgressBar from "@/components/Utilities/ProgressBar";
-import {
-  Button,
-  InputAdornment,
-  Popper,
-  TextField,
-  styled,
-} from "@mui/material";
-import Autocomplete, {
-  AutocompleteCloseReason,
-  autocompleteClasses,
-} from "@mui/material/Autocomplete";
+import { Autocomplete, TextField, styled, autocompleteClasses } from "@mui/material";
 import {
   fetchStudentList,
   searchforlist,
 } from "@/redux/slice/student/studentListSlice";
-import student from "./student";
-import RemoteButton from "@/components/RemoteService/RemoteButton";
-import { Close, EscalatorWarning } from "@mui/icons-material";
+import { EscalatorWarning } from "@mui/icons-material";
 
 interface PopperComponentProps {
   anchorEl?: any;
@@ -43,15 +34,16 @@ interface PopperComponentProps {
   open: boolean;
 }
 
-const StyledAutocompletePopper = styled("div")(({ theme }) => ({
+const StyledAutocompletePopper = styled("div")(() => ({
   [`& .${autocompleteClasses.paper}`]: {
-    boxShadow: "none",
-    margin: 0,
-    color: "inherit",
+    backgroundColor: "#0F1426",
+    border: "1px solid rgba(129, 140, 248, 0.3)",
+    color: "#F1F5F9",
     fontSize: 13,
-    borderRadius: 20,
-    padding: 10,
-    marginTop: 10,
+    borderRadius: 14,
+    padding: 8,
+    marginTop: 8,
+    boxShadow: "0 20px 50px rgba(0, 0, 0, 0.8)",
   },
 }));
 
@@ -59,6 +51,15 @@ function PopperComponent(props: PopperComponentProps) {
   const { disablePortal, anchorEl, open, ...other } = props;
   return open ? <StyledAutocompletePopper {...other} /> : null;
 }
+
+const ROLE_LABELS: Record<string, string> = {
+  SUPER_ADMIN: "Super Admin",
+  ADMIN: "School Admin",
+  TEACHER: "Teacher",
+  PARENT: "Guardian",
+  GUARDIAN: "Guardian",
+  USER: "Member",
+};
 
 export default function App({
   Component,
@@ -70,28 +71,30 @@ export default function App({
     (pathname === "/auth/login" || pathname.includes("school/login"));
 
   return (
-    <Provider store={store}>
-      <SessionProvider session={session}>
-        <ComponentWrapper
-          Component={Component}
-          session={session}
-          pathname={pathname}
-          isLoginPage={isLoginPage}
-          {...pageProps}
-        />
-      </SessionProvider>
-    </Provider>
+    <ThemeProvider theme={cosmicTheme}>
+      <CssBaseline />
+      <Provider store={store}>
+        <SessionProvider session={session}>
+          <ComponentWrapper
+            Component={Component}
+            session={session}
+            pathname={pathname}
+            isLoginPage={isLoginPage}
+            {...pageProps}
+          />
+        </SessionProvider>
+      </Provider>
+    </ThemeProvider>
   );
 }
 
 function ComponentWrapper({
   Component,
-  session,
   pathname,
   isLoginPage,
   ...pageProps
 }: {
-  Component: any; // Define Component prop type
+  Component: any;
   session: any;
   pathname: any;
   isLoginPage: boolean;
@@ -112,11 +115,19 @@ function ComponentWrapper({
       : GuardianMenuItem;
   const [loading, setLoading] = useState(false);
   const students = useSelector((state: any) => state.studentStoreList.data);
+  const dashboardAdmin = useSelector((state: any) => state.dashboardStoreView.data);
   const [studentId, setStudentId] = useState<any>([]);
-  const [studentAllId, setStudentAllId] = useState<any>([]);
   const search = useSelector((state: any) => state.studentStoreList.search);
   const [open, setOpen] = useState(false);
   const [globalSearchState, setGlobalSearchState] = useState<boolean>(false);
+
+  const userName =
+    sessionData?.user?.name ||
+    [sessionData?.user?.fn, sessionData?.user?.ln].filter(Boolean).join(" ") ||
+    ROLE_LABELS[role] ||
+    "Admin";
+  const userRole = ROLE_LABELS[role] || "Workspace";
+  const academicLabel = dashboardAdmin?.academicYear?.n || "Academic Workspace";
 
   useEffect(() => {
     const handleRouteChangeStart = () => setLoading(true);
@@ -157,13 +168,7 @@ function ComponentWrapper({
   }, [search, canSearchStudents]);
 
   const changePage = (route: string) => {
-    router.push(
-      {
-        pathname: route,
-      },
-      undefined,
-      { shallow: true }
-    );
+    router.push({ pathname: route }, undefined, { shallow: true });
   };
 
   const handleGlobalSearch = () => {
@@ -174,14 +179,17 @@ function ComponentWrapper({
     <>
       {globalSearchState && pathname !== "/student" && (
         <div
-          className="w-full h-full absolute z-[9] opacity-50 bg-black"
+          className="w-full h-full fixed inset-0 z-[9] opacity-60 bg-black backdrop-blur-sm"
           onClick={handleGlobalSearch}
         ></div>
       )}
       <RemoteDrawer
         menuItem={drawerMenu}
-        sessionTitle={role === "SUPER_ADMIN" ? "Spark It (Super Admin)" : "Spark It"}
-        title="Spark It"
+        sessionTitle={role === "SUPER_ADMIN" ? "Spark-It (Super Admin)" : "Spark-It"}
+        title="Spark-It"
+        userName={userName}
+        userRole={userRole}
+        academicLabel={academicLabel}
         isLoginPage={isLoginPage}
         pathname={pathname}
         image={process.env.BASE_URL + "images/logo.png"}
@@ -193,21 +201,20 @@ function ComponentWrapper({
             <>
               <EscalatorWarning
                 sx={{
-                  color: "#039c7f",
+                  color: "#818CF8",
                   position: "absolute",
                   zIndex: "10",
-                  top: "6px",
-                  left: "12px",
+                  top: "9px",
+                  left: "14px",
                 }}
               />
               <Autocomplete
                 fullWidth
-                className="sm:!w-[550px] !w-[200px] cursor-pointer"
+                className="sm:!w-[520px] !w-[230px] cursor-pointer"
                 id="student"
                 options={students || []}
                 getOptionLabel={(option) => option.name || ""}
                 onChange={(_event, newValue) => {
-                  setStudentAllId(newValue);
                   handleGlobalSearch();
                   if (newValue?.id) {
                     changePage(`/student/${newValue?.id}`);
@@ -235,18 +242,16 @@ function ComponentWrapper({
                 renderOption={(props, option) => (
                   <li {...props}>
                     <div
-                      className="cursor-pointer"
+                      className="cursor-pointer py-1"
                       onClick={() => {
                         handleGlobalSearch();
                       }}
                     >
-                      <strong>{option.name}</strong>
-                      <br />
-                      <span>Adm. No: {option.admission}</span>
-                      <br />
-                      <span>Class: {option.class}</span>
-                      <br />
-                      <span>Division: {option.batch ?? "--"}</span>
+                      <strong className="text-slate-100">{option.name}</strong>
+                      <div className="text-xs text-slate-400">
+                        Adm. No: {option.admission} · Class: {option.class} · Div:{" "}
+                        {option.batch ?? "--"}
+                      </div>
                     </div>
                   </li>
                 )}
@@ -256,39 +261,21 @@ function ComponentWrapper({
                     {...params}
                     name="student"
                     variant="outlined"
-                    placeholder="Search Student"
+                    placeholder="Search Student..."
                     fullWidth
                     size="small"
                     sx={{
                       "& .MuiOutlinedInput-root": {
-                        borderRadius: "50px",
-                        backgroundColor: "#ffffff",
-                        padding: "10px",
-                        "& fieldset": {
-                          borderColor: "#039c7f",
-                        },
-                        "&:hover fieldset": {
-                          borderColor: "#039c7f",
-                        },
-                        "&.Mui-focused fieldset": {
-                          borderColor: "#039c7f !important",
-                          borderWidth: 3,
-                        },
-                      },
-                      "& .MuiInputLabel-root": {
-                        color: "#039c7f",
-                      },
-                      "& .MuiAutocomplete-listbox": {
-                        borderRadius: "8px",
-                        marginTop: "4px",
-                        boxShadow: "0 2px 10px rgba(0, 0, 0, 0.2)",
+                        borderRadius: "14px",
+                        backgroundColor: "rgba(15, 20, 38, 0.96)",
+                        color: "#F1F5F9",
+                        padding: "6px 10px",
+                        "& fieldset": { borderColor: "rgba(129, 140, 248, 0.45)" },
+                        "&.Mui-focused fieldset": { borderColor: "#818CF8", borderWidth: 2 },
                       },
                       "& .MuiInputBase-input": {
-                        marginLeft: "25px",
-                      },
-                      "& .MuiInputBase-input::placeholder": {
-                        fontSize: "14px",
-                        color: "#a0a0a0",
+                        marginLeft: "28px",
+                        color: "#F1F5F9",
                       },
                     }}
                   />
@@ -302,6 +289,7 @@ function ComponentWrapper({
         <Component {...pageProps} />
         <ToastContainer
           position="bottom-center"
+          theme="dark"
           autoClose={4000}
           hideProgressBar={false}
           newestOnTop

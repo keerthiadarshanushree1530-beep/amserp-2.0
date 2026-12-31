@@ -2,6 +2,9 @@ import { AdminMenuItem, MenuItem, RestrictedMenuItem } from "@/components/MenuIt
 import RemoteDrawer from "@/components/RemoteService/RemoteDrawer";
 import store from "@/redux/store";
 import "@/styles/globals.css";
+import { ThemeProvider } from "@mui/material/styles";
+import CssBaseline from "@mui/material/CssBaseline";
+import { cosmicTheme } from "@/lib/cosmicTheme";
 import { SessionProvider, useSession } from "next-auth/react";
 import type { AppProps } from "next/app";
 import { usePathname } from "next/navigation";
@@ -18,28 +21,30 @@ export default function App({
     (pathname === "/auth/login" || pathname.includes("school/login"));
 
   return (
-    <Provider store={store}>
-      <SessionProvider session={session}>
-        <ComponentWrapper
-          Component={Component} // Pass Component as prop to ComponentWrapper
-          session={session}
-          pathname={pathname}
-          isLoginPage={isLoginPage}
-          {...pageProps}
-        />
-      </SessionProvider>
-    </Provider>
+    <ThemeProvider theme={cosmicTheme}>
+      <CssBaseline />
+      <Provider store={store}>
+        <SessionProvider session={session}>
+          <ComponentWrapper
+            Component={Component}
+            session={session}
+            pathname={pathname}
+            isLoginPage={isLoginPage}
+            {...pageProps}
+          />
+        </SessionProvider>
+      </Provider>
+    </ThemeProvider>
   );
 }
 
 function ComponentWrapper({
   Component,
-  session,
   pathname,
   isLoginPage,
   ...pageProps
 }: {
-  Component: any; // Define Component prop type
+  Component: any;
   session: any;
   pathname: any;
   isLoginPage: boolean;
@@ -78,6 +83,7 @@ function ComponentWrapper({
       <Component {...pageProps} />
       <ToastContainer
         position="bottom-center"
+        theme="dark"
         autoClose={4000}
         hideProgressBar={false}
         newestOnTop

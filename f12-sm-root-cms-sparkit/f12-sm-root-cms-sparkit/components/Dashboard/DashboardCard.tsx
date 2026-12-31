@@ -1,4 +1,5 @@
 import {
+  AutoStories,
   GroupOutlined,
   House,
   MeetingRoomOutlined,
@@ -6,9 +7,129 @@ import {
   RoomPreferencesOutlined,
   SchoolOutlined,
 } from "@mui/icons-material";
+import { Grid } from "@mui/material";
 import CountUp from "react-countup";
 import React from "react";
 import useIsTeacher from "../Utilities/isTeacher";
+
+interface KpiItem {
+  label: string;
+  value: number;
+  subtitle: string;
+  badge: string;
+  icon: React.ReactNode;
+  accent: string;
+  glow: string;
+  sparkPath: string;
+}
+
+const SPARKLINES = [
+  "M 0 22 C 14 22, 18 14, 32 16 C 46 18, 52 9, 68 11 C 82 13, 88 5, 104 4",
+  "M 0 20 C 18 18, 22 10, 38 14 C 54 18, 60 6, 76 9 C 90 11, 96 6, 104 3",
+  "M 0 24 C 15 21, 24 20, 38 14 C 52 8, 66 15, 80 8 C 90 4, 98 6, 104 5",
+  "M 0 22 C 16 19, 26 16, 40 12 C 56 8, 68 12, 82 6 C 92 3, 98 4, 104 2",
+];
+
+function KpiCard({ item, index }: { item: KpiItem; index: number }) {
+  return (
+    <div
+      className="cosmic-glass cosmic-enter"
+      style={{
+        padding: "16px 18px",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        animationDelay: `${index * 60}ms`,
+        position: "relative",
+        overflow: "hidden",
+      }}
+    >
+      {/* Top Row: Icon Badge + Label + Trend Chip */}
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
+          <span
+            style={{
+              width: 30,
+              height: 30,
+              borderRadius: 9,
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              background: `${item.accent}22`,
+              border: `1px solid ${item.accent}44`,
+              color: item.accent,
+            }}
+          >
+            {item.icon}
+          </span>
+          <span style={{ fontSize: 12.5, fontWeight: 500, color: "#94A3B8" }}>
+            {item.label}
+          </span>
+        </div>
+        <span
+          style={{
+            fontSize: 11,
+            fontWeight: 600,
+            padding: "2px 8px",
+            borderRadius: 999,
+            background: "rgba(16, 185, 129, 0.14)",
+            border: "1px solid rgba(16, 185, 129, 0.28)",
+            color: "#34D399",
+          }}
+        >
+          {item.badge}
+        </span>
+      </div>
+
+      {/* Bottom Row: Big Number + Subtitle & Micro Sparkline */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "flex-end",
+          justifyContent: "space-between",
+          gap: 10,
+          marginTop: 14,
+        }}
+      >
+        <div>
+          <div
+            className="tabular-nums"
+            style={{
+              fontSize: 28,
+              fontWeight: 700,
+              lineHeight: 1.1,
+              letterSpacing: "-0.025em",
+              color: "#F8FAFC",
+            }}
+          >
+            <CountUp end={Number(item.value) || 0} duration={1.4} separator="," />
+          </div>
+          <div style={{ fontSize: 11, color: "#64748B", marginTop: 4 }}>
+            {item.subtitle}
+          </div>
+        </div>
+
+        <svg width="104" height="28" viewBox="0 0 104 28" style={{ flexShrink: 0, overflow: "visible" }}>
+          <defs>
+            <linearGradient id={`sparkGrad-${index}`} x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor={item.accent} stopOpacity="0.45" />
+              <stop offset="100%" stopColor={item.glow} stopOpacity="1" />
+            </linearGradient>
+          </defs>
+          <path
+            d={item.sparkPath}
+            fill="none"
+            stroke={`url(#sparkGrad-${index})`}
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            style={{ filter: `drop-shadow(0 0 6px ${item.glow}80)` }}
+          />
+        </svg>
+      </div>
+    </div>
+  );
+}
 
 const DashboardCard = ({
   studentCount,
@@ -28,304 +149,101 @@ const DashboardCard = ({
   notificationCount: number;
 }) => {
   const isTeacher = useIsTeacher();
-  const maxStudentCount = 1000;
-  const studentPercentage = (studentCount / maxStudentCount) * 100;
-  const maxMemberCount = 1000;
-  const memberPercentage = (staffCount / maxMemberCount) * 100;
-  const maxClassCount = 1000;
-  const classPercentage = (classCount / maxClassCount) * 100;
-  const maxDivisionCount = 1000;
-  const divisionPercentage = (divisionCount / maxDivisionCount) * 100;
-  const maxHomeWorkCount = 1000;
-  const homeworkPercentange = (homeWorkCount / maxHomeWorkCount) * 100;
-  const maxClassWorkCount = 1000;
-  const classworkPercentage = (classworkCount / maxClassWorkCount) * 100;
-  const maxNotificationCount = 1000;
-  const notificationPercentage =
-    (notificationCount / maxNotificationCount) * 100;
+
+  const items: KpiItem[] = isTeacher
+    ? [
+        {
+          label: "Students",
+          value: studentCount,
+          subtitle: "Assigned roster",
+          badge: "Active",
+          icon: <SchoolOutlined sx={{ fontSize: 17 }} />,
+          accent: "#34D399",
+          glow: "#10B981",
+          sparkPath: SPARKLINES[0],
+        },
+        {
+          label: "Homework",
+          value: homeWorkCount,
+          subtitle: "Published tasks",
+          badge: "Diary",
+          icon: <House sx={{ fontSize: 17 }} />,
+          accent: "#818CF8",
+          glow: "#6366F1",
+          sparkPath: SPARKLINES[1],
+        },
+        {
+          label: "Classwork",
+          value: classworkCount,
+          subtitle: "Session logs",
+          badge: "Live",
+          icon: <AutoStories sx={{ fontSize: 17 }} />,
+          accent: "#FBBF24",
+          glow: "#F59E0B",
+          sparkPath: SPARKLINES[2],
+        },
+        {
+          label: "Notices",
+          value: notificationCount,
+          subtitle: "Class updates",
+          badge: "Sent",
+          icon: <NotificationsActive sx={{ fontSize: 17 }} />,
+          accent: "#F472B6",
+          glow: "#EC4899",
+          sparkPath: SPARKLINES[3],
+        },
+      ]
+    : [
+        {
+          label: "Students",
+          value: studentCount,
+          subtitle: "Active enrollments",
+          badge: "+Live",
+          icon: <SchoolOutlined sx={{ fontSize: 17 }} />,
+          accent: "#34D399",
+          glow: "#10B981",
+          sparkPath: SPARKLINES[0],
+        },
+        {
+          label: "Members",
+          value: staffCount,
+          subtitle: "Staff & faculty",
+          badge: "Active",
+          icon: <GroupOutlined sx={{ fontSize: 17 }} />,
+          accent: "#818CF8",
+          glow: "#6366F1",
+          sparkPath: SPARKLINES[1],
+        },
+        {
+          label: "Classes",
+          value: classCount,
+          subtitle: "Academic grades",
+          badge: "Synced",
+          icon: <MeetingRoomOutlined sx={{ fontSize: 17 }} />,
+          accent: "#FBBF24",
+          glow: "#F59E0B",
+          sparkPath: SPARKLINES[2],
+        },
+        {
+          label: "Divisions",
+          value: divisionCount,
+          subtitle: "Active sections",
+          badge: "100%",
+          icon: <RoomPreferencesOutlined sx={{ fontSize: 17 }} />,
+          accent: "#22D3EE",
+          glow: "#06B6D4",
+          sparkPath: SPARKLINES[3],
+        },
+      ];
 
   return (
-    <>
-      {isTeacher ? (
-        <div className="container items-center  m-auto ">
-          <div className="flex flex-wrap pb-3 bg-white divide-y rounded-sm shadow-sm xl:divide-x xl:divide-y-0">
-            <div className="w-full p-2 xl:w-1/4 sm:!w-1/4">
-              <div className="flex flex-col">
-                <div className="flex flex-row items-center justify-between px-4 py-4">
-                  <div className="flex mr-4">
-                    <span className="items-center px-4 py-4 m-auto bg-blue-200 rounded-full hover:bg-blue-300">
-                      <SchoolOutlined className="items-center !w-8 !h-8 m-auto text-blue-500 hover:text-blue-600" />
-                    </span>
-                  </div>
-                  <div className="flex-1 pl-1">
-                    <div className="text-xl font-medium text-gray-600">
-                      <CountUp end={studentCount} duration={2.75} delay={0} />
-                    </div>
-                    <div className="text-sm text-gray-400 sm:text-base">
-                      Students
-                    </div>
-                  </div>
-                </div>
-                <div className="px-4 pt-px">
-                  <div className="w-full h-2 bg-gray-200 rounded-md hover:bg-gray-300 overflow-hidden">
-                    <div
-                      className="h-2 bg-blue-500 rounded-md hover:bg-blue-600 over"
-                      style={{ width: `${studentPercentage.toFixed(1)}%` }}
-                    ></div>
-                  </div>
-                  <div className="flex flex-row items-center justify-end w-full py-px text-base text-gray-400">
-                    {/* <p className="flex">change</p> */}
-                    <div className="flex items-center justify-between space-x-2">
-                      <p>{studentPercentage.toFixed(1)}%</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="w-full p-2 xl:w-1/4 sm:!w-1/4">
-              <div className="flex flex-col">
-                <div className="flex flex-row items-center justify-between px-4 py-4">
-                  <div className="flex mr-4">
-                    <span className="items-center px-4 py-4 m-auto bg-red-200 rounded-full hover:bg-red-300">
-                      <House className="items-center !w-8 !h-8 m-auto text-red-500 hover:text-red-600" />
-                    </span>
-                  </div>
-                  <div className="flex-1 pl-1">
-                    <div className="text-xl font-medium text-gray-600">
-                      <CountUp end={homeWorkCount} duration={2.75} delay={0} />
-                    </div>
-                    <div className="text-sm text-gray-400 sm:text-base">
-                      Homework
-                    </div>
-                  </div>
-                </div>
-                <div className="px-4 pt-px">
-                  <div className="w-full h-2 bg-gray-200 rounded-md hover:bg-gray-300 overflow-hidden">
-                    <div
-                      className="h-2 bg-red-500 rounded-md hover:bg-red-600 over"
-                      style={{ width: `${homeworkPercentange.toFixed(1)}%` }}
-                    ></div>
-                  </div>
-                  <div className="flex flex-row items-center justify-end w-full py-px text-base text-gray-400">
-                    {/* <p className="flex">change</p> */}
-                    <div className="flex items-center justify-between space-x-2">
-                      <p>{homeworkPercentange.toFixed(1)}%</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="w-full p-2 xl:w-1/4 sm:!w-1/4">
-              <div className="flex flex-col">
-                <div className="flex flex-row items-center justify-between px-4 py-4">
-                  <div className="flex mr-4">
-                    <span className="items-center px-4 py-4 m-auto bg-yellow-200 rounded-full hover:bg-yellow-300">
-                      <MeetingRoomOutlined className="items-center !w-8 !h-8 m-auto text-yellow-500 hover:text-yellow-600" />
-                    </span>
-                  </div>
-                  <div className="flex-1 pl-1">
-                    <div className="text-xl font-medium text-gray-600">
-                      <CountUp end={classworkCount} duration={2.75} delay={0} />
-                    </div>
-                    <div className="text-sm text-gray-400 sm:text-base">
-                      Classwork
-                    </div>
-                  </div>
-                </div>
-                <div className="px-4 pt-px">
-                  <div className="w-full h-2 bg-gray-200 rounded-md hover:bg-gray-300 overflow-hidden">
-                    <div
-                      className="h-2 bg-yellow-500 rounded-md hover:bg-yellow-600 over"
-                      style={{ width: `${classworkPercentage.toFixed(1)}%` }}
-                    ></div>
-                  </div>
-                  <div className="flex flex-row items-center justify-end w-full py-px text-base text-gray-400">
-                    {/* <p className="flex">change</p> */}
-                    <div className="flex items-center justify-between space-x-2">
-                      <p>{classworkPercentage.toFixed(1)}%</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="w-full p-2 xl:w-1/4 sm:!w-1/4">
-              <div className="flex flex-col">
-                <div className="flex flex-row items-center justify-between px-4 py-4">
-                  <div className="flex mr-4">
-                    <span className="items-center px-4 py-4 m-auto bg-green-200 rounded-full hover:bg-green-300">
-                      <NotificationsActive className="items-center !w-8 !h-8 m-auto text-green-500 hover:text-green-600" />
-                    </span>
-                  </div>
-                  <div className="flex-1 pl-1">
-                    <div className="text-xl font-medium text-gray-600">
-                      <CountUp
-                        end={notificationCount}
-                        duration={2.75}
-                        delay={0}
-                      />
-                    </div>
-                    <div className="text-sm text-gray-400 sm:text-base">
-                      Notices
-                    </div>
-                  </div>
-                </div>
-                <div className="px-4 pt-px">
-                  <div className="w-full h-2 bg-gray-200 rounded-md hover:bg-gray-300 overflow-hidden">
-                    <div
-                      className="h-2 bg-green-500 rounded-md hover:bg-green-600 over"
-                      style={{ width: `${notificationPercentage.toFixed(1)}%` }}
-                    ></div>
-                  </div>
-                  <div className="flex flex-row items-center justify-end w-full py-px text-base text-gray-400">
-                    {/* <p className="flex">change</p> */}
-                    <div className="flex items-center justify-between space-x-2">
-                      <p>{notificationPercentage.toFixed(1)}%</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : (
-        <div className="container items-center  m-auto ">
-          <div className="flex flex-wrap pb-3 bg-white divide-y rounded-sm shadow-sm xl:divide-x xl:divide-y-0">
-            <div className="w-full p-2 xl:w-1/4 sm:!w-1/4">
-              <div className="flex flex-col">
-                <div className="flex flex-row items-center justify-between px-4 py-4">
-                  <div className="flex mr-4">
-                    <span className="items-center px-4 py-4 m-auto bg-blue-200 rounded-full hover:bg-blue-300">
-                      <SchoolOutlined className="items-center !w-8 !h-8 m-auto text-blue-500 hover:text-blue-600" />
-                    </span>
-                  </div>
-                  <div className="flex-1 pl-1">
-                    <div className="text-xl font-medium text-gray-600">
-                      <CountUp end={studentCount} duration={2.75} delay={0} />
-                    </div>
-                    <div className="text-sm text-gray-400 sm:text-base">
-                      Students
-                    </div>
-                  </div>
-                </div>
-                <div className="px-4 pt-px">
-                  <div className="w-full h-2 bg-gray-200 rounded-md hover:bg-gray-300 overflow-hidden">
-                    <div
-                      className="h-2 bg-blue-500 rounded-md hover:bg-blue-600 over"
-                      style={{ width: `${studentPercentage.toFixed(1)}%` }}
-                    ></div>
-                  </div>
-                  <div className="flex flex-row items-center justify-end w-full py-px text-base text-gray-400">
-                    {/* <p className="flex">change</p> */}
-                    <div className="flex items-center justify-between space-x-2">
-                      <p>{studentPercentage.toFixed(1)}%</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="w-full p-2 xl:w-1/4 sm:!w-1/4">
-              <div className="flex flex-col">
-                <div className="flex flex-row items-center justify-between px-4 py-4">
-                  <div className="flex mr-4">
-                    <span className="items-center px-4 py-4 m-auto bg-red-200 rounded-full hover:bg-red-300">
-                      <GroupOutlined className="items-center !w-8 !h-8 m-auto text-red-500 hover:text-red-600" />
-                    </span>
-                  </div>
-                  <div className="flex-1 pl-1">
-                    <div className="text-xl font-medium text-gray-600">
-                      <CountUp end={staffCount} duration={2.75} delay={0} />
-                    </div>
-                    <div className="text-sm text-gray-400 sm:text-base">
-                      Members
-                    </div>
-                  </div>
-                </div>
-                <div className="px-4 pt-px">
-                  <div className="w-full h-2 bg-gray-200 rounded-md hover:bg-gray-300 overflow-hidden">
-                    <div
-                      className="h-2 bg-red-500 rounded-md hover:bg-red-600 over"
-                      style={{ width: `${memberPercentage.toFixed(1)}%` }}
-                    ></div>
-                  </div>
-                  <div className="flex flex-row items-center justify-end w-full py-px text-base text-gray-400">
-                    {/* <p className="flex">change</p> */}
-                    <div className="flex items-center justify-between space-x-2">
-                      <p>{memberPercentage.toFixed(1)}%</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="w-full p-2 xl:w-1/4 sm:!w-1/4">
-              <div className="flex flex-col">
-                <div className="flex flex-row items-center justify-between px-4 py-4">
-                  <div className="flex mr-4">
-                    <span className="items-center px-4 py-4 m-auto bg-yellow-200 rounded-full hover:bg-yellow-300">
-                      <MeetingRoomOutlined className="items-center !w-8 !h-8 m-auto text-yellow-500 hover:text-yellow-600" />
-                    </span>
-                  </div>
-                  <div className="flex-1 pl-1">
-                    <div className="text-xl font-medium text-gray-600">
-                      <CountUp end={classCount} duration={2.75} delay={0} />
-                    </div>
-                    <div className="text-sm text-gray-400 sm:text-base">
-                      Classes
-                    </div>
-                  </div>
-                </div>
-                <div className="px-4 pt-px">
-                  <div className="w-full h-2 bg-gray-200 rounded-md hover:bg-gray-300 overflow-hidden">
-                    <div
-                      className="h-2 bg-yellow-500 rounded-md hover:bg-yellow-600 over"
-                      style={{ width: `${classPercentage.toFixed(1)}%` }}
-                    ></div>
-                  </div>
-                  <div className="flex flex-row items-center justify-end w-full py-px text-base text-gray-400">
-                    {/* <p className="flex">change</p> */}
-                    <div className="flex items-center justify-between space-x-2">
-                      <p>{classPercentage.toFixed(1)}%</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="w-full p-2 xl:w-1/4 sm:!w-1/4">
-              <div className="flex flex-col">
-                <div className="flex flex-row items-center justify-between px-4 py-4">
-                  <div className="flex mr-4">
-                    <span className="items-center px-4 py-4 m-auto bg-green-200 rounded-full hover:bg-green-300">
-                      <RoomPreferencesOutlined className="items-center !w-8 !h-8 m-auto text-green-500 hover:text-green-600" />
-                    </span>
-                  </div>
-                  <div className="flex-1 pl-1">
-                    <div className="text-xl font-medium text-gray-600">
-                      <CountUp end={divisionCount} duration={2.75} delay={0} />
-                    </div>
-                    <div className="text-sm text-gray-400 sm:text-base">
-                      Divisions
-                    </div>
-                  </div>
-                </div>
-                <div className="px-4 pt-px">
-                  <div className="w-full h-2 bg-gray-200 rounded-md hover:bg-gray-300 overflow-hidden">
-                    <div
-                      className="h-2 bg-green-500 rounded-md hover:bg-green-600 over"
-                      style={{ width: `${divisionPercentage.toFixed(1)}%` }}
-                    ></div>
-                  </div>
-                  <div className="flex flex-row items-center justify-end w-full py-px text-base text-gray-400">
-                    {/* <p className="flex">change</p> */}
-                    <div className="flex items-center justify-between space-x-2">
-                      <p>{divisionPercentage.toFixed(1)}%</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-    </>
+    <Grid container spacing={2}>
+      {items.map((item, idx) => (
+        <Grid item xs={12} sm={6} md={3} key={item.label}>
+          <KpiCard item={item} index={idx} />
+        </Grid>
+      ))}
+    </Grid>
   );
 };
 

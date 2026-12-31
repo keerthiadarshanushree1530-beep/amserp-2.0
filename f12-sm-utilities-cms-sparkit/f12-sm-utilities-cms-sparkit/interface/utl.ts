@@ -27,6 +27,10 @@ export interface DrawerProps {
   isLoginPage: boolean;
   pathname: string;
   globalSearchProps?: GlobalSearchProps;
+  userName?: string;
+  userRole?: string;
+  academicLabel?: string;
+  badgeCounts?: Record<string, number | string>;
 }
 
 interface GlobalSearchProps {
