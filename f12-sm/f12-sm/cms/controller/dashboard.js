@@ -24,28 +24,29 @@ exports.cmsDashboard = async (req, res) => {
     try {
 
         const orgId = req.user.orgId;
-        const studentCount = await Student.countDocuments({ orgId : orgId, deletedDate : null }).exec();
-        const staffCount = await OrganizationMemberLink.countDocuments({ orgId : orgId, deletedDate : null }).exec();
-        const classCount = await Class.countDocuments({ orgId : orgId, deletedDate : null }).exec();
-        const batchCount = await Division.countDocuments({ orgId : orgId, deletedDate : null }).exec();
         const currentDate = new Date();
         const formattedDate = currentDate.toISOString().substr(5, 5);
-        const bdayCount = await Student.countDocuments({ orgId: orgId, deletedDate : null, dobDate : formattedDate });
-
-       /* let bdayArr = [];
-        for (let i = 0; i < bdayList.length; i++) {
-            const name = [bdayList[i].firstName, bdayList[i].middleName, bdayList[i].lastName].filter(Boolean).join(' ');
-            const profileImage = await getFileUrl(bdayList[i].id, 'STUDENT_IMAGE') ?? null;
-            bdayArr.push({
-                n: name,
-                si: profileImage
-            })
-        }*/
-
         const datesOfCurrentWeek = getDatesOfCurrentWeek();
-        const attendances = await Attendance.find({ orgId : orgId, deletedDate : null, dateVal : { '$in' : datesOfCurrentWeek} }).select('dateVal item');
-        let resArr = [];
 
+        const [
+            studentCount,
+            staffCount,
+            classCount,
+            batchCount,
+            bdayCount,
+            attendances,
+            academicData,
+        ] = await Promise.all([
+            Student.countDocuments({ orgId : orgId, deletedDate : null }).exec(),
+            OrganizationMemberLink.countDocuments({ orgId : orgId, deletedDate : null }).exec(),
+            Class.countDocuments({ orgId : orgId, deletedDate : null }).exec(),
+            Division.countDocuments({ orgId : orgId, deletedDate : null }).exec(),
+            Student.countDocuments({ orgId: orgId, deletedDate : null, dobDate : formattedDate }).exec(),
+            Attendance.find({ orgId : orgId, deletedDate : null, dateVal : { '$in' : datesOfCurrentWeek} }).select('dateVal item').lean().exec(),
+            Academics.findOne({ deletedDate : null, orgId : orgId, isActive : true }).select('name id startDate endDate').sort({'createdDate' : -1}).lean().exec(),
+        ]);
+
+        let resArr = [];
         let attArr = [];
         for (let i = 0; i < attendances.length; i++) {
             const item = attendances[i].item;
@@ -67,8 +68,6 @@ exports.cmsDashboard = async (req, res) => {
                 })
             }
         }
-        //TAKE LATEST ACADEMIC YEAR ID
-        const academicData = await Academics.findOne({ deletedDate : null, orgId : orgId, isActive : true }).select('name id startDate endDate').sort({'createdDate' : -1});
         return res.status(RESPONSE_CODES.OK).json(createSuccessResponse({
             ay: {
                 i: academicData?.id??null,

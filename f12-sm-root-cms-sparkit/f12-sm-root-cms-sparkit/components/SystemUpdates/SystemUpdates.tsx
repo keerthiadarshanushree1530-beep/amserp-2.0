@@ -144,24 +144,31 @@ export default function SystemUpdates() {
 
   const accessToken = session?.accessToken as string | undefined;
 
-  const fetchStackSnapshot = async (token: string) => {
-    const res = await fetch(`${API_BASE}/user/cms/system-updates/check`, {
-      headers: {
-        "Content-Type": "application/json",
-        authorization: token,
-      },
-    });
-    const json = await res.json().catch(() => ({}));
+  const fetchStackSnapshot = async (token: string, forceRefresh = false) => {
+    const checkUrl = forceRefresh
+      ? `${API_BASE}/user/cms/system-updates/check?refresh=1`
+      : `${API_BASE}/user/cms/system-updates/check`;
+    const [res, statusRes] = await Promise.all([
+      fetch(checkUrl, {
+        headers: {
+          "Content-Type": "application/json",
+          authorization: token,
+        },
+      }),
+      fetch(`${API_BASE}/user/cms/system-updates/status`, {
+        headers: {
+          "Content-Type": "application/json",
+          authorization: token,
+        },
+      }),
+    ]);
+    const [json, statusJson] = await Promise.all([
+      res.json().catch(() => ({})),
+      statusRes.json().catch(() => ({})),
+    ]);
     if (!res.ok || !json?.success) {
       throw new Error(json?.meta?.message || `Request failed (${res.status})`);
     }
-    const statusRes = await fetch(`${API_BASE}/user/cms/system-updates/status`, {
-      headers: {
-        "Content-Type": "application/json",
-        authorization: token,
-      },
-    });
-    const statusJson = await statusRes.json().catch(() => ({}));
     const runs =
       statusRes.ok && statusJson?.success
         ? statusJson.data?.githubRuns || []
@@ -174,7 +181,7 @@ export default function SystemUpdates() {
     setLoading(true);
     setErrorMsg("");
     try {
-      const { checkData, runs } = await fetchStackSnapshot(accessToken);
+      const { checkData, runs } = await fetchStackSnapshot(accessToken, true);
       setData(checkData);
       setGithubRuns(runs);
     } catch (err: any) {
@@ -187,32 +194,12 @@ export default function SystemUpdates() {
   useEffect(() => {
     if (!accessToken) return;
     let active = true;
-    fetch(`${API_BASE}/user/cms/system-updates/check`, {
-      headers: {
-        "Content-Type": "application/json",
-        authorization: accessToken,
-      },
-    })
-      .then((res) => res.json().then((json) => ({ ok: res.ok, status: res.status, json })))
-      .then(async ({ ok, status, json }) => {
+    fetchStackSnapshot(accessToken, false)
+      .then(({ checkData, runs }) => {
         if (!active) return;
-        if (!ok || !json?.success) {
-          throw new Error(json?.meta?.message || `Request failed (${status})`);
-        }
-        setData(json.data);
+        setData(checkData);
+        setGithubRuns(runs);
         setErrorMsg("");
-        try {
-          const statusRes = await fetch(`${API_BASE}/user/cms/system-updates/status`, {
-            headers: {
-              "Content-Type": "application/json",
-              authorization: accessToken,
-            },
-          });
-          const statusJson = await statusRes.json().catch(() => ({}));
-          if (active && statusRes.ok && statusJson?.success) {
-            setGithubRuns(statusJson.data?.githubRuns || []);
-          }
-        } catch (_) {}
       })
       .catch((err: any) => {
         if (active) {

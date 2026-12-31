@@ -230,10 +230,12 @@ exports.getDashboardData = async (req, res) => {
     try {
 
         logger.debug("Fetching dashboard data");
-        const gu = await User.countDocuments({ roles: { $in: ['GUEST'] } }).exec();
-        const t = await User.countDocuments({ roles: { $in: ['TEACHER'] } }).exec();
-        const p = await User.countDocuments({ roles: { $in: ['PARENT'] } }).exec();
-        const s = await User.countDocuments({ roles: { $in: ['STAFF'] } }).exec();
+        const [gu, t, p, s] = await Promise.all([
+            User.countDocuments({ roles: { $in: ['GUEST'] } }).exec(),
+            User.countDocuments({ roles: { $in: ['TEACHER'] } }).exec(),
+            User.countDocuments({ roles: { $in: ['PARENT'] } }).exec(),
+            User.countDocuments({ roles: { $in: ['STAFF'] } }).exec(),
+        ]);
         res.status(RESPONSE_CODES.OK).json(createSuccessResponse({
             gu,
             t,

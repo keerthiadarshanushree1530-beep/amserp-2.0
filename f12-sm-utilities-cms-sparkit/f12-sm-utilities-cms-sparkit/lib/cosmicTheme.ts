@@ -39,8 +39,7 @@ export const cosmicTheme = createTheme({
       styleOverrides: {
         root: {
           backgroundImage:
-            "linear-gradient(145deg, rgba(20, 26, 48, 0.78) 0%, rgba(11, 15, 29, 0.72) 100%)",
-          backdropFilter: "blur(20px) saturate(140%)",
+            "linear-gradient(145deg, rgba(20, 26, 48, 0.88) 0%, rgba(11, 15, 29, 0.84) 100%)",
           border: "1px solid rgba(255, 255, 255, 0.08)",
           color: "#F1F5F9",
         },

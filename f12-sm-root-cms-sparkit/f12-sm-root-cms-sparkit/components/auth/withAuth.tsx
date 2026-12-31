@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/router";
-import { NextPageContext } from "next";
-import { getSession, signOut, useSession } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 import { Box, Button, Paper, Typography } from "@mui/material";
 import { getEffectiveRole, isRouteAllowedForRole } from "@/lib/roles";
 
@@ -31,6 +30,15 @@ export default function withAuth(
         router.replace("/auth/login");
       }
     }, [status, session, router]);
+
+    if (authorisationRequired && status === "loading") {
+      return (
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <div className="cosmic-bento-skeleton" style={{ height: 120 }} />
+          <div className="cosmic-bento-skeleton" style={{ height: 280 }} />
+        </div>
+      );
+    }
 
     if (authorisationRequired && (!session || !session.accessToken)) {
       return null;
@@ -88,28 +96,6 @@ export default function withAuth(
 
     return <InnerComponent {...props} shortCode={shortCode} />;
   }
-
-  Auth.getInitialProps = async (context: NextPageContext) => {
-    const { res } = context;
-
-    if (!res) {
-      return {};
-    }
-    const session = await getSession(context);
-    if (!session && authorisationRequired) {
-      res.writeHead(302, {
-        Location: `/auth/login`,
-      });
-      res.end();
-      return;
-    }
-    return {
-      session,
-      ...(InnerComponent.getInitialProps
-        ? await InnerComponent.getInitialProps(context)
-        : {}),
-    };
-  };
 
   return Auth;
 }

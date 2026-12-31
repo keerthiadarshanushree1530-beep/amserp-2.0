@@ -56,10 +56,9 @@ export const cosmicTheme = createTheme({
       styleOverrides: {
         root: {
           backgroundImage:
-            "linear-gradient(145deg, rgba(20, 26, 48, 0.78) 0%, rgba(11, 15, 29, 0.72) 100%)",
-          backdropFilter: "blur(20px) saturate(140%)",
+            "linear-gradient(145deg, rgba(20, 26, 48, 0.88) 0%, rgba(11, 15, 29, 0.84) 100%)",
           border: "1px solid rgba(255, 255, 255, 0.08)",
-          boxShadow: "inset 0 1px 0 rgba(255,255,255,0.06), 0 16px 40px -12px rgba(0,0,0,0.65)",
+          boxShadow: "inset 0 1px 0 rgba(255,255,255,0.06), 0 14px 36px -12px rgba(0,0,0,0.65)",
           color: "#F1F5F9",
         },
       },
@@ -69,10 +68,9 @@ export const cosmicTheme = createTheme({
         root: {
           borderRadius: 16,
           backgroundImage:
-            "linear-gradient(145deg, rgba(20, 26, 48, 0.72) 0%, rgba(11, 15, 29, 0.62) 100%)",
-          backdropFilter: "blur(22px) saturate(140%)",
+            "linear-gradient(145deg, rgba(20, 26, 48, 0.86) 0%, rgba(11, 15, 29, 0.82) 100%)",
           border: "1px solid rgba(255, 255, 255, 0.08)",
-          boxShadow: "inset 0 1px 0 rgba(255,255,255,0.07), 0 18px 42px -14px rgba(0,0,0,0.65)",
+          boxShadow: "inset 0 1px 0 rgba(255,255,255,0.07), 0 14px 36px -14px rgba(0,0,0,0.65)",
         },
       },
     },

@@ -398,9 +398,17 @@ async function writeAuditLog(entry) {
   }
 }
 
+const STACK_CHECK_CACHE_TTL_MS = 5 * 60 * 1000;
+
 exports.checkStackStatus = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   try {
+    const forceRefresh = req.query?.refresh === '1' || req.query?.refresh === 'true';
+    const cached = global.__stackCheckCache;
+    if (!forceRefresh && cached && Date.now() - cached.ts < STACK_CHECK_CACHE_TTL_MS) {
+      return res.status(RESPONSE_CODES.OK).json(createSuccessResponse(cached.payload));
+    }
+
     const manifest = await loadCurrentManifest();
     const allNpmPkgs = [
       ...TRACKED_PACKAGES.backend,
@@ -511,22 +519,23 @@ exports.checkStackStatus = async (req, res) => {
     const majorUpdateCount = outdatedItems.filter((i) => i.status === 'major').length;
     const upToDateCount = flatItems.filter((i) => i.status === 'up-to-date').length;
 
-    return res.status(RESPONSE_CODES.OK).json(
-      createSuccessResponse({
-        checkedAt: new Date().toISOString(),
-        manifestSource: manifest.source || 'snapshot',
-        autoUpdateCapability: getAutoUpdateCapability(),
-        summary: {
-          totalChecked: flatItems.length,
-          outdatedCount: outdatedItems.length,
-          safeUpdateCount,
-          majorUpdateCount,
-          upToDateCount,
-        },
-        stacks,
-        recentLogs,
-      })
-    );
+    const responsePayload = {
+      checkedAt: new Date().toISOString(),
+      manifestSource: manifest.source || 'snapshot',
+      autoUpdateCapability: getAutoUpdateCapability(),
+      summary: {
+        totalChecked: flatItems.length,
+        outdatedCount: outdatedItems.length,
+        safeUpdateCount,
+        majorUpdateCount,
+        upToDateCount,
+      },
+      stacks,
+      recentLogs,
+    };
+    global.__stackCheckCache = { ts: Date.now(), payload: responsePayload };
+
+    return res.status(RESPONSE_CODES.OK).json(createSuccessResponse(responsePayload));
   } catch (exception) {
     logger.error(exception);
     return res
@@ -536,6 +545,7 @@ exports.checkStackStatus = async (req, res) => {
 };
 
 exports.applyStackUpdates = async (req, res) => {
+  global.__stackCheckCache = null;
   try {
     const password = req.body?.password;
     const mode = req.body?.mode === 'all' ? 'all' : 'safe';

@@ -28,7 +28,7 @@ body {
     radial-gradient(ellipse 68% 54% at 46% 18%, rgba(79, 70, 229, 0.24) 0%, transparent 65%),
     radial-gradient(ellipse 52% 48% at 88% 20%, rgba(6, 182, 212, 0.18) 0%, transparent 62%),
     radial-gradient(ellipse 58% 52% at 62% 88%, rgba(236, 72, 153, 0.18) 0%, rgba(139, 92, 246, 0.12) 45%, transparent 72%) !important;
-  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
   color-scheme: dark;
   -webkit-font-smoothing: antialiased;
 }
@@ -47,13 +47,11 @@ p {
 
 /* Cosmic Glass Surfaces & 2027 Bento Animations */
 .cosmic-glass {
-  background: var(--cosmic-glass-bg);
-  backdrop-filter: blur(22px) saturate(140%);
-  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  background: linear-gradient(145deg, rgba(20, 26, 48, 0.86) 0%, rgba(11, 15, 29, 0.82) 100%);
   border: 1px solid var(--cosmic-glass-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 44px -16px rgba(0, 0, 0, 0.72);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 36px -14px rgba(0, 0, 0, 0.72);
   border-radius: 16px;
-  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.18s ease;
 }
 
 .cosmic-glass:hover {
@@ -63,11 +61,9 @@ p {
 .cosmic-bento-skeleton {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(145deg, rgba(25, 32, 58, 0.56) 0%, rgba(13, 18, 35, 0.42) 100%);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  background: linear-gradient(145deg, rgba(25, 32, 58, 0.72) 0%, rgba(13, 18, 35, 0.65) 100%);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 20px 50px -20px rgba(0, 0, 0, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   border-radius: 18px;
 }
 
@@ -78,11 +74,11 @@ p {
   background: linear-gradient(
     115deg,
     transparent 20%,
-    rgba(255, 255, 255, 0.07) 48%,
-    rgba(129, 140, 248, 0.09) 52%,
+    rgba(255, 255, 255, 0.06) 48%,
+    rgba(129, 140, 248, 0.08) 52%,
     transparent 80%
   );
-  animation: cosmicShimmerSweep 1.5s infinite ease-in-out;
+  animation: cosmicShimmerSweep 1.3s infinite ease-in-out;
 }
 
 @keyframes cosmicShimmerSweep {
@@ -93,18 +89,16 @@ p {
 @keyframes cosmicCardEnter {
   0% {
     opacity: 0;
-    transform: translateY(10px) scale(0.992);
-    filter: blur(4px);
+    transform: translateY(6px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
-    filter: blur(0);
+    transform: translateY(0);
   }
 }
 
 .cosmic-enter {
-  animation: cosmicCardEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cosmicCardEnter 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Global Adaptive Legacy Surface Overrides inside Main Workspace */
@@ -113,8 +107,7 @@ p {
 .cosmic-shell .bg-\[\#ffffff\]:not(input):not(button),
 .cosmic-shell .bg-gray-50,
 .cosmic-shell .bg-gray-100 {
-  background: linear-gradient(145deg, rgba(19, 25, 46, 0.7) 0%, rgba(11, 15, 29, 0.62) 100%) !important;
-  backdrop-filter: blur(18px);
+  background: linear-gradient(145deg, rgba(19, 25, 46, 0.86) 0%, rgba(11, 15, 29, 0.8) 100%) !important;
   border-color: rgba(255, 255, 255, 0.08) !important;
   color: #f1f5f9 !important;
 }
@@ -410,8 +403,7 @@ table td:last-child {
 /* Mini Header */
 .tw-mini-header {
   @apply !w-full !flex-wrap !flex !items-center !justify-between !px-5 !py-4 mb-3;
-  background: var(--cosmic-glass-bg) !important;
-  backdrop-filter: blur(20px);
+  background: linear-gradient(145deg, rgba(20, 26, 48, 0.86) 0%, rgba(11, 15, 29, 0.82) 100%) !important;
   border: 1px solid var(--cosmic-glass-border) !important;
   border-radius: 16px !important;
 }
@@ -487,9 +479,8 @@ table td:last-child {
 /* View Containers */
 .tw-view-container {
   @apply p-6 rounded-2xl;
-  background: var(--cosmic-glass-bg) !important;
+  background: linear-gradient(145deg, rgba(20, 26, 48, 0.86) 0%, rgba(11, 15, 29, 0.82) 100%) !important;
   border: 1px solid var(--cosmic-glass-border) !important;
-  backdrop-filter: blur(20px);
 }
 
 .tw-main-text {

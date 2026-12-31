@@ -43,7 +43,7 @@ const openedMixin = (theme: Theme): CSSObject => ({
   overflowX: "hidden",
   background:
     "linear-gradient(180deg, rgba(13, 17, 34, 0.92) 0%, rgba(9, 12, 24, 0.95) 100%)",
-  backdropFilter: "blur(26px) saturate(140%)",
+  backdropFilter: "blur(10px)",
   borderRight: "1px solid rgba(255, 255, 255, 0.08)",
   boxShadow: "8px 0 32px rgba(0, 0, 0, 0.45)",
 });
@@ -59,8 +59,8 @@ const closedMixin = (theme: Theme): CSSObject => ({
     width: `calc(${theme.spacing(9)} + 2px)`,
   },
   background:
-    "linear-gradient(180deg, rgba(13, 17, 34, 0.92) 0%, rgba(9, 12, 24, 0.95) 100%)",
-  backdropFilter: "blur(26px) saturate(140%)",
+    "linear-gradient(180deg, rgba(13, 17, 34, 0.94) 0%, rgba(9, 12, 24, 0.97) 100%)",
+  backdropFilter: "blur(10px)",
   borderRight: "1px solid rgba(255, 255, 255, 0.08)",
 });
 

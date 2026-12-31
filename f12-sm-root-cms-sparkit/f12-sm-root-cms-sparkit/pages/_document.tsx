@@ -7,6 +7,12 @@ export default function Document() {
         <title>AMSERP · Spark-It SM</title>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://amserp2-user-cms.vercel.app" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://amserp2-utl-cms.vercel.app" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://amserp2-backend.vercel.app" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://amserp2-user-cms.vercel.app" />
+        <link rel="dns-prefetch" href="https://amserp2-utl-cms.vercel.app" />
+        <link rel="dns-prefetch" href="https://amserp2-backend.vercel.app" />
         <link
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
           rel="stylesheet"

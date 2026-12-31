@@ -20,6 +20,7 @@ import { Provider, useDispatch, useSelector } from "react-redux";
 import { ToastContainer } from "react-toastify";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
+import { getMfInstance } from "@/lib/mfRuntime";
 import ProgressBar from "@/components/Utilities/ProgressBar";
 import { Autocomplete, TextField, styled, autocompleteClasses } from "@mui/material";
 import {
@@ -162,10 +163,14 @@ function ComponentWrapper({
   };
 
   useEffect(() => {
-    if (sessionData && canSearchStudents) {
+    getMfInstance();
+  }, []);
+
+  useEffect(() => {
+    if (sessionData && canSearchStudents && (open || globalSearchState)) {
       getAllStudentList();
     }
-  }, [search, canSearchStudents]);
+  }, [search, canSearchStudents, open, globalSearchState]);
 
   const changePage = (route: string) => {
     router.push({ pathname: route }, undefined, { shallow: true });

@@ -100,8 +100,8 @@ export default function Login({
           borderRadius: 24,
           overflow: "hidden",
           background:
-            "linear-gradient(145deg, rgba(18, 24, 44, 0.78) 0%, rgba(10, 14, 28, 0.72) 100%)",
-          backdropFilter: "blur(26px) saturate(140%)",
+            "linear-gradient(145deg, rgba(18, 24, 44, 0.88) 0%, rgba(10, 14, 28, 0.86) 100%)",
+          backdropFilter: "blur(12px)",
           border: "1px solid rgba(255, 255, 255, 0.1)",
           boxShadow:
             "inset 0 1px 0 rgba(255,255,255,0.1), 0 32px 80px -20px rgba(0,0,0,0.85)",

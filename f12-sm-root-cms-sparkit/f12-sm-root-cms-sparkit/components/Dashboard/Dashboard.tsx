@@ -30,7 +30,22 @@ export default function Dashboard() {
   const [outdatedSummary, setOutdatedSummary] = useState<{
     outdatedCount: number;
     safeUpdateCount: number;
-  } | null>(null);
+  } | null>(() => {
+    if (typeof window === "undefined") return null;
+    try {
+      const cachedRaw = sessionStorage.getItem("amserp_stack_badge_v1");
+      if (cachedRaw) {
+        const parsed = JSON.parse(cachedRaw);
+        if (parsed && Date.now() - parsed.ts < 3 * 60 * 1000 && parsed.outdatedCount > 0) {
+          return {
+            outdatedCount: parsed.outdatedCount,
+            safeUpdateCount: parsed.safeUpdateCount ?? 0,
+          };
+        }
+      }
+    } catch {}
+    return null;
+  });
   const adminStatus = useSelector(
     (state: any) => state.dashboardStoreView.status
   );
@@ -58,6 +73,15 @@ export default function Dashboard() {
   useEffect(() => {
     if (!isSuperAdmin || !session?.accessToken || !process.env.APIURL) return;
     let active = true;
+    try {
+      const cachedRaw = sessionStorage.getItem("amserp_stack_badge_v1");
+      if (cachedRaw) {
+        const parsed = JSON.parse(cachedRaw);
+        if (parsed && Date.now() - parsed.ts < 3 * 60 * 1000) {
+          return;
+        }
+      }
+    } catch {}
     fetch(`${process.env.APIURL.replace(/\/$/, "")}/user/cms/system-updates/check`, {
       headers: {
         "Content-Type": "application/json",
@@ -66,10 +90,22 @@ export default function Dashboard() {
     })
       .then((r) => r.json())
       .then((json) => {
-        if (active && json?.success && json?.data?.summary?.outdatedCount > 0) {
+        if (!active || !json?.success) return;
+        const sum = json?.data?.summary;
+        try {
+          sessionStorage.setItem(
+            "amserp_stack_badge_v1",
+            JSON.stringify({
+              ts: Date.now(),
+              outdatedCount: sum?.outdatedCount ?? 0,
+              safeUpdateCount: sum?.safeUpdateCount ?? 0,
+            })
+          );
+        } catch {}
+        if (sum?.outdatedCount > 0) {
           setOutdatedSummary({
-            outdatedCount: json.data.summary.outdatedCount,
-            safeUpdateCount: json.data.summary.safeUpdateCount ?? 0,
+            outdatedCount: sum.outdatedCount,
+            safeUpdateCount: sum.safeUpdateCount ?? 0,
           });
         }
       })
