@@ -774,11 +774,14 @@ export default function UtlDrawer({
               variant="temporary"
               open={mobileOpen}
               onClose={() => setMobileOpen(false)}
+              transitionDuration={{ enter: 180, exit: 150 }}
               ModalProps={{ keepMounted: true }}
               className="nav-menu"
               PaperProps={{
                 sx: {
                   width: 268,
+                  boxSizing: "border-box",
+                  overflowX: "hidden",
                   background:
                     "linear-gradient(175deg, #312E81 0%, #4338CA 45%, #6D28D9 82%, #7E22CE 100%)",
                   borderRight: "1px solid rgba(99, 102, 241, 0.28)",

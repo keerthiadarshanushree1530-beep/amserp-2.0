@@ -601,25 +601,36 @@ export default function SystemUpdates() {
                     </Typography>
 
                     <RadioGroup
-                      row
                       value={updateMode}
                       onChange={(e) => setUpdateMode(e.target.value as "safe" | "all")}
+                      sx={{
+                        display: "flex",
+                        flexDirection: { xs: "column", sm: "row" },
+                        gap: { xs: 0.5, sm: 2 },
+                      }}
                     >
                       <FormControlLabel
                         value="safe"
                         control={<Radio size="small" />}
                         label="Safe Updates Only (Patch & Minor — Recommended)"
-                        sx={{ color: "#0F172A" }}
+                        sx={{ color: "#0F172A", mr: 0 }}
                       />
                       <FormControlLabel
                         value="all"
                         control={<Radio size="small" />}
                         label="Full Upgrade (Includes Major Versions)"
-                        sx={{ color: "#0F172A" }}
+                        sx={{ color: "#0F172A", mr: 0 }}
                       />
                     </RadioGroup>
 
-                    <Stack direction="row" flexWrap="wrap" gap={1.5} sx={{ mt: 0.5 }}>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        gap: { xs: 0.5, sm: 1.5 },
+                        mt: 1,
+                      }}
+                    >
                       {[
                         { id: "backend", label: "Backend API (f12-sm)" },
                         { id: "rootCms", label: "Main CMS Host" },
@@ -637,10 +648,10 @@ export default function SystemUpdates() {
                             />
                           }
                           label={target.label}
-                          sx={{ color: "#1E293B" }}
+                          sx={{ color: "#1E293B", mr: 0, width: { xs: "100%", sm: "auto" } }}
                         />
                       ))}
-                    </Stack>
+                    </Box>
                   </Box>
 
                   <Button

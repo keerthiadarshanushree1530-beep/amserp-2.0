@@ -37,7 +37,7 @@ function KpiCard({ item, index }: { item: KpiItem; index: number }) {
     <div
       className="cosmic-enter"
       style={{
-        padding: "16px 18px",
+        padding: "14px 14px",
         height: "100%",
         display: "flex",
         flexDirection: "column",
@@ -53,16 +53,17 @@ function KpiCard({ item, index }: { item: KpiItem; index: number }) {
       }}
     >
       {/* Top Row: Icon Badge + Label + Trend Chip */}
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 4, flexWrap: "wrap" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 7, minWidth: 0 }}>
           <span
             style={{
-              width: 32,
-              height: 32,
-              borderRadius: 10,
+              width: 28,
+              height: 28,
+              borderRadius: 8,
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
+              flexShrink: 0,
               background: "#FFFFFF",
               border: `1px solid ${item.cardBorder}`,
               color: item.accent,
@@ -71,19 +72,21 @@ function KpiCard({ item, index }: { item: KpiItem; index: number }) {
           >
             {item.icon}
           </span>
-          <span style={{ fontSize: 13, fontWeight: 700, color: "#1E293B" }}>
+          <span style={{ fontSize: 12.5, fontWeight: 700, color: "#1E293B" }}>
             {item.label}
           </span>
         </div>
         <span
           style={{
-            fontSize: 11,
+            fontSize: 10,
             fontWeight: 700,
-            padding: "2px 9px",
+            padding: "2px 7px",
             borderRadius: 999,
             background: "linear-gradient(135deg, #D1FAE5, #ECFDF5)",
             border: "1px solid rgba(16, 185, 129, 0.35)",
             color: "#065F46",
+            whiteSpace: "nowrap",
+            flexShrink: 0,
           }}
         >
           {item.badge}

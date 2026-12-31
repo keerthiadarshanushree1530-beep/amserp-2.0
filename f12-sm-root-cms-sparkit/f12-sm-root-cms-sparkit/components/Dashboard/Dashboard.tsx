@@ -190,12 +190,19 @@ export default function Dashboard() {
           severity="warning"
           sx={{
             mb: 2,
-            alignItems: "center",
+            display: "flex",
+            flexDirection: { xs: "column", sm: "row" },
+            alignItems: { xs: "flex-start", sm: "center" },
             background:
               "linear-gradient(90deg, #FFFBEB 0%, #EEF2FF 100%)",
             border: "1px solid rgba(217, 119, 6, 0.38)",
             color: "#78350F",
             fontWeight: 600,
+            "& .MuiAlert-action": {
+              pl: { xs: 0, sm: 2 },
+              pt: { xs: 1, sm: 0 },
+              ml: { xs: 0, sm: "auto" },
+            },
           }}
           action={
             <Button
@@ -246,7 +253,7 @@ export default function Dashboard() {
 
           {/* Row 3: 5-col Recent Activity/Notices + 4-col Campus Distribution + 3-col Academic Core */}
           <Grid container spacing={2}>
-            <Grid item xs={12} md={6} lg={5}>
+            <Grid item xs={12} sm={6} lg={5}>
               {isTeacher && dashboard?.notificationList?.length > 0 ? (
                 <DashboardNotification notifications={dashboard?.notificationList} />
               ) : (
@@ -347,7 +354,7 @@ export default function Dashboard() {
               )}
             </Grid>
 
-            <Grid item xs={12} md={6} lg={4}>
+            <Grid item xs={12} sm={6} lg={4}>
               <div
                 className="cosmic-glass cosmic-enter"
                 style={{
@@ -412,7 +419,7 @@ export default function Dashboard() {
               </div>
             </Grid>
 
-            <Grid item xs={12} md={12} lg={3}>
+            <Grid item xs={12} sm={12} lg={3}>
               <DashboardAcademic
                 academic={dashboard?.academicYear ?? []}
                 isSuperAdmin={isSuperAdmin}
