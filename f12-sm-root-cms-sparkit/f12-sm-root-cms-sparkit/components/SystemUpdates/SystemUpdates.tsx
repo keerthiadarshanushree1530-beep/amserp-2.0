@@ -387,13 +387,13 @@ export default function SystemUpdates() {
             Backend, Web CMS modules, and Mobile App (Android APK & iOS), and authorize verified full-system updates.
           </Typography>
         </Box>
-        <Stack direction="row" spacing={1.5}>
+        <Stack direction="row" spacing={1.5} sx={{ flexShrink: 0 }}>
           <Button
             variant="outlined"
             startIcon={loading ? <CircularProgress size={16} /> : <Refresh />}
             onClick={refreshStatus}
             disabled={loading}
-            sx={{ borderColor: "rgba(129, 140, 248, 0.5)", color: "#A5B4FC" }}
+            sx={{ borderColor: "rgba(129, 140, 248, 0.5)", color: "#A5B4FC", whiteSpace: "nowrap" }}
           >
             Re-Scan Stacks
           </Button>
@@ -405,6 +405,7 @@ export default function SystemUpdates() {
             sx={{
               background: "linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)",
               "&:hover": { background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%)" },
+              whiteSpace: "nowrap",
             }}
           >
             Auto-Update Entire Website & App
