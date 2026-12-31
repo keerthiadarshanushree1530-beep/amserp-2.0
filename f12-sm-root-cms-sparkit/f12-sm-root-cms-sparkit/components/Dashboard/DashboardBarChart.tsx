@@ -169,7 +169,7 @@ export default function DashboardBarChart({ attendance }: { attendance: any }) {
       <div style={{ position: "relative", width: "100%", flex: 1 }}>
         <svg
           viewBox={`0 0 ${width} ${height}`}
-          style={{ width: "100%", height: 225, display: "block", overflow: "visible" }}
+          style={{ width: "100%", height: "auto", maxHeight: 235, display: "block", overflow: "visible" }}
         >
           <defs>
             <linearGradient id="attStrokeGrad" x1="0" y1="0" x2="1" y2="0">
@@ -333,6 +333,7 @@ export default function DashboardBarChart({ attendance }: { attendance: any }) {
               fontSize: 12,
               color: "#FFFFFF",
               boxShadow: "0 8px 20px rgba(49, 46, 129, 0.35)",
+              maxWidth: "calc(100% - 16px)",
               pointerEvents: "none",
             }}
           >

@@ -23,45 +23,50 @@ export default function UtlMinHeader({
   FilterIcon,
 }: MinHeaderProps) {
   return (
-    <header className={`tw-mini-header `}>
-      <div className={` tw-sub-header-container  `}>
-        {Icon && <Icon className={`tw-header-icon`} />}
-        <p className={`tw-icon-title `}>{title}</p>
+    <header className="tw-mini-header relative gap-3">
+      <div className="tw-sub-header-container">
+        {Icon && <Icon className="tw-header-icon" />}
+        <p className="tw-icon-title">{title}</p>
       </div>
-      <div
-        className={`flex items-center w-full sm:!w-auto justify-center sm:justify-normal `}
-      >
+      <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
         {handleSearch && (
-          <UtlSearch functionIn={handleSearch} title={searchTitle} />
+          <div className="flex-1 min-w-[160px] sm:flex-initial">
+            <UtlSearch functionIn={handleSearch} title={searchTitle} />
+          </div>
         )}
-        {handleFilter && (
-          <Tooltip title="Filter" arrow>
-            {FilterIcon ? (
-              <FilterIcon
+        <div className="flex items-center gap-1 shrink-0">
+          {handleFilter && (
+            <Tooltip title="Filter" arrow>
+              {FilterIcon ? (
+                <FilterIcon
+                  className="tw-mini-header-button"
+                  onClick={handleFilter}
+                />
+              ) : (
+                <FilterAlt
+                  className="tw-mini-header-button"
+                  onClick={handleFilter}
+                />
+              )}
+            </Tooltip>
+          )}
+          {handleRefresh && (
+            <Tooltip title="Refresh" arrow>
+              <Refresh
                 className="tw-mini-header-button"
-                onClick={handleFilter}
+                onClick={handleRefresh}
               />
-            ) : (
-              <FilterAlt
+            </Tooltip>
+          )}
+          {isButton && (
+            <Tooltip title="Add" arrow>
+              <AddIcon
                 className="tw-mini-header-button"
-                onClick={handleFilter}
+                onClick={handleButton}
               />
-            )}
-          </Tooltip>
-        )}
-        {handleRefresh && (
-          <Tooltip title="Refresh" arrow>
-            <Refresh
-              className="tw-mini-header-button"
-              onClick={handleRefresh}
-            />
-          </Tooltip>
-        )}
-        {isButton && (
-          <Tooltip title="Add" arrow>
-            <AddIcon className="tw-mini-header-button" onClick={handleButton} />
-          </Tooltip>
-        )}
+            </Tooltip>
+          )}
+        </div>
       </div>
       <UtlFilter
         filter={filter}

@@ -374,7 +374,13 @@ export default function SystemUpdates() {
             Backend, Web CMS modules, and Mobile App (Android APK &amp; iOS), and authorize verified full-system updates.
           </Typography>
         </Box>
-        <Stack direction="row" spacing={1.5} sx={{ flexShrink: 0 }}>
+        <Stack
+          direction="row"
+          spacing={1.2}
+          flexWrap="wrap"
+          useFlexGap
+          sx={{ flexShrink: 0, width: { xs: "100%", md: "auto" } }}
+        >
           <Button
             variant="outlined"
             startIcon={loading ? <CircularProgress size={16} /> : <Refresh />}
@@ -386,6 +392,7 @@ export default function SystemUpdates() {
               background: "linear-gradient(135deg, #EEF2FF, #F5F3FF)",
               fontWeight: 700,
               whiteSpace: "nowrap",
+              flex: { xs: "1 1 140px", sm: "0 0 auto" },
             }}
           >
             Re-Scan Stacks
@@ -401,6 +408,7 @@ export default function SystemUpdates() {
               fontWeight: 700,
               "&:hover": { background: "linear-gradient(135deg, #4338CA 0%, #6D28D9 55%, #A21CAF 100%)" },
               whiteSpace: "nowrap",
+              flex: { xs: "1 1 220px", sm: "0 0 auto" },
             }}
           >
             Auto-Update Entire Website &amp; App
@@ -666,7 +674,7 @@ export default function SystemUpdates() {
                 placeholder="Filter package or project..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                sx={{ minWidth: 260, backgroundColor: "#FFFFFF", borderRadius: 2 }}
+                sx={{ width: { xs: "100%", sm: 260 }, minWidth: 0, backgroundColor: "#FFFFFF", borderRadius: 2 }}
               />
               <FormControlLabel
                 control={

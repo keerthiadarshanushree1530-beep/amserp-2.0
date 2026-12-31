@@ -1,5 +1,5 @@
 import { Close, Done } from "@mui/icons-material";
-import { Button, Grid, useMediaQuery, useTheme } from "@mui/material";
+import { Button, Grid } from "@mui/material";
 import React from "react";
 import "tailwindcss/tailwind.css";
 import UtlButton from "./UtlButton";
@@ -11,29 +11,36 @@ export default function UtlFilter({
   handleFilter,
   handleApplyFilter,
 }: any) {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
-
   return (
     <>
       {filter && (
-        <div
-          className={`tw-filter-container  ${isMobile && "mt-[280px]"} ${
-            className ?? ""
-          } `}
-        >
-          <Grid container className={`max-w-[420px] sm:max-h-[270px] `}>
+        <div className={`tw-filter-container ${className ?? ""}`}>
+          <Grid container className="w-full max-w-[440px] max-h-[60vh] overflow-y-auto">
             {children}
           </Grid>
-          <div className="flex">
-            <UtlButton
-              title="Close"
+          <div className="flex items-center gap-2 mt-2 w-full justify-end">
+            <Button
+              variant="outlined"
               onClick={handleFilter}
-              className="hover:!bg-[#760c1c] !mr-3 !bg-[#d1344c]"
-              spanClassName="!ml-0"
-              icon={<Close />}
-              isForm={true}
-            />
+              startIcon={<Close />}
+              sx={{
+                textTransform: "none",
+                fontWeight: 700,
+                fontSize: "13px",
+                borderRadius: "10px",
+                px: 2,
+                py: 0.7,
+                color: "#BE123C",
+                backgroundColor: "#FFF1F2",
+                borderColor: "#FDA4AF",
+                "&:hover": {
+                  backgroundColor: "#FFE4E6",
+                  borderColor: "#FB7185",
+                },
+              }}
+            >
+              Close
+            </Button>
             <UtlButton
               title="Apply"
               onClick={handleApplyFilter}

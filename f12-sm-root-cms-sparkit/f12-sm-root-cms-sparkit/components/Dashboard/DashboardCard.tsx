@@ -101,24 +101,29 @@ function KpiCard({ item, index }: { item: KpiItem; index: number }) {
         }}
       >
         <div>
-          <div
-            className="tabular-nums"
-            style={{
-              fontSize: 28,
-              fontWeight: 800,
-              lineHeight: 1.1,
-              letterSpacing: "-0.025em",
-              color: "#0F172A",
-            }}
-          >
-            <CountUp end={Number(item.value) || 0} duration={1.4} separator="," />
-          </div>
-          <div style={{ fontSize: 11.5, color: "#334155", fontWeight: 500, marginTop: 4 }}>
-            {item.subtitle}
-          </div>
+        <div
+          className="tabular-nums"
+          style={{
+            fontSize: "clamp(22px, 3vw, 28px)",
+            fontWeight: 800,
+            lineHeight: 1.1,
+            letterSpacing: "-0.025em",
+            color: "#0F172A",
+          }}
+        >
+          <CountUp end={Number(item.value) || 0} duration={1.4} separator="," />
         </div>
+        <div style={{ fontSize: 11.5, color: "#334155", fontWeight: 500, marginTop: 4 }}>
+          {item.subtitle}
+        </div>
+      </div>
 
-        <svg width="104" height="28" viewBox="0 0 104 28" style={{ flexShrink: 0, overflow: "visible" }}>
+      <svg
+        width="104"
+        height="28"
+        viewBox="0 0 104 28"
+        style={{ width: "clamp(54px, 7.5vw, 104px)", height: 24, flexShrink: 0, overflow: "visible" }}
+      >
           <defs>
             <linearGradient id={`sparkGrad-${index}`} x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor={item.accent} stopOpacity="0.65" />
@@ -262,7 +267,7 @@ const DashboardCard = ({
   return (
     <Grid container spacing={2}>
       {items.map((item, idx) => (
-        <Grid item xs={12} sm={6} md={3} key={item.label}>
+        <Grid item xs={6} sm={6} lg={3} key={item.label}>
           <KpiCard item={item} index={idx} />
         </Grid>
       ))}

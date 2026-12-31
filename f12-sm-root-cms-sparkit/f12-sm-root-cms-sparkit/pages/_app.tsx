@@ -15,6 +15,7 @@ import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 import { SessionProvider, useSession } from "next-auth/react";
 import type { AppProps } from "next/app";
+import Head from "next/head";
 import { usePathname } from "next/navigation";
 import { Provider, useDispatch, useSelector } from "react-redux";
 import { ToastContainer } from "react-toastify";
@@ -74,6 +75,9 @@ export default function App({
 
   return (
     <ThemeProvider theme={cosmicTheme}>
+      <Head>
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+      </Head>
       <CssBaseline />
       <Provider store={store}>
         <SessionProvider session={session}>
@@ -216,7 +220,7 @@ function ComponentWrapper({
               />
               <Autocomplete
                 fullWidth
-                className="sm:!w-[520px] !w-[230px] cursor-pointer"
+                className="w-full sm:!w-[520px] cursor-pointer"
                 id="student"
                 options={students || []}
                 getOptionLabel={(option) => option.name || ""}

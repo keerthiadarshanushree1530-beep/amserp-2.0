@@ -233,10 +233,10 @@ export default function Dashboard() {
 
           {/* Row 2: 8-col Attendance Trend Curve + 4-col Today Radial Pulse */}
           <Grid container spacing={2}>
-            <Grid item xs={12} md={8}>
+            <Grid item xs={12} lg={8}>
               <DashboardBarChart attendance={dashboard?.attendance ?? []} />
             </Grid>
-            <Grid item xs={12} md={4}>
+            <Grid item xs={12} lg={4}>
               <DashboardBirthdayCarousel
                 birthday={dashboard?.birthday ?? 0}
                 attendance={dashboard?.attendance ?? []}
@@ -246,7 +246,7 @@ export default function Dashboard() {
 
           {/* Row 3: 5-col Recent Activity/Notices + 4-col Campus Distribution + 3-col Academic Core */}
           <Grid container spacing={2}>
-            <Grid item xs={12} md={5}>
+            <Grid item xs={12} md={6} lg={5}>
               {isTeacher && dashboard?.notificationList?.length > 0 ? (
                 <DashboardNotification notifications={dashboard?.notificationList} />
               ) : (
@@ -347,7 +347,7 @@ export default function Dashboard() {
               )}
             </Grid>
 
-            <Grid item xs={12} md={4}>
+            <Grid item xs={12} md={6} lg={4}>
               <div
                 className="cosmic-glass cosmic-enter"
                 style={{
@@ -412,7 +412,7 @@ export default function Dashboard() {
               </div>
             </Grid>
 
-            <Grid item xs={12} md={3}>
+            <Grid item xs={12} md={12} lg={3}>
               <DashboardAcademic
                 academic={dashboard?.academicYear ?? []}
                 isSuperAdmin={isSuperAdmin}

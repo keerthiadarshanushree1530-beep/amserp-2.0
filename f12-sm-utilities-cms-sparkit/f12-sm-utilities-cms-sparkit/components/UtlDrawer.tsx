@@ -124,9 +124,11 @@ export default function UtlDrawer({
 }: DrawerProps) {
   const router: any = useRouter();
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
-  const [manualOpen, setManualOpen] = React.useState<boolean | null>(null);
-  const open = manualOpen !== null ? manualOpen : !isMobile;
+  const isCompactViewport = useMediaQuery(theme.breakpoints.down("md"));
+  const isNarrowPhone = useMediaQuery(theme.breakpoints.down("sm"));
+  const [desktopOpen, setDesktopOpen] = React.useState<boolean>(true);
+  const [mobileOpen, setMobileOpen] = React.useState<boolean>(false);
+  const open = isCompactViewport ? true : desktopOpen;
   const activeGroupText = React.useMemo(() => {
     const activeGroup = (menuItem || []).find((m: any) =>
       m?.multiMenu?.some((sub: any) => sub?.url === pathname)
@@ -189,11 +191,18 @@ export default function UtlDrawer({
   };
 
   const handleDrawer = () => {
-    setManualOpen(!open);
+    if (isCompactViewport) {
+      setMobileOpen((prev) => !prev);
+    } else {
+      setDesktopOpen((prev) => !prev);
+    }
   };
 
   const changePage = (route: string) => {
     if (!route) return;
+    if (isCompactViewport) {
+      setMobileOpen(false);
+    }
     router.push({ pathname: route }, undefined, { shallow: true });
   };
 
@@ -442,311 +451,348 @@ export default function UtlDrawer({
       );
     });
 
+  const drawerContent = (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+        justifyContent: "space-between",
+        paddingTop: 14,
+        paddingBottom: 14,
+      }}
+    >
+      {/* Top Brand + Quick Search */}
+      <div>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: open ? "space-between" : "center",
+            padding: open ? "0 14px 12px 16px" : "0 8px 12px 8px",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              cursor: "pointer",
+              overflow: "hidden",
+            }}
+            onClick={() => changePage("/")}
+          >
+            <div
+              style={{
+                width: 34,
+                height: 34,
+                borderRadius: 10,
+                background: "linear-gradient(135deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.14) 100%)",
+                border: "1px solid rgba(255,255,255,0.38)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                boxShadow: "0 6px 16px -4px rgba(15, 23, 42, 0.35)",
+                flexShrink: 0,
+              }}
+            >
+              <AutoAwesome sx={{ fontSize: 18, color: "#fff" }} />
+            </div>
+            {open && (
+              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                <span
+                  style={{
+                    fontWeight: 700,
+                    fontSize: 15,
+                    letterSpacing: "-0.02em",
+                    color: "#FFFFFF",
+                  }}
+                >
+                  Spark-It
+                </span>
+                <span
+                  style={{
+                    fontSize: 10,
+                    fontWeight: 700,
+                    padding: "2px 6px",
+                    borderRadius: 6,
+                    background: "rgba(255,255,255,0.2)",
+                    border: "1px solid rgba(255,255,255,0.32)",
+                    color: "#FFFFFF",
+                  }}
+                >
+                  2027
+                </span>
+              </div>
+            )}
+          </div>
+          <IconButton
+            size="small"
+            onClick={handleDrawer}
+            aria-label={isCompactViewport ? "close sidebar" : "toggle sidebar"}
+            sx={{
+              color: "#FFFFFF",
+              background: "rgba(255,255,255,0.16)",
+              border: "1px solid rgba(255,255,255,0.28)",
+              width: 32,
+              height: 32,
+              "&:hover": { color: "#fff", background: "rgba(255,255,255,0.28)" },
+            }}
+          >
+            {isCompactViewport ? (
+              <Close sx={{ fontSize: 16 }} />
+            ) : open ? (
+              <ChevronLeft sx={{ fontSize: 16 }} />
+            ) : (
+              <MenuIcon sx={{ fontSize: 16 }} />
+            )}
+          </IconButton>
+        </div>
+
+        {/* Quick Command Search Input */}
+        <div style={{ padding: open ? "0 12px 14px 12px" : "0 10px 14px 10px" }}>
+          <button
+            type="button"
+            onClick={() => {
+              if (isCompactViewport) setMobileOpen(false);
+              setCmdOpen(true);
+            }}
+            style={{
+              width: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: open ? "space-between" : "center",
+              padding: open ? "9px 11px" : "9px 0",
+              borderRadius: 11,
+              background: "rgba(255, 255, 255, 0.16)",
+              border: "1px solid rgba(255, 255, 255, 0.28)",
+              color: "#FFFFFF",
+              cursor: "pointer",
+              fontSize: 12.5,
+              fontWeight: 500,
+            }}
+          >
+            <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <Search sx={{ fontSize: 16, color: "#E0E7FF" }} />
+              {open && <span>Search</span>}
+            </span>
+            {open && (
+              <span
+                style={{
+                  fontSize: 10,
+                  fontWeight: 700,
+                  padding: "1px 6px",
+                  borderRadius: 5,
+                  background: "rgba(255, 255, 255, 0.22)",
+                  color: "#FFFFFF",
+                }}
+              >
+                ⌘K
+              </span>
+            )}
+          </button>
+        </div>
+
+        {/* Grouped Navigation */}
+        <div style={{ overflowY: "auto", maxHeight: "calc(100vh - 245px)" }}>
+          {overviewItems.length > 0 && (
+            <>
+              {open && (
+                <div
+                  style={{
+                    fontSize: 10,
+                    fontWeight: 700,
+                    letterSpacing: "0.08em",
+                    color: "#C7D2FE",
+                    padding: "4px 20px 6px 20px",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  Overview
+                </div>
+              )}
+              <List disablePadding>{renderMenuGroup(overviewItems)}</List>
+            </>
+          )}
+
+          {workspaceItems.length > 0 && (
+            <>
+              {open && (
+                <div
+                  style={{
+                    fontSize: 10,
+                    fontWeight: 700,
+                    letterSpacing: "0.08em",
+                    color: "#C7D2FE",
+                    padding: "12px 20px 6px 20px",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  Workspace
+                </div>
+              )}
+              <List disablePadding>{renderMenuGroup(workspaceItems)}</List>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* Bottom Footer: Logout + User Profile Card */}
+      <div style={{ padding: open ? "8px 12px 0 12px" : "8px 8px 0 8px" }}>
+        <List disablePadding sx={{ mb: 1 }}>
+          <ListItem disablePadding sx={{ display: "block" }}>
+            <Tooltip title={!open ? "Logout" : ""} placement="right" arrow>
+              <ListItemButton
+                onClick={() => {
+                  if (isCompactViewport) setMobileOpen(false);
+                  logout();
+                }}
+                sx={{
+                  px: open ? 1.5 : 0,
+                  py: 0.9,
+                  minHeight: 40,
+                  borderRadius: "11px",
+                  justifyContent: open ? "flex-start" : "center",
+                  background: "rgba(255, 255, 255, 0.1)",
+                  border: "1px solid rgba(254, 205, 211, 0.28)",
+                  color: "#FFE4E6",
+                  "&:hover": { background: "rgba(244, 63, 94, 0.35)", color: "#FFFFFF" },
+                }}
+              >
+                <ListItemIcon
+                  sx={{
+                    minWidth: 0,
+                    mr: open ? 1.3 : 0,
+                    justifyContent: "center",
+                    color: "#FECDD3",
+                  }}
+                >
+                  <Logout sx={{ fontSize: 18 }} />
+                </ListItemIcon>
+                {open && (
+                  <span style={{ fontSize: 13, fontWeight: 600 }}>Logout</span>
+                )}
+              </ListItemButton>
+            </Tooltip>
+          </ListItem>
+        </List>
+
+        <div
+          onClick={() => changePage("/profile")}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: open ? "space-between" : "center",
+            padding: open ? "9px 10px" : "8px 4px",
+            borderRadius: 13,
+            background: "rgba(255, 255, 255, 0.16)",
+            border: "1px solid rgba(255, 255, 255, 0.28)",
+            cursor: "pointer",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 9, overflow: "hidden" }}>
+            <div
+              style={{
+                width: 32,
+                height: 32,
+                borderRadius: "50%",
+                background: "linear-gradient(135deg, #4F46E5, #EC4899)",
+                border: "2px solid rgba(255,255,255,0.6)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: 12,
+                fontWeight: 700,
+                color: "#fff",
+                flexShrink: 0,
+                overflow: "hidden",
+              }}
+            >
+              {profileImage ? (
+                <img
+                  src={profileImage}
+                  alt={displayName}
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
+              ) : (
+                initials
+              )}
+            </div>
+            {open && (
+              <div style={{ overflow: "hidden" }}>
+                <div
+                  style={{
+                    fontSize: 12.5,
+                    fontWeight: 700,
+                    color: "#FFFFFF",
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    maxWidth: 135,
+                  }}
+                >
+                  {displayName}
+                </div>
+                <div
+                  style={{
+                    fontSize: 11,
+                    color: "#E0E7FF",
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                    maxWidth: 135,
+                  }}
+                >
+                  {displayRole}
+                </div>
+              </div>
+            )}
+          </div>
+          {open && (
+            <span
+              style={{
+                width: 7,
+                height: 7,
+                borderRadius: "50%",
+                background: "#34D399",
+                boxShadow: "0 0 8px #34D399",
+                flexShrink: 0,
+              }}
+            />
+          )}
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <>
       {!isLoginPage ? (
-        <Box sx={{ display: "flex", minHeight: "100vh", position: "relative", bgcolor: "#FFFFFF" }}>
-          <StyledDrawer variant="permanent" className="nav-menu" open={open} drawerColor={color}>
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                height: "100%",
-                justifyContent: "space-between",
-                paddingTop: 14,
-                paddingBottom: 14,
+        <Box sx={{ display: "flex", minHeight: "100vh", position: "relative", bgcolor: "#FFFFFF", maxWidth: "100vw", overflowX: "hidden" }}>
+          {isCompactViewport ? (
+            <MuiDrawer
+              variant="temporary"
+              open={mobileOpen}
+              onClose={() => setMobileOpen(false)}
+              ModalProps={{ keepMounted: true }}
+              className="nav-menu"
+              PaperProps={{
+                sx: {
+                  width: 268,
+                  background:
+                    "linear-gradient(175deg, #312E81 0%, #4338CA 45%, #6D28D9 82%, #7E22CE 100%)",
+                  borderRight: "1px solid rgba(99, 102, 241, 0.28)",
+                  boxShadow: "12px 0 36px -8px rgba(49, 46, 129, 0.45)",
+                },
               }}
             >
-              {/* Top Brand + Quick Search */}
-              <div>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: open ? "space-between" : "center",
-                    padding: open ? "0 14px 12px 16px" : "0 8px 12px 8px",
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 10,
-                      cursor: "pointer",
-                      overflow: "hidden",
-                    }}
-                    onClick={() => changePage("/")}
-                  >
-                    <div
-                      style={{
-                        width: 34,
-                        height: 34,
-                        borderRadius: 10,
-                        background: "linear-gradient(135deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.14) 100%)",
-                        border: "1px solid rgba(255,255,255,0.38)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        boxShadow: "0 6px 16px -4px rgba(15, 23, 42, 0.35)",
-                        flexShrink: 0,
-                      }}
-                    >
-                      <AutoAwesome sx={{ fontSize: 18, color: "#fff" }} />
-                    </div>
-                    {open && (
-                      <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                        <span
-                          style={{
-                            fontWeight: 700,
-                            fontSize: 15,
-                            letterSpacing: "-0.02em",
-                            color: "#FFFFFF",
-                          }}
-                        >
-                          Spark-It
-                        </span>
-                        <span
-                          style={{
-                            fontSize: 10,
-                            fontWeight: 700,
-                            padding: "2px 6px",
-                            borderRadius: 6,
-                            background: "rgba(255,255,255,0.2)",
-                            border: "1px solid rgba(255,255,255,0.32)",
-                            color: "#FFFFFF",
-                          }}
-                        >
-                          2027
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                  <IconButton
-                    size="small"
-                    onClick={handleDrawer}
-                    aria-label="toggle sidebar"
-                    sx={{
-                      color: "#FFFFFF",
-                      background: "rgba(255,255,255,0.16)",
-                      border: "1px solid rgba(255,255,255,0.28)",
-                      width: 28,
-                      height: 28,
-                      "&:hover": { color: "#fff", background: "rgba(255,255,255,0.28)" },
-                    }}
-                  >
-                    {open ? <ChevronLeft sx={{ fontSize: 16 }} /> : <MenuIcon sx={{ fontSize: 16 }} />}
-                  </IconButton>
-                </div>
-
-                {/* Quick Command Search Input */}
-                <div style={{ padding: open ? "0 12px 14px 12px" : "0 10px 14px 10px" }}>
-                  <button
-                    type="button"
-                    onClick={() => setCmdOpen(true)}
-                    style={{
-                      width: "100%",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: open ? "space-between" : "center",
-                      padding: open ? "8px 10px" : "8px 0",
-                      borderRadius: 11,
-                      background: "rgba(255, 255, 255, 0.16)",
-                      border: "1px solid rgba(255, 255, 255, 0.28)",
-                      color: "#FFFFFF",
-                      cursor: "pointer",
-                      fontSize: 12.5,
-                      fontWeight: 500,
-                    }}
-                  >
-                    <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                      <Search sx={{ fontSize: 16, color: "#E0E7FF" }} />
-                      {open && <span>Search</span>}
-                    </span>
-                    {open && (
-                      <span
-                        style={{
-                          fontSize: 10,
-                          fontWeight: 700,
-                          padding: "1px 6px",
-                          borderRadius: 5,
-                          background: "rgba(255, 255, 255, 0.22)",
-                          color: "#FFFFFF",
-                        }}
-                      >
-                        ⌘K
-                      </span>
-                    )}
-                  </button>
-                </div>
-
-                {/* Grouped Navigation */}
-                <div style={{ overflowY: "auto", maxHeight: "calc(100vh - 235px)" }}>
-                  {overviewItems.length > 0 && (
-                    <>
-                      {open && (
-                        <div
-                          style={{
-                            fontSize: 10,
-                            fontWeight: 700,
-                            letterSpacing: "0.08em",
-                            color: "#C7D2FE",
-                            padding: "4px 20px 6px 20px",
-                            textTransform: "uppercase",
-                          }}
-                        >
-                          Overview
-                        </div>
-                      )}
-                      <List disablePadding>{renderMenuGroup(overviewItems)}</List>
-                    </>
-                  )}
-
-                  {workspaceItems.length > 0 && (
-                    <>
-                      {open && (
-                        <div
-                          style={{
-                            fontSize: 10,
-                            fontWeight: 700,
-                            letterSpacing: "0.08em",
-                            color: "#C7D2FE",
-                            padding: "12px 20px 6px 20px",
-                            textTransform: "uppercase",
-                          }}
-                        >
-                          Workspace
-                        </div>
-                      )}
-                      <List disablePadding>{renderMenuGroup(workspaceItems)}</List>
-                    </>
-                  )}
-                </div>
-              </div>
-
-              {/* Bottom Footer: Logout + User Profile Card */}
-              <div style={{ padding: open ? "8px 12px 0 12px" : "8px 8px 0 8px" }}>
-                <List disablePadding sx={{ mb: 1 }}>
-                  <ListItem disablePadding sx={{ display: "block" }}>
-                    <Tooltip title={!open ? "Logout" : ""} placement="right" arrow>
-                      <ListItemButton
-                        onClick={logout}
-                        sx={{
-                          px: open ? 1.5 : 0,
-                          py: 0.8,
-                          minHeight: 38,
-                          borderRadius: "11px",
-                          justifyContent: open ? "flex-start" : "center",
-                          background: "rgba(255, 255, 255, 0.1)",
-                          border: "1px solid rgba(254, 205, 211, 0.28)",
-                          color: "#FFE4E6",
-                          "&:hover": { background: "rgba(244, 63, 94, 0.35)", color: "#FFFFFF" },
-                        }}
-                      >
-                        <ListItemIcon
-                          sx={{
-                            minWidth: 0,
-                            mr: open ? 1.3 : 0,
-                            justifyContent: "center",
-                            color: "#FECDD3",
-                          }}
-                        >
-                          <Logout sx={{ fontSize: 18 }} />
-                        </ListItemIcon>
-                        {open && (
-                          <span style={{ fontSize: 13, fontWeight: 600 }}>Logout</span>
-                        )}
-                      </ListItemButton>
-                    </Tooltip>
-                  </ListItem>
-                </List>
-
-                <div
-                  onClick={() => changePage("/profile")}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: open ? "space-between" : "center",
-                    padding: open ? "9px 10px" : "8px 4px",
-                    borderRadius: 13,
-                    background: "rgba(255, 255, 255, 0.16)",
-                    border: "1px solid rgba(255, 255, 255, 0.28)",
-                    cursor: "pointer",
-                  }}
-                >
-                  <div style={{ display: "flex", alignItems: "center", gap: 9, overflow: "hidden" }}>
-                    <div
-                      style={{
-                        width: 32,
-                        height: 32,
-                        borderRadius: "50%",
-                        background: "linear-gradient(135deg, #4F46E5, #EC4899)",
-                        border: "2px solid rgba(255,255,255,0.6)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        fontSize: 12,
-                        fontWeight: 700,
-                        color: "#fff",
-                        flexShrink: 0,
-                        overflow: "hidden",
-                      }}
-                    >
-                      {profileImage ? (
-                        <img
-                          src={profileImage}
-                          alt={displayName}
-                          style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                        />
-                      ) : (
-                        initials
-                      )}
-                    </div>
-                    {open && (
-                      <div style={{ overflow: "hidden" }}>
-                        <div
-                          style={{
-                            fontSize: 12.5,
-                            fontWeight: 700,
-                            color: "#FFFFFF",
-                            whiteSpace: "nowrap",
-                            overflow: "hidden",
-                            textOverflow: "ellipsis",
-                            maxWidth: 135,
-                          }}
-                        >
-                          {displayName}
-                        </div>
-                        <div
-                          style={{
-                            fontSize: 11,
-                            color: "#E0E7FF",
-                            whiteSpace: "nowrap",
-                            overflow: "hidden",
-                            textOverflow: "ellipsis",
-                            maxWidth: 135,
-                          }}
-                        >
-                          {displayRole}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                  {open && (
-                    <span
-                      style={{
-                        width: 7,
-                        height: 7,
-                        borderRadius: "50%",
-                        background: "#34D399",
-                        boxShadow: "0 0 8px #34D399",
-                        flexShrink: 0,
-                      }}
-                    />
-                  )}
-                </div>
-              </div>
-            </div>
-          </StyledDrawer>
+              {drawerContent}
+            </MuiDrawer>
+          ) : (
+            <StyledDrawer variant="permanent" className="nav-menu" open={desktopOpen} drawerColor={color}>
+              {drawerContent}
+            </StyledDrawer>
+          )}
 
           {/* Main Workspace Shell (Pure White Canvas) */}
           <Box
@@ -754,8 +800,10 @@ export default function UtlDrawer({
             className="cosmic-shell"
             sx={{
               flexGrow: 1,
+              width: "100%",
               minWidth: 0,
-              px: { xs: 1.5, sm: 3 },
+              maxWidth: "100%",
+              px: { xs: 1.5, sm: 2.5, lg: 3.5 },
               py: { xs: 1.5, sm: 2.2 },
               position: "relative",
               zIndex: 1,
@@ -770,44 +818,76 @@ export default function UtlDrawer({
                 flexWrap: "wrap",
                 alignItems: "center",
                 justifyContent: "space-between",
-                gap: 12,
-                marginBottom: 18,
-                padding: "14px 20px",
+                gap: 10,
+                marginBottom: 16,
+                padding: isNarrowPhone ? "12px 14px" : "14px 20px",
                 borderRadius: 16,
                 background: "linear-gradient(135deg, #EEF2FF 0%, #F5F3FF 52%, #ECFEFF 100%)",
                 border: "1px solid rgba(99, 102, 241, 0.22)",
                 boxShadow: "0 10px 26px -14px rgba(79, 70, 229, 0.18)",
               }}
             >
-              <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
-                  <WbSunnyOutlined sx={{ fontSize: 20, color: "#4F46E5" }} />
-                  <h1
-                    style={{
-                      margin: 0,
-                      fontSize: "21px",
-                      fontWeight: 800,
-                      letterSpacing: "-0.02em",
-                      color: "#0F172A",
+              <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: "1 1 220px" }}>
+                {isCompactViewport && (
+                  <IconButton
+                    onClick={() => setMobileOpen(true)}
+                    aria-label="open menu"
+                    sx={{
+                      width: 40,
+                      height: 40,
+                      borderRadius: "11px",
+                      flexShrink: 0,
+                      background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%)",
+                      color: "#FFFFFF",
+                      boxShadow: "0 6px 16px -4px rgba(79, 70, 229, 0.5)",
+                      "&:hover": { background: "linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)" },
                     }}
                   >
-                    {pathname === "/"
-                      ? `${getTimeGreeting()}, ${displayName}`
-                      : activeRouteLabel}
-                  </h1>
+                    <MenuIcon sx={{ fontSize: 21 }} />
+                  </IconButton>
+                )}
+                <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <WbSunnyOutlined sx={{ fontSize: 19, color: "#4F46E5", flexShrink: 0 }} />
+                    <h1
+                      style={{
+                        margin: 0,
+                        fontSize: isNarrowPhone ? "16.5px" : "21px",
+                        fontWeight: 800,
+                        letterSpacing: "-0.02em",
+                        color: "#0F172A",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: isNarrowPhone ? "normal" : "nowrap",
+                      }}
+                    >
+                      {pathname === "/"
+                        ? `${getTimeGreeting()}, ${displayName}`
+                        : activeRouteLabel}
+                    </h1>
+                  </div>
+                  <p style={{ margin: 0, fontSize: isNarrowPhone ? 11.5 : 12.5, fontWeight: 500, color: "#334155" }}>
+                    {formatHeaderDate()} · {academicLabel || sessionTitle || "Spark-It School Workspace"}
+                  </p>
                 </div>
-                <p style={{ margin: 0, fontSize: 12.5, fontWeight: 500, color: "#334155" }}>
-                  {formatHeaderDate()} · {academicLabel || sessionTitle || "Spark-It School Workspace"}
-                </p>
               </div>
 
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  alignItems: "center",
+                  justifyContent: isNarrowPhone ? "space-between" : "flex-end",
+                  gap: 8,
+                  width: isNarrowPhone ? "100%" : "auto",
+                }}
+              >
                 <div
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
                     gap: 6,
-                    padding: "6px 12px",
+                    padding: "6px 11px",
                     borderRadius: 10,
                     background: "linear-gradient(135deg, #FFFFFF 0%, #EEF2FF 100%)",
                     border: "1px solid rgba(99, 102, 241, 0.25)",
@@ -820,17 +900,37 @@ export default function UtlDrawer({
                   <span>{academicLabel || "Live Session"}</span>
                 </div>
 
-                {router.pathname !== "/student" && globalSearchProps?.handleSearch && (
-                  <Tooltip title="Search Students">
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  {router.pathname !== "/student" && globalSearchProps?.handleSearch && (
+                    <Tooltip title="Search Students">
+                      <IconButton
+                        size="small"
+                        onClick={() => {
+                          if (isCompactViewport && mobileOpen) setMobileOpen(false);
+                          globalSearchProps.handleSearch();
+                        }}
+                        sx={{
+                          width: 38,
+                          height: 38,
+                          borderRadius: "10px",
+                          background: "linear-gradient(135deg, #FFFFFF 0%, #EEF2FF 100%)",
+                          border: "1px solid rgba(99, 102, 241, 0.25)",
+                          color: "#312E81",
+                          "&:hover": { borderColor: "#4F46E5", color: "#4F46E5" },
+                        }}
+                      >
+                        <Search sx={{ fontSize: 18 }} />
+                      </IconButton>
+                    </Tooltip>
+                  )}
+
+                  <Tooltip title="Reload view">
                     <IconButton
                       size="small"
-                      onClick={() => {
-                        if (isMobile && open) setManualOpen(false);
-                        globalSearchProps.handleSearch();
-                      }}
+                      onClick={() => router.replace(router.asPath)}
                       sx={{
-                        width: 34,
-                        height: 34,
+                        width: 38,
+                        height: 38,
                         borderRadius: "10px",
                         background: "linear-gradient(135deg, #FFFFFF 0%, #EEF2FF 100%)",
                         border: "1px solid rgba(99, 102, 241, 0.25)",
@@ -838,50 +938,34 @@ export default function UtlDrawer({
                         "&:hover": { borderColor: "#4F46E5", color: "#4F46E5" },
                       }}
                     >
-                      <Search sx={{ fontSize: 17 }} />
+                      <Refresh sx={{ fontSize: 18 }} />
                     </IconButton>
                   </Tooltip>
-                )}
 
-                <Tooltip title="Reload view">
-                  <IconButton
-                    size="small"
-                    onClick={() => router.replace(router.asPath)}
-                    sx={{
-                      width: 34,
-                      height: 34,
-                      borderRadius: "10px",
-                      background: "linear-gradient(135deg, #FFFFFF 0%, #EEF2FF 100%)",
-                      border: "1px solid rgba(99, 102, 241, 0.25)",
-                      color: "#312E81",
-                      "&:hover": { borderColor: "#4F46E5", color: "#4F46E5" },
+                  <button
+                    type="button"
+                    onClick={() => setCmdOpen(true)}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 6,
+                      minHeight: 38,
+                      padding: isNarrowPhone ? "7px 11px" : "7px 14px",
+                      borderRadius: 10,
+                      background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #C026D3 100%)",
+                      border: "1px solid rgba(99, 102, 241, 0.35)",
+                      boxShadow: "0 8px 20px -5px rgba(79, 70, 229, 0.55)",
+                      color: "#FFFFFF",
+                      fontSize: 12.5,
+                      fontWeight: 700,
+                      cursor: "pointer",
+                      whiteSpace: "nowrap",
                     }}
                   >
-                    <Refresh sx={{ fontSize: 17 }} />
-                  </IconButton>
-                </Tooltip>
-
-                <button
-                  type="button"
-                  onClick={() => setCmdOpen(true)}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    padding: "7px 14px",
-                    borderRadius: 10,
-                    background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #C026D3 100%)",
-                    border: "1px solid rgba(99, 102, 241, 0.35)",
-                    boxShadow: "0 8px 20px -5px rgba(79, 70, 229, 0.55)",
-                    color: "#FFFFFF",
-                    fontSize: 12.5,
-                    fontWeight: 700,
-                    cursor: "pointer",
-                  }}
-                >
-                  <AutoAwesome sx={{ fontSize: 15 }} />
-                  <span>Quick Jump</span>
-                </button>
+                    <AutoAwesome sx={{ fontSize: 15 }} />
+                    <span>Quick Jump</span>
+                  </button>
+                </div>
               </div>
             </header>
 
@@ -893,7 +977,9 @@ export default function UtlDrawer({
           {router.pathname !== "/student" && (
             <UtlGlobalSearch
               filter={globalSearchProps?.state}
-              className={`${globalSearchProps?.className} ${!open && "sm:!left-[99px]"}`}
+              className={`${globalSearchProps?.className ?? ""} ${
+                !isCompactViewport && !desktopOpen ? "sm:!left-[99px]" : ""
+              }`}
               handleSearch={globalSearchProps?.handleSearch}
             >
               {globalSearchProps?.children}

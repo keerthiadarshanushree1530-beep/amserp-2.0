@@ -87,9 +87,10 @@ export default function DashboardBirthdayCarousel({
       <div
         style={{
           display: "flex",
+          flexWrap: "wrap",
           alignItems: "center",
           justifyContent: "space-between",
-          gap: 16,
+          gap: 14,
           margin: "12px 0",
         }}
       >

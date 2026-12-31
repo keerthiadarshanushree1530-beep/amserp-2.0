@@ -284,7 +284,7 @@ export default function LinkTeacher({
             <div className="my-1 mr-2 flex  justify-center bg-[#33dcbd61] shadow-inner rounded-[8px] px-3 py-[9px] w-[50px]">
               <p>{index + 1}</p>
             </div>
-            <div className="my-1 mr-2 flex  justify-between bg-[#33dcbd61] shadow-inner rounded-[8px] px-3 py-[9px] !w-[450px]">
+            <div className="my-1 mr-2 flex flex-1 min-w-0 max-w-[450px] justify-between bg-[#33dcbd61] shadow-inner rounded-[8px] px-3 py-[9px]">
               <p>
                 {row?.teacher} {row?.status && "(Class Teacher)"}
               </p>

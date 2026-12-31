@@ -93,11 +93,13 @@ export default function Login({
       <div
         style={{
           display: "flex",
+          flexDirection: "row",
           width: "100%",
           maxWidth: 980,
-          minHeight: 560,
-          borderRadius: 24,
+          minHeight: 540,
+          borderRadius: 22,
           overflow: "hidden",
+          flexWrap: "wrap",
           background:
             "linear-gradient(145deg, #FFFFFF 0%, #F5F7FF 56%, #FAF5FF 100%)",
           border: "1px solid rgba(99, 102, 241, 0.24)",
@@ -105,6 +107,51 @@ export default function Login({
             "0 28px 70px -18px rgba(79, 70, 229, 0.24), 0 6px 20px rgba(15, 23, 42, 0.06)",
         }}
       >
+        {/* Mobile Brand Header Banner */}
+        <div
+          className="flex sm:hidden w-full items-center justify-between px-5 py-4"
+          style={{
+            background: "linear-gradient(135deg, #312E81 0%, #4F46E5 55%, #DB2777 100%)",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <div
+              style={{
+                width: 34,
+                height: 34,
+                borderRadius: 10,
+                background: "rgba(255,255,255,0.22)",
+                border: "1px solid rgba(255,255,255,0.38)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <AutoAwesome sx={{ fontSize: 18, color: "#fff" }} />
+            </div>
+            <div>
+              <div style={{ color: "#FFFFFF", fontWeight: 700, fontSize: 16 }}>
+                Spark-It SM
+              </div>
+              <div style={{ color: "#E0E7FF", fontSize: 11 }}>
+                School Command Workspace
+              </div>
+            </div>
+          </div>
+          <span
+            style={{
+              fontSize: 10.5,
+              fontWeight: 700,
+              padding: "3px 8px",
+              borderRadius: 999,
+              background: "rgba(255,255,255,0.22)",
+              color: "#FFFFFF",
+            }}
+          >
+            2027 OS
+          </span>
+        </div>
+
         {/* Left Gradient Visual Panel */}
         <div
           className="hidden sm:flex"
@@ -191,12 +238,8 @@ export default function Login({
 
         {/* Right Sign-In Form */}
         <div
+          className="flex-1 flex flex-col justify-center px-5 py-7 sm:px-9 sm:py-10"
           style={{
-            flex: 1,
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            padding: "40px 36px",
             background: "linear-gradient(160deg, #FFFFFF 0%, #F8FAFF 65%, #FAF5FF 100%)",
           }}
         >
@@ -242,7 +285,7 @@ export default function Login({
                           }
                           containerStyle={{ width: "100%" }}
                           dropdownStyle={{
-                            width: "auto",
+                            width: "min(300px, calc(100vw - 64px))",
                             padding: "8px",
                           }}
                           inputStyle={{

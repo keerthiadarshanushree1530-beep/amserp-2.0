@@ -16,7 +16,7 @@ function DrawerSkeleton() {
     React.createElement(
       "div",
       {
-        className: "hidden sm:block",
+        className: "hidden md:block",
         style: {
           width: 248,
           borderRight: "1px solid rgba(99, 102, 241, 0.25)",
