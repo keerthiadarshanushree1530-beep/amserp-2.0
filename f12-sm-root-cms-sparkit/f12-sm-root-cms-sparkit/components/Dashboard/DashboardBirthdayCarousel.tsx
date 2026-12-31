@@ -44,16 +44,16 @@ export default function DashboardBirthdayCarousel({
         flexDirection: "column",
         justifyContent: "space-between",
         animationDelay: "240ms",
-        background: "linear-gradient(145deg, #FFFFFF 0%, #ECFEFF 48%, #F5F3FF 100%)",
+        background: "var(--today-bg)",
       }}
     >
       {/* Header */}
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between" }}>
         <div>
-          <h3 style={{ margin: 0, fontSize: 15.5, fontWeight: 800, color: "#0F172A" }}>
+          <h3 style={{ margin: 0, fontSize: 15.5, fontWeight: 800, color: "var(--app-text)" }}>
             Today
           </h3>
-          <p style={{ margin: "2px 0 0 0", fontSize: 12, color: "#334155", fontWeight: 500 }}>
+          <p style={{ margin: "2px 0 0 0", fontSize: 12, color: "var(--app-text-muted)", fontWeight: 500 }}>
             {moment().format("dddd, DD MMMM")}
           </p>
         </div>
@@ -66,9 +66,9 @@ export default function DashboardBirthdayCarousel({
             fontWeight: 700,
             padding: "3px 9px",
             borderRadius: 999,
-            background: "linear-gradient(135deg, #D1FAE5, #ECFDF5)",
+            background: "var(--badge-live-bg)",
             border: "1px solid rgba(16, 185, 129, 0.38)",
-            color: "#065F46",
+            color: "var(--badge-live-text)",
           }}
         >
           <span
@@ -108,7 +108,7 @@ export default function DashboardBirthdayCarousel({
               cy="56"
               r={radius}
               fill="none"
-              stroke="rgba(79, 70, 229, 0.14)"
+              stroke="var(--ring-track)"
               strokeWidth="10"
             />
             <circle
@@ -137,29 +137,29 @@ export default function DashboardBirthdayCarousel({
               justifyContent: "center",
             }}
           >
-            <span className="tabular-nums" style={{ fontSize: 22, fontWeight: 800, color: "#0F172A" }}>
+            <span className="tabular-nums" style={{ fontSize: 22, fontWeight: 800, color: "var(--app-text)" }}>
               {rate}%
             </span>
-            <span style={{ fontSize: 10.5, fontWeight: 600, color: "#334155" }}>attendance</span>
+            <span style={{ fontSize: 10.5, fontWeight: 600, color: "var(--app-text-muted)" }}>attendance</span>
           </div>
         </div>
 
         <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 10 }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 12.5 }}>
-            <span style={{ color: "#334155", fontWeight: 600, display: "flex", alignItems: "center", gap: 6 }}>
+            <span style={{ color: "var(--app-text-muted)", fontWeight: 600, display: "flex", alignItems: "center", gap: 6 }}>
               <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#059669" }} />
               Present
             </span>
-            <strong className="tabular-nums" style={{ color: "#0F172A" }}>
+            <strong className="tabular-nums" style={{ color: "var(--app-text)" }}>
               {totals.p}
             </strong>
           </div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 12.5 }}>
-            <span style={{ color: "#334155", fontWeight: 600, display: "flex", alignItems: "center", gap: 6 }}>
+            <span style={{ color: "var(--app-text-muted)", fontWeight: 600, display: "flex", alignItems: "center", gap: 6 }}>
               <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#DB2777" }} />
               Absent
             </span>
-            <strong className="tabular-nums" style={{ color: "#0F172A" }}>
+            <strong className="tabular-nums" style={{ color: "var(--app-text)" }}>
               {totals.a}
             </strong>
           </div>
@@ -170,14 +170,14 @@ export default function DashboardBirthdayCarousel({
               justifyContent: "space-between",
               fontSize: 12.5,
               paddingTop: 6,
-              borderTop: "1px solid rgba(99, 102, 241, 0.16)",
+              borderTop: "1px solid var(--card-inner-border)",
             }}
           >
-            <span style={{ color: "#334155", fontWeight: 600, display: "flex", alignItems: "center", gap: 6 }}>
-              <Cake sx={{ fontSize: 16, color: "#D97706" }} />
+            <span style={{ color: "var(--app-text-muted)", fontWeight: 600, display: "flex", alignItems: "center", gap: 6 }}>
+              <Cake sx={{ fontSize: 16, color: "#F59E0B" }} />
               Birthdays
             </span>
-            <strong className="tabular-nums" style={{ color: "#B45309" }}>
+            <strong className="tabular-nums" style={{ color: "#F59E0B" }}>
               <CountUp end={Number(birthday) || 0} duration={1.4} />
             </strong>
           </div>
@@ -192,12 +192,12 @@ export default function DashboardBirthdayCarousel({
             justifyContent: "space-between",
             fontSize: 11,
             fontWeight: 600,
-            color: "#334155",
+            color: "var(--app-text-muted)",
             marginBottom: 6,
           }}
         >
           <span>Weekly activity rhythm</span>
-          <span style={{ color: "#4338CA" }}>Live pulse</span>
+          <span style={{ color: "#6366F1" }}>Live pulse</span>
         </div>
         <div style={{ display: "flex", alignItems: "flex-end", gap: 4, height: 32 }}>
           {barHeights.map((h, i) => (

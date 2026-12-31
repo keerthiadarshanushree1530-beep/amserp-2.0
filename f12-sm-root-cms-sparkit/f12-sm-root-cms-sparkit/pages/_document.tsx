@@ -19,7 +19,12 @@ export default function Document() {
         />
         <link rel="icon" href="/images/fav.png" sizes="any" />
       </Head>
-      <body className="cosmic-light-theme bg-white text-slate-900">
+      <body className="cosmic-light-theme">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem('amserp_theme')==='dark'){document.documentElement.classList.add('dark');}}catch(e){}`,
+          }}
+        />
         <Main />
         <NextScript />
       </body>

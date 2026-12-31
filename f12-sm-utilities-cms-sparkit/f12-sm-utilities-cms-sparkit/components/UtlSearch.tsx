@@ -54,7 +54,7 @@ export default function UtlSearch({
         placeholder={`Search ${title ?? ""}`}
         InputProps={{
           disableUnderline: true,
-          sx: { fontSize: "13.5px", fontWeight: 500, color: "#0F172A" },
+          sx: { fontSize: "13.5px", fontWeight: 500, color: "var(--app-text)" },
           endAdornment: (
             <InputAdornment position={"end"}>
               <IconButton onClick={handleSearchClick} size="small" />

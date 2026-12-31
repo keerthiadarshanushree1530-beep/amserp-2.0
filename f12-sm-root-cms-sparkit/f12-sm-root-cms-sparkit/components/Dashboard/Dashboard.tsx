@@ -193,10 +193,9 @@ export default function Dashboard() {
             display: "flex",
             flexDirection: { xs: "column", sm: "row" },
             alignItems: { xs: "flex-start", sm: "center" },
-            background:
-              "linear-gradient(90deg, #FFFBEB 0%, #EEF2FF 100%)",
-            border: "1px solid rgba(217, 119, 6, 0.38)",
-            color: "#78350F",
+            background: "var(--alert-warn-bg)",
+            border: "1px solid var(--alert-warn-border)",
+            color: "var(--alert-warn-text)",
             fontWeight: 600,
             "& .MuiAlert-action": {
               pl: { xs: 0, sm: 2 },
@@ -267,15 +266,15 @@ export default function Dashboard() {
                     flexDirection: "column",
                     justifyContent: "space-between",
                     animationDelay: "300ms",
-                    background: "linear-gradient(145deg, #FFFFFF 0%, #EEF2FF 55%, #FAF5FF 100%)",
+                    background: "var(--card-bg)",
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 10 }}>
                     <div>
-                      <h3 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: "#0F172A" }}>
+                      <h3 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: "var(--app-text)" }}>
                         Quick Modules
                       </h3>
-                      <p style={{ margin: "2px 0 0 0", fontSize: 12, color: "#334155", fontWeight: 500 }}>
+                      <p style={{ margin: "2px 0 0 0", fontSize: 12, color: "var(--app-text-muted)", fontWeight: 500 }}>
                         Direct operational shortcuts
                       </p>
                     </div>
@@ -285,7 +284,7 @@ export default function Dashboard() {
                       style={{
                         background: "transparent",
                         border: "none",
-                        color: "#4338CA",
+                        color: "#6366F1",
                         fontSize: 12,
                         fontWeight: 700,
                         cursor: "pointer",
@@ -309,8 +308,8 @@ export default function Dashboard() {
                           justifyContent: "space-between",
                           padding: "8px 11px",
                           borderRadius: 11,
-                          background: "#FFFFFF",
-                          border: "1px solid rgba(99, 102, 241, 0.18)",
+                          background: "var(--card-inner-bg)",
+                          border: "1px solid var(--card-inner-border)",
                           cursor: "pointer",
                         }}
                       >
@@ -320,7 +319,7 @@ export default function Dashboard() {
                               width: 30,
                               height: 30,
                               borderRadius: 8,
-                              background: "linear-gradient(135deg, #EEF2FF, #F5F3FF)",
+                              background: "var(--pill-bg)",
                               display: "inline-flex",
                               alignItems: "center",
                               justifyContent: "center",
@@ -329,10 +328,10 @@ export default function Dashboard() {
                             {act.icon}
                           </span>
                           <div>
-                            <div style={{ fontSize: 12.5, fontWeight: 700, color: "#0F172A" }}>
+                            <div style={{ fontSize: 12.5, fontWeight: 700, color: "var(--app-text)" }}>
                               {act.label}
                             </div>
-                            <div style={{ fontSize: 11, color: "#475569", fontWeight: 500 }}>{act.sub}</div>
+                            <div style={{ fontSize: 11, color: "var(--app-text-subtle)", fontWeight: 500 }}>{act.sub}</div>
                           </div>
                         </div>
                         <span
@@ -341,8 +340,8 @@ export default function Dashboard() {
                             fontWeight: 700,
                             padding: "2px 9px",
                             borderRadius: 999,
-                            background: "linear-gradient(135deg, #E0E7FF, #EDE9FE)",
-                            color: "#312E81",
+                            background: "var(--pill-bg)",
+                            color: "var(--pill-text)",
                           }}
                         >
                           {act.badge}
@@ -365,14 +364,14 @@ export default function Dashboard() {
                   flexDirection: "column",
                   justifyContent: "space-between",
                   animationDelay: "330ms",
-                  background: "linear-gradient(145deg, #FFFFFF 0%, #FDF2F8 45%, #EEF2FF 100%)",
+                  background: "var(--breakdown-bg)",
                 }}
               >
                 <div style={{ marginBottom: 12 }}>
-                  <h3 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: "#0F172A" }}>
+                  <h3 style={{ margin: 0, fontSize: 15, fontWeight: 800, color: "var(--app-text)" }}>
                     Campus Breakdown
                   </h3>
-                  <p style={{ margin: "2px 0 0 0", fontSize: 12, color: "#334155", fontWeight: 500 }}>
+                  <p style={{ margin: "2px 0 0 0", fontSize: 12, color: "var(--app-text-muted)", fontWeight: 500 }}>
                     Active headcount &amp; structure share
                   </p>
                 </div>
@@ -388,11 +387,11 @@ export default function Dashboard() {
                           marginBottom: 5,
                         }}
                       >
-                        <span style={{ color: "#1E293B", fontWeight: 600 }}>
+                        <span style={{ color: "var(--app-text-muted)", fontWeight: 600 }}>
                           {row.label}
                         </span>
-                        <span className="tabular-nums" style={{ color: "#0F172A", fontWeight: 700 }}>
-                          {row.value} <span style={{ color: "#475569", fontWeight: 500 }}>({row.pct}%)</span>
+                        <span className="tabular-nums" style={{ color: "var(--app-text)", fontWeight: 700 }}>
+                          {row.value} <span style={{ color: "var(--app-text-subtle)", fontWeight: 500 }}>({row.pct}%)</span>
                         </span>
                       </div>
                       <div
@@ -400,7 +399,7 @@ export default function Dashboard() {
                           width: "100%",
                           height: 7,
                           borderRadius: 999,
-                          background: "rgba(99, 102, 241, 0.14)",
+                          background: "var(--ring-track)",
                           overflow: "hidden",
                         }}
                       >

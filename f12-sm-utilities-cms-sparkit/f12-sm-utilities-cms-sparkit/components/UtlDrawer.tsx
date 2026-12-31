@@ -12,7 +12,9 @@ import {
   ChevronLeft,
   ChevronRight,
   Close,
+  DarkMode,
   DateRange,
+  LightMode,
   Logout,
   Menu as MenuIcon,
   Refresh,
@@ -148,6 +150,7 @@ export default function UtlDrawer({
     setManualMenuKey({ path: pathname, key: nextKey });
   const [cmdOpen, setCmdOpen] = React.useState(false);
   const [cmdQuery, setCmdQuery] = React.useState("");
+  const [themeMode, setThemeMode] = React.useState<"light" | "dark">("light");
   const [logoutModalState, setLogoutModalState] = React.useState<any>({
     isOpenDelete: false,
     titleDelete: "",
@@ -156,6 +159,40 @@ export default function UtlDrawer({
     cancelTxt: "",
     handleSubmit: () => {},
   });
+
+  // Initialize and keep Light/Dark mode synchronized across federated modules
+  React.useEffect(() => {
+    const syncFromDomOrStorage = () => {
+      try {
+        const stored = localStorage.getItem("amserp_theme");
+        const mode: "light" | "dark" =
+          stored === "dark" ||
+          (!stored && document.documentElement.classList.contains("dark"))
+            ? "dark"
+            : "light";
+        setThemeMode(mode);
+        document.documentElement.classList.toggle("dark", mode === "dark");
+      } catch {}
+    };
+    syncFromDomOrStorage();
+    const onThemeEvent = (e: any) => {
+      const next: "light" | "dark" = e?.detail === "dark" ? "dark" : "light";
+      setThemeMode(next);
+      document.documentElement.classList.toggle("dark", next === "dark");
+    };
+    window.addEventListener("amserp-theme-change", onThemeEvent);
+    return () => window.removeEventListener("amserp-theme-change", onThemeEvent);
+  }, []);
+
+  const toggleThemeMode = () => {
+    const next: "light" | "dark" = themeMode === "dark" ? "light" : "dark";
+    setThemeMode(next);
+    try {
+      localStorage.setItem("amserp_theme", next);
+    } catch {}
+    document.documentElement.classList.toggle("dark", next === "dark");
+    window.dispatchEvent(new CustomEvent("amserp-theme-change", { detail: next }));
+  };
 
   // Global Cmd+K / Ctrl+K shortcut
   React.useEffect(() => {
@@ -417,8 +454,10 @@ export default function UtlDrawer({
                   marginTop: "90px",
                   marginLeft: "76px",
                   minWidth: 185,
-                  background: "linear-gradient(155deg, #FFFFFF 0%, #EEF2FF 100%)",
-                  border: "1px solid rgba(99, 102, 241, 0.24)",
+                  backgroundColor: "var(--app-bg)",
+                  backgroundImage: "var(--modal-bg)",
+                  border: "1px solid var(--card-border)",
+                  color: "var(--app-text)",
                 },
               }}
             >
@@ -435,11 +474,17 @@ export default function UtlDrawer({
                     sx={{
                       px: 2,
                       py: 0.8,
-                      background: subActive ? "#E0E7FF" : "transparent",
+                      background: subActive ? "var(--pill-bg)" : "transparent",
                     }}
                   >
-                    {SubIcon && <SubIcon sx={{ fontSize: 16, mr: 1.2, color: "#4F46E5" }} />}
-                    <span style={{ fontSize: 13, fontWeight: subActive ? 700 : 500, color: "#0F172A" }}>
+                    {SubIcon && <SubIcon sx={{ fontSize: 16, mr: 1.2, color: "#6366F1" }} />}
+                    <span
+                      style={{
+                        fontSize: 13,
+                        fontWeight: subActive ? 700 : 500,
+                        color: subActive ? "var(--pill-text)" : "var(--app-text)",
+                      }}
+                    >
                       {subItem.text}
                     </span>
                   </ListItemButton>
@@ -768,7 +813,17 @@ export default function UtlDrawer({
   return (
     <>
       {!isLoginPage ? (
-        <Box sx={{ display: "flex", minHeight: "100vh", position: "relative", bgcolor: "#FFFFFF", maxWidth: "100vw", overflowX: "hidden" }}>
+        <Box
+          sx={{
+            display: "flex",
+            minHeight: "100vh",
+            position: "relative",
+            backgroundColor: "var(--app-bg)",
+            backgroundImage: "var(--app-bg-image)",
+            maxWidth: "100vw",
+            overflowX: "hidden",
+          }}
+        >
           {isCompactViewport ? (
             <MuiDrawer
               variant="temporary"
@@ -797,7 +852,7 @@ export default function UtlDrawer({
             </StyledDrawer>
           )}
 
-          {/* Main Workspace Shell (Pure White Canvas) */}
+          {/* Main Workspace Shell (Light & Dark Adaptive Canvas) */}
           <Box
             component="main"
             className="cosmic-shell"
@@ -810,8 +865,9 @@ export default function UtlDrawer({
               py: { xs: 1.5, sm: 2.2 },
               position: "relative",
               zIndex: 1,
-              bgcolor: "#FFFFFF",
-              color: "#0F172A",
+              backgroundColor: "var(--app-bg)",
+              backgroundImage: "var(--app-bg-image)",
+              color: "var(--app-text)",
             }}
           >
             {/* Top Gradient Command Header */}
@@ -825,9 +881,9 @@ export default function UtlDrawer({
                 marginBottom: 16,
                 padding: isNarrowPhone ? "12px 14px" : "14px 20px",
                 borderRadius: 16,
-                background: "linear-gradient(135deg, #EEF2FF 0%, #F5F3FF 52%, #ECFEFF 100%)",
-                border: "1px solid rgba(99, 102, 241, 0.22)",
-                boxShadow: "0 10px 26px -14px rgba(79, 70, 229, 0.18)",
+                background: "var(--header-bg)",
+                border: "1px solid var(--header-border)",
+                boxShadow: "0 10px 26px -14px rgba(79, 70, 229, 0.22)",
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: "1 1 220px" }}>
@@ -851,14 +907,14 @@ export default function UtlDrawer({
                 )}
                 <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <WbSunnyOutlined sx={{ fontSize: 19, color: "#4F46E5", flexShrink: 0 }} />
+                    <WbSunnyOutlined sx={{ fontSize: 19, color: "#6366F1", flexShrink: 0 }} />
                     <h1
                       style={{
                         margin: 0,
                         fontSize: isNarrowPhone ? "16.5px" : "21px",
                         fontWeight: 800,
                         letterSpacing: "-0.02em",
-                        color: "#0F172A",
+                        color: "var(--app-text)",
                         overflow: "hidden",
                         textOverflow: "ellipsis",
                         whiteSpace: isNarrowPhone ? "normal" : "nowrap",
@@ -869,7 +925,7 @@ export default function UtlDrawer({
                         : activeRouteLabel}
                     </h1>
                   </div>
-                  <p style={{ margin: 0, fontSize: isNarrowPhone ? 11.5 : 12.5, fontWeight: 500, color: "#334155" }}>
+                  <p style={{ margin: 0, fontSize: isNarrowPhone ? 11.5 : 12.5, fontWeight: 500, color: "var(--app-text-muted)" }}>
                     {formatHeaderDate()} · {academicLabel || sessionTitle || "Spark-It School Workspace"}
                   </p>
                 </div>
@@ -892,14 +948,14 @@ export default function UtlDrawer({
                     gap: 6,
                     padding: "6px 11px",
                     borderRadius: 10,
-                    background: "linear-gradient(135deg, #FFFFFF 0%, #EEF2FF 100%)",
-                    border: "1px solid rgba(99, 102, 241, 0.25)",
-                    color: "#1E1B4B",
+                    background: "var(--control-bg)",
+                    border: "1px solid var(--card-border)",
+                    color: "var(--control-text)",
                     fontSize: 12,
                     fontWeight: 600,
                   }}
                 >
-                  <DateRange sx={{ fontSize: 15, color: "#4F46E5" }} />
+                  <DateRange sx={{ fontSize: 15, color: "#6366F1" }} />
                   <span>{academicLabel || "Live Session"}</span>
                 </div>
 
@@ -916,10 +972,10 @@ export default function UtlDrawer({
                           width: 38,
                           height: 38,
                           borderRadius: "10px",
-                          background: "linear-gradient(135deg, #FFFFFF 0%, #EEF2FF 100%)",
-                          border: "1px solid rgba(99, 102, 241, 0.25)",
-                          color: "#312E81",
-                          "&:hover": { borderColor: "#4F46E5", color: "#4F46E5" },
+                          background: "var(--control-bg)",
+                          border: "1px solid var(--card-border)",
+                          color: "var(--control-text)",
+                          "&:hover": { borderColor: "#6366F1", color: "#6366F1" },
                         }}
                       >
                         <Search sx={{ fontSize: 18 }} />
@@ -935,14 +991,47 @@ export default function UtlDrawer({
                         width: 38,
                         height: 38,
                         borderRadius: "10px",
-                        background: "linear-gradient(135deg, #FFFFFF 0%, #EEF2FF 100%)",
-                        border: "1px solid rgba(99, 102, 241, 0.25)",
-                        color: "#312E81",
-                        "&:hover": { borderColor: "#4F46E5", color: "#4F46E5" },
+                        background: "var(--control-bg)",
+                        border: "1px solid var(--card-border)",
+                        color: "var(--control-text)",
+                        "&:hover": { borderColor: "#6366F1", color: "#6366F1" },
                       }}
                     >
                       <Refresh sx={{ fontSize: 18 }} />
                     </IconButton>
+                  </Tooltip>
+
+                  <Tooltip title={themeMode === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}>
+                    <button
+                      type="button"
+                      data-testid="theme-toggle-btn"
+                      aria-label={themeMode === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                      onClick={toggleThemeMode}
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 6,
+                        height: 38,
+                        padding: isNarrowPhone ? "0 10px" : "0 12px",
+                        borderRadius: 10,
+                        background: "var(--control-bg)",
+                        border: "1px solid var(--card-border)",
+                        color: "var(--control-text)",
+                        fontSize: 12,
+                        fontWeight: 700,
+                        cursor: "pointer",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {themeMode === "dark" ? (
+                        <LightMode sx={{ fontSize: 17, color: "#FBBF24" }} />
+                      ) : (
+                        <DarkMode sx={{ fontSize: 17, color: "#4F46E5" }} />
+                      )}
+                      <span className="hidden sm:inline">
+                        {themeMode === "dark" ? "Light" : "Dark"}
+                      </span>
+                    </button>
                   </Tooltip>
 
                   <button
@@ -1002,9 +1091,10 @@ export default function UtlDrawer({
         PaperProps={{
           style: {
             borderRadius: 18,
-            background: "linear-gradient(155deg, #FFFFFF 0%, #F5F7FF 60%, #FAF5FF 100%)",
-            border: "1px solid rgba(99, 102, 241, 0.28)",
-            color: "#0F172A",
+            backgroundColor: "var(--app-bg)",
+            backgroundImage: "var(--modal-bg)",
+            border: "1px solid var(--card-border)",
+            color: "var(--app-text)",
           },
         }}
       >
@@ -1016,12 +1106,12 @@ export default function UtlDrawer({
               gap: 10,
               padding: "8px 12px",
               borderRadius: 12,
-              background: "#FFFFFF",
-              border: "1px solid rgba(99, 102, 241, 0.28)",
+              background: "var(--card-inner-bg)",
+              border: "1px solid var(--card-border)",
               marginBottom: 12,
             }}
           >
-            <Search sx={{ fontSize: 18, color: "#4F46E5" }} />
+            <Search sx={{ fontSize: 18, color: "#6366F1" }} />
             <input
               autoFocus
               value={cmdQuery}
@@ -1032,12 +1122,12 @@ export default function UtlDrawer({
                 background: "transparent",
                 border: "none",
                 outline: "none",
-                color: "#0F172A",
+                color: "var(--app-text)",
                 fontWeight: 500,
                 fontSize: 13.5,
               }}
             />
-            <IconButton size="small" onClick={() => setCmdOpen(false)} sx={{ color: "#475569" }}>
+            <IconButton size="small" onClick={() => setCmdOpen(false)} sx={{ color: "var(--app-text-subtle)" }}>
               <Close sx={{ fontSize: 16 }} />
             </IconButton>
           </div>
@@ -1061,11 +1151,9 @@ export default function UtlDrawer({
                     width: "100%",
                     padding: "9px 12px",
                     borderRadius: 10,
-                    background: isCurrent
-                      ? "linear-gradient(135deg, #E0E7FF, #EDE9FE)"
-                      : "transparent",
+                    background: isCurrent ? "var(--pill-bg)" : "transparent",
                     border: "none",
-                    color: isCurrent ? "#312E81" : "#0F172A",
+                    color: isCurrent ? "var(--pill-text)" : "var(--app-text)",
                     fontWeight: isCurrent ? 700 : 500,
                     cursor: "pointer",
                     textAlign: "left",
@@ -1073,17 +1161,17 @@ export default function UtlDrawer({
                   }}
                 >
                   <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    {RIcon && <RIcon sx={{ fontSize: 17, color: "#4F46E5" }} />}
+                    {RIcon && <RIcon sx={{ fontSize: 17, color: "#6366F1" }} />}
                     <span>{route.label}</span>
                   </span>
-                  <span style={{ fontSize: 11, color: "#475569", fontFamily: "monospace" }}>
+                  <span style={{ fontSize: 11, color: "var(--app-text-subtle)", fontFamily: "monospace" }}>
                     {route.url}
                   </span>
                 </button>
               );
             })}
             {filteredCmdRoutes.length === 0 && (
-              <p style={{ textAlign: "center", color: "#475569", fontSize: 13, padding: 16 }}>
+              <p style={{ textAlign: "center", color: "var(--app-text-subtle)", fontSize: 13, padding: 16 }}>
                 No matching pages found.
               </p>
             )}

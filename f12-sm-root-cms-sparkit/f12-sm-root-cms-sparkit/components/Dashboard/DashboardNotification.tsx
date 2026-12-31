@@ -19,8 +19,8 @@ function NoticeList({ row }: any) {
       style={{
         padding: "10px 12px",
         borderRadius: 12,
-        background: "#FFFFFF",
-        border: "1px solid rgba(99, 102, 241, 0.18)",
+        background: "var(--card-inner-bg)",
+        border: "1px solid var(--card-inner-border)",
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
@@ -39,10 +39,10 @@ function NoticeList({ row }: any) {
           }}
         />
         <div>
-          <p style={{ margin: 0, fontSize: 12.5, color: "#0F172A", fontWeight: 600 }}>
+          <p style={{ margin: 0, fontSize: 12.5, color: "var(--app-text)", fontWeight: 600 }}>
             {isExpand ? row.m : LimitWords(row.m, 8)}
           </p>
-          <p style={{ margin: "2px 0 0 0", fontSize: 11, color: "#475569", fontWeight: 500 }}>
+          <p style={{ margin: "2px 0 0 0", fontSize: 11, color: "var(--app-text-subtle)", fontWeight: 500 }}>
             {moment(row.cd).format("DD MMM YYYY")}
           </p>
         </div>
@@ -72,7 +72,7 @@ export default function DashboardNotification({ notifications }: any) {
         display: "flex",
         flexDirection: "column",
         animationDelay: "300ms",
-        background: "linear-gradient(145deg, #FFFFFF 0%, #ECFDF5 48%, #EFF6FF 100%)",
+        background: "var(--notices-bg)",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
@@ -91,11 +91,11 @@ export default function DashboardNotification({ notifications }: any) {
           >
             <NotificationsActive sx={{ fontSize: 16 }} />
           </span>
-          <span style={{ fontSize: 14.5, fontWeight: 800, color: "#0F172A" }}>
+          <span style={{ fontSize: 14.5, fontWeight: 800, color: "var(--app-text)" }}>
             Recent Notices
           </span>
         </div>
-        <span style={{ fontSize: 11.5, color: "#334155", fontWeight: 600 }}>
+        <span style={{ fontSize: 11.5, color: "var(--app-text-muted)", fontWeight: 600 }}>
           {Array.isArray(notifications) ? notifications.length : 0} active
         </span>
       </div>
@@ -106,7 +106,7 @@ export default function DashboardNotification({ notifications }: any) {
             <NoticeList key={row?.id} row={row} />
           ))
         ) : (
-          <div style={{ fontSize: 12.5, color: "#475569", paddingTop: 14, fontWeight: 500 }}>
+          <div style={{ fontSize: 12.5, color: "var(--app-text-subtle)", paddingTop: 14, fontWeight: 500 }}>
             No unread school notices posted today.
           </div>
         )}

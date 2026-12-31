@@ -24,12 +24,12 @@ const UtlModal = (props: ModalProps) => {
           borderRadius: "10px",
           px: 2.5,
           py: 0.75,
-          color: "#BE123C",
-          backgroundColor: "#FFF1F2",
-          borderColor: "#FDA4AF",
+          color: "var(--modal-cancel-text)",
+          backgroundColor: "var(--modal-cancel-bg)",
+          borderColor: "var(--modal-cancel-border)",
           "&:hover": {
-            backgroundColor: "#FFE4E6",
-            borderColor: "#FB7185",
+            filter: "brightness(0.96)",
+            borderColor: "var(--modal-cancel-border)",
           },
         }}
       >
@@ -72,14 +72,14 @@ const UtlModal = (props: ModalProps) => {
         style: {
           borderRadius: 18,
           minHeight: 70,
-          color: "#0F172A",
-          backgroundColor: props?.isTransperantBackground ? "transparent" : "#FFFFFF",
+          color: "var(--app-text)",
+          backgroundColor: props?.isTransperantBackground ? "transparent" : "var(--app-bg)",
           background: props?.isTransperantBackground
             ? "transparent"
-            : "linear-gradient(155deg, #FFFFFF 0%, #F5F7FF 60%, #FAF5FF 100%)",
+            : "var(--modal-bg)",
           border: props?.isTransperantBackground
             ? "none"
-            : "1px solid rgba(99, 102, 241, 0.25)",
+            : "1px solid var(--card-border)",
           boxShadow: props?.isTransperantBackground
             ? "none"
             : "0 24px 64px -12px rgba(79, 70, 229, 0.28)",
@@ -123,7 +123,10 @@ const UtlModal = (props: ModalProps) => {
           </Grid>
         </Toolbar>
       </AppBar>
-      <div className={`${props.okText ? "p-[28px]" : "p-2"} text-slate-900`}>
+      <div
+        className={props.okText ? "p-[28px]" : "p-2"}
+        style={{ color: "var(--app-text)" }}
+      >
         {props.modalBody}
       </div>
       {(closeBtn || okBtn) && (

@@ -22,15 +22,21 @@ export default function UtlNoDataNonList({
         alt="No data"
         className="w-40 sm:w-52 mb-5 opacity-85 drop-shadow-[0_10px_30px_rgba(99,102,241,0.3)]"
       />
-      <p className="text-xl sm:text-2xl font-bold text-slate-900 flex items-center mb-2">
+      <p
+        className="text-xl sm:text-2xl font-bold flex items-center mb-2"
+        style={{ color: "var(--app-text)" }}
+      >
         <span>{title ? title : "There is No Data"}</span>
         {Icon ? (
-          <Icon className="inline-block ml-2 text-indigo-600" />
+          <Icon className="inline-block ml-2 text-indigo-500" />
         ) : (
-          <Folder className="inline-block ml-2 text-indigo-600" />
+          <Folder className="inline-block ml-2 text-indigo-500" />
         )}
       </p>
-      <p className="text-sm text-slate-600 mb-5 max-w-md font-medium">
+      <p
+        className="text-sm mb-5 max-w-md font-medium"
+        style={{ color: "var(--app-text-subtle)" }}
+      >
         {description
           ? description
           : "This page currently contains no data. Select a filter or refresh."}

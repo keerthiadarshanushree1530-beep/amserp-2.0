@@ -91,7 +91,7 @@ export default function DashboardBarChart({ attendance }: { attendance: any }) {
         flexDirection: "column",
         justifyContent: "space-between",
         animationDelay: "180ms",
-        background: "linear-gradient(145deg, #FFFFFF 0%, #EEF2FF 55%, #ECFEFF 100%)",
+        background: "var(--chart-bg)",
       }}
     >
       {/* Card Header */}
@@ -107,7 +107,7 @@ export default function DashboardBarChart({ attendance }: { attendance: any }) {
       >
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <h3 style={{ margin: 0, fontSize: 15.5, fontWeight: 800, color: "#0F172A" }}>
+            <h3 style={{ margin: 0, fontSize: 15.5, fontWeight: 800, color: "var(--app-text)" }}>
               Attendance Analytics
             </h3>
             <span
@@ -117,15 +117,15 @@ export default function DashboardBarChart({ attendance }: { attendance: any }) {
                 fontWeight: 700,
                 padding: "2px 9px",
                 borderRadius: 999,
-                background: "linear-gradient(135deg, #E0E7FF, #EDE9FE)",
-                border: "1px solid rgba(99, 102, 241, 0.28)",
-                color: "#312E81",
+                background: "var(--pill-bg)",
+                border: "1px solid var(--card-border)",
+                color: "var(--pill-text)",
               }}
             >
               {totalPresent} Present · {totalAbsent} Absent
             </span>
           </div>
-          <p style={{ margin: "2px 0 0 0", fontSize: 12, color: "#334155", fontWeight: 500 }}>
+          <p style={{ margin: "2px 0 0 0", fontSize: 12, color: "var(--app-text-muted)", fontWeight: 500 }}>
             This week ({weekData[0].dateLabel} – {weekData[6].dateLabel}) · by day
           </p>
         </div>
@@ -136,8 +136,8 @@ export default function DashboardBarChart({ attendance }: { attendance: any }) {
             display: "inline-flex",
             padding: 3,
             borderRadius: 10,
-            background: "#FFFFFF",
-            border: "1px solid rgba(99, 102, 241, 0.24)",
+            background: "var(--card-inner-bg)",
+            border: "1px solid var(--card-border)",
           }}
         >
           {(["area", "bar"] as const).map((m) => (
@@ -156,7 +156,7 @@ export default function DashboardBarChart({ attendance }: { attendance: any }) {
                   chartMode === m
                     ? "linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%)"
                     : "transparent",
-                color: chartMode === m ? "#FFFFFF" : "#334155",
+                color: chartMode === m ? "#FFFFFF" : "var(--app-text-muted)",
               }}
             >
               {m === "area" ? "Curve" : "Bars"}
@@ -202,14 +202,14 @@ export default function DashboardBarChart({ attendance }: { attendance: any }) {
                   y1={y}
                   x2={width - padR}
                   y2={y}
-                  stroke="rgba(79, 70, 229, 0.12)"
+                  stroke="var(--chart-grid)"
                   strokeDasharray="3 4"
                 />
                 <text
                   x={padL - 8}
                   y={y + 3}
                   textAnchor="end"
-                  fill="#334155"
+                  fill="var(--app-text-muted)"
                   fontSize="10.5"
                   fontWeight="600"
                 >
@@ -310,7 +310,7 @@ export default function DashboardBarChart({ attendance }: { attendance: any }) {
                 x={x}
                 y={height - 6}
                 textAnchor="middle"
-                fill={hoverIdx === i ? "#312E81" : "#334155"}
+                fill={hoverIdx === i ? "var(--app-text)" : "var(--app-text-muted)"}
                 fontSize="11.5"
                 fontWeight={hoverIdx === i ? "700" : "600"}
               >
@@ -346,7 +346,7 @@ export default function DashboardBarChart({ attendance }: { attendance: any }) {
 
       {/* Legend Footer */}
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 4 }}>
-        <div style={{ display: "flex", gap: 16, fontSize: 12, color: "#334155", fontWeight: 600 }}>
+        <div style={{ display: "flex", gap: 16, fontSize: 12, color: "var(--app-text-muted)", fontWeight: 600 }}>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
             <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#6366F1" }} />
             Present
@@ -356,7 +356,7 @@ export default function DashboardBarChart({ attendance }: { attendance: any }) {
             Absent
           </span>
         </div>
-        <span style={{ fontSize: 11.5, color: "#475569", fontWeight: 600 }}>
+        <span style={{ fontSize: 11.5, color: "var(--app-text-subtle)", fontWeight: 600 }}>
           {moment().format("DD MMM YYYY")}
         </span>
       </div>

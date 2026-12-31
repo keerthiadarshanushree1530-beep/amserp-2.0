@@ -86,8 +86,8 @@ export default function Login({
         alignItems: "center",
         justifyContent: "center",
         padding: "24px 16px",
-        backgroundColor: "#FFFFFF",
-        backgroundImage: "none",
+        backgroundColor: "var(--app-bg)",
+        backgroundImage: "var(--app-bg-image)",
       }}
     >
       <div
@@ -100,11 +100,10 @@ export default function Login({
           borderRadius: 22,
           overflow: "hidden",
           flexWrap: "wrap",
-          background:
-            "linear-gradient(145deg, #FFFFFF 0%, #F5F7FF 56%, #FAF5FF 100%)",
-          border: "1px solid rgba(99, 102, 241, 0.24)",
+          background: "var(--login-card-bg)",
+          border: "1px solid var(--card-border)",
           boxShadow:
-            "0 28px 70px -18px rgba(79, 70, 229, 0.24), 0 6px 20px rgba(15, 23, 42, 0.06)",
+            "0 28px 70px -18px rgba(79, 70, 229, 0.28), 0 6px 20px rgba(15, 23, 42, 0.08)",
         }}
       >
         {/* Mobile Brand Header Banner */}
@@ -240,7 +239,7 @@ export default function Login({
         <div
           className="flex-1 flex flex-col justify-center px-5 py-7 sm:px-9 sm:py-10"
           style={{
-            background: "linear-gradient(160deg, #FFFFFF 0%, #F8FAFF 65%, #FAF5FF 100%)",
+            background: "var(--login-form-bg)",
           }}
         >
           <div style={{ maxWidth: 360, width: "100%", margin: "0 auto" }}>
@@ -250,17 +249,17 @@ export default function Login({
                   display: "inline-block",
                   fontSize: 12,
                   fontWeight: 700,
-                  color: "#4338CA",
+                  color: "#6366F1",
                   marginBottom: 8,
                   letterSpacing: "0.04em",
                 }}
               >
                 AMSERP 2.0 PORTAL
               </span>
-              <h1 style={{ margin: "0 0 6px 0", fontSize: 26, fontWeight: 800, color: "#0F172A", letterSpacing: "-0.02em" }}>
+              <h1 style={{ margin: "0 0 6px 0", fontSize: 26, fontWeight: 800, color: "var(--app-text)", letterSpacing: "-0.02em" }}>
                 Welcome Back
               </h1>
-              <p style={{ margin: 0, fontSize: 14, color: "#334155", fontWeight: 500 }}>
+              <p style={{ margin: 0, fontSize: 14, color: "var(--app-text-muted)", fontWeight: 500 }}>
                 Please login to your account
               </p>
             </div>
@@ -268,7 +267,7 @@ export default function Login({
             <form onSubmit={onSubmit}>
               <Grid container spacing={2.2}>
                 <Grid xs={12} item>
-                  <label style={{ display: "block", fontSize: 12.5, fontWeight: 700, color: "#1E293B", marginBottom: 6 }}>
+                  <label style={{ display: "block", fontSize: 12.5, fontWeight: 700, color: "var(--app-text-muted)", marginBottom: 6 }}>
                     Mobile Number
                   </label>
                   <Controller
@@ -310,7 +309,7 @@ export default function Login({
                 </Grid>
 
                 <Grid xs={12} item>
-                  <label style={{ display: "block", fontSize: 12.5, fontWeight: 700, color: "#1E293B", marginBottom: 6 }}>
+                  <label style={{ display: "block", fontSize: 12.5, fontWeight: 700, color: "var(--app-text-muted)", marginBottom: 6 }}>
                     Password
                   </label>
                   <Controller
@@ -332,15 +331,15 @@ export default function Login({
                         sx={{
                           "& .MuiOutlinedInput-root": {
                             borderRadius: "10px",
-                            backgroundColor: "#FFFFFF",
-                            color: "#0F172A",
+                            backgroundColor: "var(--card-inner-bg)",
+                            color: "var(--app-text)",
                             height: 44,
-                            "& fieldset": { borderColor: "rgba(99, 102, 241, 0.3)" },
+                            "& fieldset": { borderColor: "var(--card-border)" },
                             "&:hover fieldset": { borderColor: "#6366F1" },
-                            "&.Mui-focused fieldset": { borderColor: "#4F46E5", borderWidth: "1.5px" },
+                            "&.Mui-focused fieldset": { borderColor: "#6366F1", borderWidth: "1.5px" },
                           },
                           "& input::placeholder": {
-                            color: "#475569",
+                            color: "var(--app-text-subtle)",
                             opacity: 1,
                           },
                         }}
@@ -349,12 +348,12 @@ export default function Login({
                             <InputAdornment position="end">
                               {showPassword ? (
                                 <VisibilityOff
-                                  sx={{ color: "#475569", cursor: "pointer", fontSize: 19 }}
+                                  sx={{ color: "var(--app-text-subtle)", cursor: "pointer", fontSize: 19 }}
                                   onClick={() => setShowPassword(false)}
                                 />
                               ) : (
                                 <Visibility
-                                  sx={{ color: "#475569", cursor: "pointer", fontSize: 19 }}
+                                  sx={{ color: "var(--app-text-subtle)", cursor: "pointer", fontSize: 19 }}
                                   onClick={() => setShowPassword(true)}
                                 />
                               )}
@@ -373,9 +372,9 @@ export default function Login({
                   sx={{
                     mt: 2,
                     borderRadius: "10px",
-                    background: "linear-gradient(135deg, #FFF1F2, #FFE4E6)",
-                    border: "1px solid #FDA4AF",
-                    color: "#9F1239",
+                    background: "var(--modal-cancel-bg)",
+                    border: "1px solid var(--modal-cancel-border)",
+                    color: "var(--modal-cancel-text)",
                     fontWeight: 600,
                   }}
                 >
@@ -383,7 +382,7 @@ export default function Login({
                 </Alert>
               )}
 
-              <p style={{ fontSize: 13, textAlign: "right", color: "#4338CA", fontWeight: 600, margin: "14px 0 18px 0" }}>
+              <p style={{ fontSize: 13, textAlign: "right", color: "#6366F1", fontWeight: 600, margin: "14px 0 18px 0" }}>
                 Forgot Password?
               </p>
 

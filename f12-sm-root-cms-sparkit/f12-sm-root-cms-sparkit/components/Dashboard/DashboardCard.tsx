@@ -64,15 +64,15 @@ function KpiCard({ item, index }: { item: KpiItem; index: number }) {
               alignItems: "center",
               justifyContent: "center",
               flexShrink: 0,
-              background: "#FFFFFF",
+              background: "var(--card-inner-bg)",
               border: `1px solid ${item.cardBorder}`,
               color: item.accent,
-              boxShadow: "0 2px 8px rgba(15, 23, 42, 0.06)",
+              boxShadow: "0 2px 8px rgba(15, 23, 42, 0.08)",
             }}
           >
             {item.icon}
           </span>
-          <span style={{ fontSize: 12.5, fontWeight: 700, color: "#1E293B" }}>
+          <span style={{ fontSize: 12.5, fontWeight: 700, color: "var(--app-text-muted)" }}>
             {item.label}
           </span>
         </div>
@@ -82,9 +82,9 @@ function KpiCard({ item, index }: { item: KpiItem; index: number }) {
             fontWeight: 700,
             padding: "2px 7px",
             borderRadius: 999,
-            background: "linear-gradient(135deg, #D1FAE5, #ECFDF5)",
+            background: "var(--badge-live-bg)",
             border: "1px solid rgba(16, 185, 129, 0.35)",
-            color: "#065F46",
+            color: "var(--badge-live-text)",
             whiteSpace: "nowrap",
             flexShrink: 0,
           }}
@@ -111,12 +111,12 @@ function KpiCard({ item, index }: { item: KpiItem; index: number }) {
             fontWeight: 800,
             lineHeight: 1.1,
             letterSpacing: "-0.025em",
-            color: "#0F172A",
+            color: "var(--app-text)",
           }}
         >
           <CountUp end={Number(item.value) || 0} duration={1.4} separator="," />
         </div>
-        <div style={{ fontSize: 11.5, color: "#334155", fontWeight: 500, marginTop: 4 }}>
+        <div style={{ fontSize: 11.5, color: "var(--app-text-muted)", fontWeight: 500, marginTop: 4 }}>
           {item.subtitle}
         </div>
       </div>
@@ -173,10 +173,10 @@ const DashboardCard = ({
           subtitle: "Assigned roster",
           badge: "Active",
           icon: <SchoolOutlined sx={{ fontSize: 17 }} />,
-          accent: "#047857",
-          glow: "#059669",
-          cardGradient: "linear-gradient(145deg, #ECFDF5 0%, #D1FAE5 32%, #FFFFFF 100%)",
-          cardBorder: "rgba(16, 185, 129, 0.3)",
+          accent: "#10B981",
+          glow: "#34D399",
+          cardGradient: "var(--kpi-green-bg)",
+          cardBorder: "var(--kpi-green-border)",
           sparkPath: SPARKLINES[0],
         },
         {
@@ -185,10 +185,10 @@ const DashboardCard = ({
           subtitle: "Published tasks",
           badge: "Diary",
           icon: <House sx={{ fontSize: 17 }} />,
-          accent: "#4338CA",
-          glow: "#4F46E5",
-          cardGradient: "linear-gradient(145deg, #EEF2FF 0%, #E0E7FF 36%, #FFFFFF 100%)",
-          cardBorder: "rgba(99, 102, 241, 0.28)",
+          accent: "#6366F1",
+          glow: "#818CF8",
+          cardGradient: "var(--kpi-indigo-bg)",
+          cardBorder: "var(--kpi-indigo-border)",
           sparkPath: SPARKLINES[1],
         },
         {
@@ -197,10 +197,10 @@ const DashboardCard = ({
           subtitle: "Session logs",
           badge: "Live",
           icon: <AutoStories sx={{ fontSize: 17 }} />,
-          accent: "#B45309",
-          glow: "#D97706",
-          cardGradient: "linear-gradient(145deg, #FFFBEB 0%, #FEF3C7 36%, #FFFFFF 100%)",
-          cardBorder: "rgba(245, 158, 11, 0.3)",
+          accent: "#F59E0B",
+          glow: "#FBBF24",
+          cardGradient: "var(--kpi-amber-bg)",
+          cardBorder: "var(--kpi-amber-border)",
           sparkPath: SPARKLINES[2],
         },
         {
@@ -209,10 +209,10 @@ const DashboardCard = ({
           subtitle: "Class updates",
           badge: "Sent",
           icon: <NotificationsActive sx={{ fontSize: 17 }} />,
-          accent: "#BE185D",
-          glow: "#DB2777",
-          cardGradient: "linear-gradient(145deg, #FDF2F8 0%, #FCE7F3 36%, #FFFFFF 100%)",
-          cardBorder: "rgba(236, 72, 153, 0.28)",
+          accent: "#EC4899",
+          glow: "#F472B6",
+          cardGradient: "var(--kpi-pink-bg)",
+          cardBorder: "var(--kpi-pink-border)",
           sparkPath: SPARKLINES[3],
         },
       ]
@@ -223,10 +223,10 @@ const DashboardCard = ({
           subtitle: "Active enrollments",
           badge: "+Live",
           icon: <SchoolOutlined sx={{ fontSize: 17 }} />,
-          accent: "#047857",
-          glow: "#059669",
-          cardGradient: "linear-gradient(145deg, #ECFDF5 0%, #D1FAE5 32%, #FFFFFF 100%)",
-          cardBorder: "rgba(16, 185, 129, 0.3)",
+          accent: "#10B981",
+          glow: "#34D399",
+          cardGradient: "var(--kpi-green-bg)",
+          cardBorder: "var(--kpi-green-border)",
           sparkPath: SPARKLINES[0],
         },
         {
@@ -235,10 +235,10 @@ const DashboardCard = ({
           subtitle: "Staff & faculty",
           badge: "Active",
           icon: <GroupOutlined sx={{ fontSize: 17 }} />,
-          accent: "#4338CA",
-          glow: "#4F46E5",
-          cardGradient: "linear-gradient(145deg, #EEF2FF 0%, #E0E7FF 36%, #FFFFFF 100%)",
-          cardBorder: "rgba(99, 102, 241, 0.28)",
+          accent: "#6366F1",
+          glow: "#818CF8",
+          cardGradient: "var(--kpi-indigo-bg)",
+          cardBorder: "var(--kpi-indigo-border)",
           sparkPath: SPARKLINES[1],
         },
         {
@@ -247,10 +247,10 @@ const DashboardCard = ({
           subtitle: "Academic grades",
           badge: "Synced",
           icon: <MeetingRoomOutlined sx={{ fontSize: 17 }} />,
-          accent: "#B45309",
-          glow: "#D97706",
-          cardGradient: "linear-gradient(145deg, #FFFBEB 0%, #FEF3C7 36%, #FFFFFF 100%)",
-          cardBorder: "rgba(245, 158, 11, 0.3)",
+          accent: "#F59E0B",
+          glow: "#FBBF24",
+          cardGradient: "var(--kpi-amber-bg)",
+          cardBorder: "var(--kpi-amber-border)",
           sparkPath: SPARKLINES[2],
         },
         {
@@ -259,10 +259,10 @@ const DashboardCard = ({
           subtitle: "Active sections",
           badge: "100%",
           icon: <RoomPreferencesOutlined sx={{ fontSize: 17 }} />,
-          accent: "#0E7490",
-          glow: "#0891B2",
-          cardGradient: "linear-gradient(145deg, #ECFEFF 0%, #CFFAFE 36%, #FFFFFF 100%)",
-          cardBorder: "rgba(6, 182, 212, 0.28)",
+          accent: "#06B6D4",
+          glow: "#22D3EE",
+          cardGradient: "var(--kpi-cyan-bg)",
+          cardBorder: "var(--kpi-cyan-border)",
           sparkPath: SPARKLINES[3],
         },
       ];

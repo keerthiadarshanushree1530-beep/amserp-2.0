@@ -5,7 +5,7 @@ import {
   TeacherMenuItem,
 } from "@/components/Utilities/MenuItem";
 import { getEffectiveRole } from "@/lib/roles";
-import { cosmicTheme } from "@/lib/cosmicTheme";
+import { getCosmicTheme, ThemeMode } from "@/lib/cosmicTheme";
 import RemoteDrawer from "@/components/RemoteService/RemoteDrawer";
 import store from "@/redux/store";
 import "react-image-gallery/styles/css/image-gallery.css";
@@ -19,7 +19,7 @@ import Head from "next/head";
 import { usePathname } from "next/navigation";
 import { Provider, useDispatch, useSelector } from "react-redux";
 import { ToastContainer } from "react-toastify";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/router";
 import { getMfInstance } from "@/lib/mfRuntime";
 import ProgressBar from "@/components/Utilities/ProgressBar";
@@ -38,15 +38,15 @@ interface PopperComponentProps {
 
 const StyledAutocompletePopper = styled("div")(() => ({
   [`& .${autocompleteClasses.paper}`]: {
-    backgroundColor: "#FFFFFF",
-    backgroundImage: "linear-gradient(155deg, #FFFFFF 0%, #F5F7FF 60%, #FAF5FF 100%)",
-    border: "1px solid rgba(99, 102, 241, 0.28)",
-    color: "#0F172A",
+    backgroundColor: "var(--app-bg)",
+    backgroundImage: "var(--modal-bg)",
+    border: "1px solid var(--card-border)",
+    color: "var(--app-text)",
     fontSize: 13,
     borderRadius: 14,
     padding: 8,
     marginTop: 8,
-    boxShadow: "0 20px 50px -10px rgba(79, 70, 229, 0.24)",
+    boxShadow: "0 20px 50px -10px rgba(79, 70, 229, 0.28)",
   },
 }));
 
@@ -72,9 +72,35 @@ export default function App({
   const isLoginPage: boolean =
     pathname &&
     (pathname === "/auth/login" || pathname.includes("school/login"));
+  const [themeMode, setThemeMode] = useState<ThemeMode>("light");
+
+  useEffect(() => {
+    const apply = (mode: ThemeMode) => {
+      setThemeMode(mode);
+      document.documentElement.classList.toggle("dark", mode === "dark");
+    };
+    const saved =
+      localStorage.getItem("amserp_theme") === "dark" ? "dark" : "light";
+    apply(saved);
+    const onCustom = (e: any) =>
+      apply(e?.detail === "dark" ? "dark" : "light");
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === "amserp_theme") {
+        apply(e.newValue === "dark" ? "dark" : "light");
+      }
+    };
+    window.addEventListener("amserp-theme-change", onCustom);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener("amserp-theme-change", onCustom);
+      window.removeEventListener("storage", onStorage);
+    };
+  }, []);
+
+  const activeTheme = useMemo(() => getCosmicTheme(themeMode), [themeMode]);
 
   return (
-    <ThemeProvider theme={cosmicTheme}>
+    <ThemeProvider theme={activeTheme}>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
       </Head>
@@ -86,6 +112,7 @@ export default function App({
             session={session}
             pathname={pathname}
             isLoginPage={isLoginPage}
+            themeMode={themeMode}
             {...pageProps}
           />
         </SessionProvider>
@@ -98,12 +125,14 @@ function ComponentWrapper({
   Component,
   pathname,
   isLoginPage,
+  themeMode,
   ...pageProps
 }: {
   Component: any;
   session: any;
   pathname: any;
   isLoginPage: boolean;
+  themeMode: ThemeMode;
   pageProps: any;
 }) {
   const { data: sessionData }: any = useSession();
@@ -257,8 +286,8 @@ function ComponentWrapper({
                         handleGlobalSearch();
                       }}
                     >
-                      <strong className="text-slate-900">{option.name}</strong>
-                      <div className="text-xs text-slate-600 font-medium">
+                      <strong style={{ color: "var(--app-text)" }}>{option.name}</strong>
+                      <div className="text-xs font-medium" style={{ color: "var(--app-text-subtle)" }}>
                         Adm. No: {option.admission} · Class: {option.class} · Div:{" "}
                         {option.batch ?? "--"}
                       </div>
@@ -277,15 +306,15 @@ function ComponentWrapper({
                     sx={{
                       "& .MuiOutlinedInput-root": {
                         borderRadius: "14px",
-                        backgroundColor: "#FFFFFF",
-                        color: "#0F172A",
+                        backgroundColor: "var(--control-bg)",
+                        color: "var(--app-text)",
                         padding: "6px 10px",
-                        "& fieldset": { borderColor: "rgba(99, 102, 241, 0.38)" },
-                        "&.Mui-focused fieldset": { borderColor: "#4F46E5", borderWidth: 2 },
+                        "& fieldset": { borderColor: "var(--card-border)" },
+                        "&.Mui-focused fieldset": { borderColor: "#6366F1", borderWidth: 2 },
                       },
                       "& .MuiInputBase-input": {
                         marginLeft: "28px",
-                        color: "#0F172A",
+                        color: "var(--app-text)",
                       },
                     }}
                   />
@@ -299,7 +328,7 @@ function ComponentWrapper({
         <Component {...pageProps} />
         <ToastContainer
           position="bottom-center"
-          theme="light"
+          theme={themeMode}
           autoClose={4000}
           hideProgressBar={false}
           newestOnTop

@@ -9,8 +9,9 @@ function DrawerSkeleton() {
       style: {
         minHeight: "100vh",
         display: "flex",
-        background: "#FFFFFF",
-        color: "#0F172A",
+        backgroundColor: "var(--app-bg)",
+        backgroundImage: "var(--app-bg-image)",
+        color: "var(--app-text)",
       },
     },
     React.createElement(
