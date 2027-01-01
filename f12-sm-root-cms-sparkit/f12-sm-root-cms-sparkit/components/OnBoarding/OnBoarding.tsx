@@ -168,7 +168,7 @@ export default function OnBoardingViewList({
             onChange={handleChange}
             TabIndicatorProps={{
               sx: {
-                backgroundColor: "#0d9c82",
+                backgroundColor: "var(--primary-color)",
               },
             }}
             variant="scrollable"
@@ -182,9 +182,9 @@ export default function OnBoardingViewList({
                   key={index}
                   sx={{
                     textTransform: "none",
-                    color: tabs === index ? "#0d9c82" : "black",
+                    color: tabs === index ? "var(--primary-color)" : "var(--app-text-muted)",
                     "&.Mui-selected": {
-                      color: "#0d9c82",
+                      color: "var(--primary-color)",
                     },
                     paddingBottom: "0px",
                   }}
@@ -229,7 +229,7 @@ export default function OnBoardingViewList({
               onChange={handleMiniTabChange}
               TabIndicatorProps={{
                 sx: {
-                  backgroundColor: "#0d9c82",
+                  backgroundColor: "var(--primary-color)",
                 },
               }}
               variant="scrollable"
@@ -243,9 +243,9 @@ export default function OnBoardingViewList({
                     key={index}
                     sx={{
                       textTransform: "none",
-                      color: miniTabs === index ? "#0d9c82" : "black",
+                      color: miniTabs === index ? "var(--primary-color)" : "black",
                       "&.Mui-selected": {
-                        color: "#0d9c82",
+                        color: "var(--primary-color)",
                       },
                       paddingBottom: "0px",
                     }}

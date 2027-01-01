@@ -977,43 +977,51 @@ export default function UtlDrawer({
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                   {router.pathname !== "/student" && globalSearchProps?.handleSearch && (
                     <Tooltip title="Search Students">
-                      <IconButton
-                        size="small"
+                      <button
+                        type="button"
+                        aria-label="Search Students"
                         onClick={() => {
                           if (isCompactViewport && mobileOpen) setMobileOpen(false);
                           globalSearchProps.handleSearch();
                         }}
-                        sx={{
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
                           width: 40,
                           height: 40,
-                          borderRadius: "12px",
+                          borderRadius: 12,
                           background: "var(--control-bg)",
                           border: "1px solid var(--card-border)",
                           color: "var(--control-text)",
-                          "&:hover": { borderColor: "var(--primary-color)", color: "var(--primary-color)" },
+                          cursor: "pointer",
                         }}
                       >
                         <Search sx={{ fontSize: 18 }} />
-                      </IconButton>
+                      </button>
                     </Tooltip>
                   )}
 
                   <Tooltip title="Reload view">
-                    <IconButton
-                      size="small"
+                    <button
+                      type="button"
+                      aria-label="Reload view"
                       onClick={() => router.replace(router.asPath)}
-                      sx={{
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
                         width: 40,
                         height: 40,
-                        borderRadius: "12px",
+                        borderRadius: 12,
                         background: "var(--control-bg)",
                         border: "1px solid var(--card-border)",
                         color: "var(--control-text)",
-                        "&:hover": { borderColor: "var(--primary-color)", color: "var(--primary-color)" },
+                        cursor: "pointer",
                       }}
                     >
                       <Refresh sx={{ fontSize: 18 }} />
-                    </IconButton>
+                    </button>
                   </Tooltip>
 
                   <Tooltip title={themeMode === "dark" ? "Switch to Light Emerald" : "Switch to Dark Emerald"}>

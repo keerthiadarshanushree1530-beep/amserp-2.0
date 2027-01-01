@@ -113,7 +113,7 @@ export default function StudentForm({ session, orgId, studentId }: any) {
             onChange={handleChange}
             TabIndicatorProps={{
               sx: {
-                backgroundColor: "#0d9c82",
+                backgroundColor: "var(--primary-color)",
               },
             }}
             variant="scrollable"
@@ -128,9 +128,9 @@ export default function StudentForm({ session, orgId, studentId }: any) {
                   key={index}
                   sx={{
                     textTransform: "none",
-                    color: tabs === index ? "#0d9c82" : "black",
+                    color: tabs === index ? "var(--primary-color)" : "var(--app-text-muted)",
                     "&.Mui-selected": {
-                      color: "#0d9c82",
+                      color: "var(--primary-color)",
                     },
                     paddingBottom: "0px",
                   }}

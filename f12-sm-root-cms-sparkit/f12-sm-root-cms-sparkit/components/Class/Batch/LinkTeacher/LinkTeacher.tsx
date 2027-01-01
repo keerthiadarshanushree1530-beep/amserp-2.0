@@ -135,8 +135,8 @@ const CustomAutocomplete = ({
                   label={option.name}
                   {...getTagProps({ index })}
                   style={{
-                    backgroundColor: "#33dcbd61",
-                    color: "black",
+                    backgroundColor: "var(--pill-bg)",
+                    color: "var(--pill-text)",
                     borderRadius: 8,
                   }}
                 />
@@ -151,8 +151,8 @@ const CustomAutocomplete = ({
               <Chip
                 label={row?.name}
                 style={{
-                  backgroundColor: "#33dcbd61",
-                  color: "black",
+                  backgroundColor: "var(--pill-bg)",
+                  color: "var(--pill-text)",
                   borderRadius: 8,
                   height: "80%",
                   marginRight: 5,

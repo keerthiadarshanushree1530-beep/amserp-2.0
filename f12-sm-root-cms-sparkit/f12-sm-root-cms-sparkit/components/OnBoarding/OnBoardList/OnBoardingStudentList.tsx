@@ -62,7 +62,7 @@ const HtmlTooltip = styled(({ className, ...props }: TooltipProps) => (
   <Tooltip {...props} classes={{ popper: className }} />
 ))(({ theme }) => ({
   [`& .${tooltipClasses.tooltip}`]: {
-    backgroundColor: "#fff",
+    backgroundColor: "transparent",
     color: "rgba(0, 0, 0, 0)",
     maxWidth: 220,
     fontSize: theme.typography.pxToRem(12),
@@ -355,7 +355,7 @@ export default function OnBoardingStudentList({
         render: "Successfully Imported",
         type: "success",
         style: {
-          backgroundColor: "#fff",
+          backgroundColor: "transparent",
           color: "green",
           border: "1px solid green",
         },
@@ -498,7 +498,7 @@ export default function OnBoardingStudentList({
                 onChange={handleChange}
                 TabIndicatorProps={{
                   sx: {
-                    backgroundColor: "#0d9c82",
+                    backgroundColor: "var(--primary-color)",
                   },
                 }}
                 variant="scrollable"
@@ -512,9 +512,9 @@ export default function OnBoardingStudentList({
                       key={index}
                       sx={{
                         textTransform: "none",
-                        color: tabs === index ? "#0d9c82" : "black",
+                        color: tabs === index ? "var(--primary-color)" : "var(--app-text-muted)",
                         "&.Mui-selected": {
-                          color: "#0d9c82",
+                          color: "var(--primary-color)",
                         },
                         paddingBottom: "0px",
                       }}

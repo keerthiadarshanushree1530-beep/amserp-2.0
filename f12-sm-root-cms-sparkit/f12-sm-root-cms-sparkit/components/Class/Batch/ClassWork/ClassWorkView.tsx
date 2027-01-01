@@ -164,7 +164,7 @@ export default function ClassWorkView({ studentId }: { studentId?: string }) {
                   onChange={handleTabChange}
                   TabIndicatorProps={{
                     sx: {
-                      backgroundColor: "#0d9c82",
+                      backgroundColor: "var(--primary-color)",
                     },
                   }}
                   aria-label="visible arrows tabs example"
@@ -188,9 +188,9 @@ export default function ClassWorkView({ studentId }: { studentId?: string }) {
                         key={index}
                         sx={{
                           textTransform: "none",
-                          color: tabs === index ? "#0d9c82" : "black",
+                          color: tabs === index ? "var(--primary-color)" : "var(--app-text-muted)",
                           "&.Mui-selected": {
-                            color: "#0d9c82",
+                            color: "var(--primary-color)",
                           },
                           paddingBottom: "0px",
                         }}
