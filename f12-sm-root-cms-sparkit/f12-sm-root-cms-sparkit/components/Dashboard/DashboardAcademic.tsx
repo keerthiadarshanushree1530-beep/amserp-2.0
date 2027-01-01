@@ -11,7 +11,11 @@ export default function DashboardAcademic({
 }: {
   academic: any;
   isSuperAdmin?: boolean;
-  outdatedSummary?: { outdatedCount: number; safeUpdateCount: number } | null;
+  outdatedSummary?: {
+    outdatedCount: number;
+    safeUpdateCount: number;
+    manualMigrationCount?: number;
+  } | null;
 }) {
   const router = useRouter();
   if (academic?.i) {
@@ -98,7 +102,11 @@ export default function DashboardAcademic({
               </div>
               <div style={{ fontSize: 11, color: "var(--app-text-muted)", fontWeight: 500 }}>
                 {outdatedSummary
-                  ? `${outdatedSummary.safeUpdateCount} safe · ${outdatedSummary.outdatedCount} outdated`
+                  ? outdatedSummary.outdatedCount > 0
+                    ? `${outdatedSummary.safeUpdateCount} safe · ${outdatedSummary.outdatedCount} outdated`
+                    : outdatedSummary.manualMigrationCount
+                      ? `All up to date · ${outdatedSummary.manualMigrationCount} LTS pinned`
+                      : "All stacks up to date"
                   : "All stacks synced"}
               </div>
             </div>

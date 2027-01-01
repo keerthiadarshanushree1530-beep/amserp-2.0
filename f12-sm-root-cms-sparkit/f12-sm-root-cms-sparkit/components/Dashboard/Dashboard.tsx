@@ -30,16 +30,18 @@ export default function Dashboard() {
   const [outdatedSummary, setOutdatedSummary] = useState<{
     outdatedCount: number;
     safeUpdateCount: number;
+    manualMigrationCount?: number;
   } | null>(() => {
     if (typeof window === "undefined") return null;
     try {
-      const cachedRaw = sessionStorage.getItem("amserp_stack_badge_v1");
+      const cachedRaw = sessionStorage.getItem("amserp_stack_badge_v2");
       if (cachedRaw) {
         const parsed = JSON.parse(cachedRaw);
-        if (parsed && Date.now() - parsed.ts < 3 * 60 * 1000 && parsed.outdatedCount > 0) {
+        if (parsed && Date.now() - parsed.ts < 3 * 60 * 1000) {
           return {
-            outdatedCount: parsed.outdatedCount,
+            outdatedCount: parsed.outdatedCount ?? 0,
             safeUpdateCount: parsed.safeUpdateCount ?? 0,
+            manualMigrationCount: parsed.manualMigrationCount ?? 0,
           };
         }
       }
@@ -74,7 +76,7 @@ export default function Dashboard() {
     if (!isSuperAdmin || !session?.accessToken || !process.env.APIURL) return;
     let active = true;
     try {
-      const cachedRaw = sessionStorage.getItem("amserp_stack_badge_v1");
+      const cachedRaw = sessionStorage.getItem("amserp_stack_badge_v2");
       if (cachedRaw) {
         const parsed = JSON.parse(cachedRaw);
         if (parsed && Date.now() - parsed.ts < 3 * 60 * 1000) {
@@ -83,6 +85,7 @@ export default function Dashboard() {
       }
     } catch {}
     fetch(`${process.env.APIURL.replace(/\/$/, "")}/user/cms/system-updates/check`, {
+      cache: "no-store",
       headers: {
         "Content-Type": "application/json",
         authorization: session.accessToken,
@@ -92,22 +95,21 @@ export default function Dashboard() {
       .then((json) => {
         if (!active || !json?.success) return;
         const sum = json?.data?.summary;
+        const nextSummary = {
+          outdatedCount: sum?.outdatedCount ?? 0,
+          safeUpdateCount: sum?.safeUpdateCount ?? 0,
+          manualMigrationCount: sum?.manualMigrationCount ?? 0,
+        };
         try {
           sessionStorage.setItem(
-            "amserp_stack_badge_v1",
+            "amserp_stack_badge_v2",
             JSON.stringify({
               ts: Date.now(),
-              outdatedCount: sum?.outdatedCount ?? 0,
-              safeUpdateCount: sum?.safeUpdateCount ?? 0,
+              ...nextSummary,
             })
           );
         } catch {}
-        if (sum?.outdatedCount > 0) {
-          setOutdatedSummary({
-            outdatedCount: sum.outdatedCount,
-            safeUpdateCount: sum.safeUpdateCount ?? 0,
-          });
-        }
+        setOutdatedSummary(nextSummary);
       })
       .catch(() => {});
     return () => {

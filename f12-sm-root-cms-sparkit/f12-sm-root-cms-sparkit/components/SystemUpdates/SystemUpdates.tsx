@@ -77,11 +77,14 @@ interface CheckPayload {
   summary: {
     totalChecked: number;
     outdatedCount: number;
+    actionableCount?: number;
     safeUpdateCount: number;
     majorUpdateCount: number;
     autoUpdatableCount?: number;
     manualMigrationCount?: number;
+    rawNewerReleaseCount?: number;
     upToDateCount: number;
+    compliantCount?: number;
   };
   stacks: StackProject[];
   recentLogs: Array<{
@@ -521,22 +524,16 @@ export default function SystemUpdates() {
                 </CardContent>
               </Card>
             )}
-            {data.summary.outdatedCount === 0 ? (
+            {(data.summary.autoUpdatableCount ?? data.summary.outdatedCount) === 0 ? (
               <Alert
                 severity="success"
                 icon={<CheckCircleOutline />}
-                sx={{ mb: 2.5 }}
-              >
-                All tracked platform stacks are currently up to date!
-              </Alert>
-            ) : (data.summary.autoUpdatableCount ?? data.summary.safeUpdateCount) === 0 ? (
-              <Alert
-                severity="info"
-                icon={<CheckCircleOutline />}
                 sx={{ mb: 2.5, alignItems: "center" }}
               >
-                <strong>All auto-updatable packages are up to date!</strong>{" "}
-                {data.summary.majorUpdateCount} major framework release(s) (Node 24, Express 4, Tailwind 3, MUI 6, etc.) remain pinned for manual migration review so auto-updates do not break production. Running Password &amp; Update System will verify builds and rebuild Android APK &amp; iOS IPA.
+                <strong>All {data.summary.totalChecked} tracked stacks are up to date!</strong>{" "}
+                {(data.summary.manualMigrationCount ?? 0) > 0
+                  ? `${data.summary.upToDateCount} on latest release · ${data.summary.manualMigrationCount} major framework release(s) (Node 24, Express 4, Tailwind 3, MUI 6, etc.) intentionally pinned for compatibility. Running Password & Update System will verify builds and rebuild Android APK & iOS IPA.`
+                  : "All dependencies are on their latest compatible releases."}
               </Alert>
             ) : (
               <Alert
@@ -545,11 +542,15 @@ export default function SystemUpdates() {
                 sx={{ mb: 2.5, alignItems: "center" }}
               >
                 <strong>
-                  {data.summary.outdatedCount} outdated package(s) detected
+                  {data.summary.outdatedCount} outdated package(s) ready to update
                 </strong>{" "}
                 across your platform ({data.summary.safeUpdateCount} safe
-                patch/minor updates, {data.summary.majorUpdateCount} major
-                releases).
+                patch/minor updates, {data.summary.majorUpdateCount} compatible major
+                releases
+                {(data.summary.manualMigrationCount ?? 0) > 0
+                  ? `; ${data.summary.manualMigrationCount} pinned for manual review`
+                  : ""}
+                ).
               </Alert>
             )}
 
@@ -569,7 +570,9 @@ export default function SystemUpdates() {
                       {data.summary.outdatedCount}
                     </Typography>
                     <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 500 }}>
-                      out of {data.summary.totalChecked} tracked
+                      {data.summary.outdatedCount === 0
+                        ? `0 pending out of ${data.summary.totalChecked}`
+                        : `out of ${data.summary.totalChecked} tracked`}
                     </Typography>
                   </CardContent>
                 </Card>
@@ -593,13 +596,20 @@ export default function SystemUpdates() {
                 <Card sx={{ background: "var(--kpi-pink-bg) !important", borderColor: "var(--kpi-pink-border) !important" }}>
                   <CardContent>
                     <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 700 }}>
-                      Major (Manual Review)
+                      Major Pinned (LTS)
                     </Typography>
-                    <Typography variant="h4" className="tabular-nums" sx={{ fontWeight: 800, color: "#F43F5E" }}>
-                      {data.summary.majorUpdateCount}
+                    <Typography
+                      variant="h4"
+                      className="tabular-nums"
+                      sx={{
+                        fontWeight: 800,
+                        color: data.summary.majorUpdateCount > 0 ? "#F43F5E" : "#0EA5E9",
+                      }}
+                    >
+                      {data.summary.manualMigrationCount ?? data.summary.majorUpdateCount}
                     </Typography>
                     <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 500 }}>
-                      Pinned to prevent breaking changes
+                      Held for compatibility stability
                     </Typography>
                   </CardContent>
                 </Card>
@@ -611,7 +621,9 @@ export default function SystemUpdates() {
                       Up to Date
                     </Typography>
                     <Typography variant="h4" className="tabular-nums" sx={{ fontWeight: 800, color: "#10B981" }}>
-                      {data.summary.upToDateCount}
+                      {data.summary.outdatedCount === 0
+                        ? data.summary.compliantCount ?? data.summary.totalChecked
+                        : data.summary.upToDateCount}
                     </Typography>
                     <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 500 }}>
                       Checked {new Date(data.checkedAt).toLocaleTimeString()}
@@ -821,7 +833,12 @@ export default function SystemUpdates() {
                 </Card>
               ) : (
                 filteredStacks.map((proj) => {
-                  const outdatedInProj = proj.items.filter((i) => i.outdated).length;
+                  const actionableInProj = proj.items.filter(
+                    (i) => i.outdated && i.autoUpdatable
+                  ).length;
+                  const heldInProj = proj.items.filter(
+                    (i) => i.outdated && !i.autoUpdatable
+                  ).length;
                   return (
                     <Card key={proj.id}>
                       <CardContent>
@@ -845,12 +862,19 @@ export default function SystemUpdates() {
                             <Chip
                               size="small"
                               label={
-                                outdatedInProj > 0
-                                  ? `${outdatedInProj} Outdated`
-                                  : "All Up to Date"
+                                actionableInProj > 0
+                                  ? `${actionableInProj} Outdated`
+                                  : "Up to Date"
                               }
-                              color={outdatedInProj > 0 ? "warning" : "success"}
+                              color={actionableInProj > 0 ? "warning" : "success"}
                             />
+                            {heldInProj > 0 && (
+                              <Chip
+                                size="small"
+                                variant="outlined"
+                                label={`${heldInProj} Major Pinned`}
+                              />
+                            )}
                             {proj.id === "mobile" ? (
                               <Chip size="small" color="info" variant="outlined" label="APK & iOS Cloud Build" />
                             ) : !proj.autoUpdatable ? (

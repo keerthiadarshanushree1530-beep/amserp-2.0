@@ -736,11 +736,11 @@ exports.checkStackStatus = async (req, res) => {
     });
 
     const flatItems = stacks.flatMap((s) => s.items);
-    const outdatedItems = flatItems.filter((i) => i.outdated);
-    const safeUpdateCount = outdatedItems.filter((i) => i.status === 'patch' || i.status === 'minor').length;
-    const majorUpdateCount = outdatedItems.filter((i) => i.status === 'major').length;
-    const autoUpdatableCount = outdatedItems.filter((i) => i.autoUpdatable).length;
-    const manualMigrationCount = outdatedItems.filter((i) => !i.autoUpdatable).length;
+    const newerReleaseItems = flatItems.filter((i) => i.outdated);
+    const actionableItems = newerReleaseItems.filter((i) => i.autoUpdatable);
+    const manualMigrationItems = newerReleaseItems.filter((i) => !i.autoUpdatable);
+    const safeUpdateCount = actionableItems.filter((i) => i.status === 'patch' || i.status === 'minor').length;
+    const majorUpdateCount = actionableItems.filter((i) => i.status === 'major').length;
     const upToDateCount = flatItems.filter((i) => i.status === 'up-to-date').length;
 
     const responsePayload = {
@@ -749,12 +749,15 @@ exports.checkStackStatus = async (req, res) => {
       autoUpdateCapability: getAutoUpdateCapability(),
       summary: {
         totalChecked: flatItems.length,
-        outdatedCount: outdatedItems.length,
+        outdatedCount: actionableItems.length,
+        actionableCount: actionableItems.length,
         safeUpdateCount,
         majorUpdateCount,
-        autoUpdatableCount,
-        manualMigrationCount,
+        autoUpdatableCount: actionableItems.length,
+        manualMigrationCount: manualMigrationItems.length,
+        rawNewerReleaseCount: newerReleaseItems.length,
         upToDateCount,
+        compliantCount: upToDateCount + manualMigrationItems.length,
       },
       stacks,
       recentLogs,
