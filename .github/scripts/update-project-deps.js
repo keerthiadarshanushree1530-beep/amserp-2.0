@@ -61,6 +61,27 @@ const BREAKING_MAJOR_SKIP = new Set([
   '@types/react-dom',
 ]);
 
+// Known stability pins that must never be clobbered even by minor/patch auto-updates
+const PINNED_STABILITY_SKIP = new Set([
+  'react-hook-form',
+]);
+
+function getPinnedRejectCsv(pkgPath) {
+  const rejected = new Set(PINNED_STABILITY_SKIP);
+  try {
+    const parsed = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+    for (const section of [parsed.dependencies || {}, parsed.devDependencies || {}]) {
+      for (const [name, spec] of Object.entries(section)) {
+        // Respect exact version pins (no ^ or ~) so intentional locks stay intact
+        if (typeof spec === 'string' && /^\d+\.\d+\.\d+/.test(spec.trim())) {
+          rejected.add(name);
+        }
+      }
+    }
+  } catch (_) {}
+  return Array.from(rejected).join(',');
+}
+
 function run(cmd, cwd) {
   console.log(`\n$ (${cwd}) ${cmd}`);
   execSync(cmd, {
@@ -95,10 +116,23 @@ function tryUpdateProject(id, config) {
   console.log(`Updating ${id} (${config.dir}) [mode=${mode}]`);
   console.log(`==============================`);
 
-  // Step 1: Always apply guaranteed backwards-compatible minor & patch updates first
-  run('npx --yes npm-check-updates -u --target minor', cwd);
-  run('npm install --legacy-peer-deps', cwd);
-  run(config.verifyCmd, cwd);
+  const pkgPath = path.join(cwd, 'package.json');
+  const lockPath = path.join(cwd, 'package-lock.json');
+  const rejectCsv = getPinnedRejectCsv(pkgPath);
+  const rejectFlag = rejectCsv ? `--reject "${rejectCsv}"` : '';
+
+  // Step 1: Apply guaranteed backwards-compatible minor & patch updates (never un-pinning locked stability versions)
+  const beforeSafePkg = fs.readFileSync(pkgPath, 'utf8');
+  run(`npx --yes npm-check-updates -u --target minor ${rejectFlag}`.trim(), cwd);
+  const safePkgChanged = fs.readFileSync(pkgPath, 'utf8') !== beforeSafePkg;
+  if (safePkgChanged) {
+    run('npm install --legacy-peer-deps', cwd);
+    run(config.verifyCmd, cwd);
+  } else {
+    console.log(`No safe minor/patch changes in ${id}; running clean lockfile verification...`);
+    run('npm ci --legacy-peer-deps', cwd);
+    run(config.verifyCmd, cwd);
+  }
 
   if (mode !== 'all') {
     return;
@@ -107,7 +141,7 @@ function tryUpdateProject(id, config) {
   // Step 2: In "all" mode, test compatible non-breaking major updates per package with rollback guard
   let majorMap = {};
   try {
-    const out = runCapture('npx --yes npm-check-updates --target latest --jsonUpgraded', cwd).trim();
+    const out = runCapture(`npx --yes npm-check-updates --target latest --jsonUpgraded ${rejectFlag}`.trim(), cwd).trim();
     if (out) majorMap = JSON.parse(out);
   } catch (err) {
     console.warn(`Could not list major upgrades for ${id}: ${err.message}`);
@@ -120,12 +154,9 @@ function tryUpdateProject(id, config) {
     return;
   }
 
-  const pkgPath = path.join(cwd, 'package.json');
-  const lockPath = path.join(cwd, 'package-lock.json');
-
   for (const [pkg, nextVer] of candidates) {
-    if (BREAKING_MAJOR_SKIP.has(pkg)) {
-      console.log(`Skipping breaking framework major in ${id}: ${pkg} -> ${nextVer} (requires manual code migration)`);
+    if (BREAKING_MAJOR_SKIP.has(pkg) || PINNED_STABILITY_SKIP.has(pkg)) {
+      console.log(`Skipping breaking/pinned package in ${id}: ${pkg} -> ${nextVer} (requires manual code migration)`);
       continue;
     }
 

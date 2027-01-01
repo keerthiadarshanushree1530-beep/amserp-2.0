@@ -37,6 +37,22 @@ import UtlGlobalSearch from "./UtlGlobalSearch";
 
 const drawerWidth = 248;
 
+const paperSurfaceStyles = (open?: boolean): CSSObject => ({
+  top: 0,
+  bottom: 0,
+  overflowX: "hidden",
+  overflowY: "hidden",
+  height: "100dvh",
+  maxHeight: "100dvh",
+  display: "flex",
+  flexDirection: "column",
+  background:
+    "linear-gradient(175deg, rgba(2, 44, 34, 0.96) 0%, rgba(6, 78, 59, 0.95) 54%, rgba(6, 95, 70, 0.93) 100%)",
+  backdropFilter: "blur(24px) saturate(160%)",
+  borderRight: "1px solid rgba(167, 243, 208, 0.18)",
+  ...(open ? { boxShadow: "6px 0 32px -8px rgba(2, 44, 34, 0.42)" } : {}),
+});
+
 const openedMixin = (theme: Theme): CSSObject => ({
   width: drawerWidth,
   transition: theme.transitions.create("width", {
@@ -44,11 +60,6 @@ const openedMixin = (theme: Theme): CSSObject => ({
     duration: theme.transitions.duration.enteringScreen,
   }),
   overflowX: "hidden",
-  background:
-    "linear-gradient(175deg, rgba(2, 44, 34, 0.96) 0%, rgba(6, 78, 59, 0.95) 54%, rgba(6, 95, 70, 0.93) 100%)",
-  backdropFilter: "blur(24px) saturate(160%)",
-  borderRight: "1px solid rgba(167, 243, 208, 0.18)",
-  boxShadow: "6px 0 32px -8px rgba(2, 44, 34, 0.42)",
 });
 
 const closedMixin = (theme: Theme): CSSObject => ({
@@ -58,26 +69,29 @@ const closedMixin = (theme: Theme): CSSObject => ({
   }),
   overflowX: "hidden",
   width: 76,
-  background:
-    "linear-gradient(175deg, rgba(2, 44, 34, 0.96) 0%, rgba(6, 78, 59, 0.95) 54%, rgba(6, 95, 70, 0.93) 100%)",
-  backdropFilter: "blur(24px) saturate(160%)",
-  borderRight: "1px solid rgba(167, 243, 208, 0.18)",
 });
 
 const StyledDrawer = styled(MuiDrawer, {
   shouldForwardProp: (prop) => prop !== "open" && prop !== "drawerColor",
 })<{ open?: boolean; drawerColor?: string }>(({ theme, open }) => ({
-  width: drawerWidth,
+  width: open ? drawerWidth : 76,
   flexShrink: 0,
   whiteSpace: "nowrap",
   boxSizing: "border-box",
+  // Keep backdropFilter only on .MuiDrawer-paper so the outer root never becomes a containing block for position: fixed.
   ...(open && {
     ...openedMixin(theme),
-    "& .MuiDrawer-paper": openedMixin(theme),
+    "& .MuiDrawer-paper": {
+      ...openedMixin(theme),
+      ...paperSurfaceStyles(true),
+    },
   }),
   ...(!open && {
     ...closedMixin(theme),
-    "& .MuiDrawer-paper": closedMixin(theme),
+    "& .MuiDrawer-paper": {
+      ...closedMixin(theme),
+      ...paperSurfaceStyles(false),
+    },
   }),
 }));
 
@@ -504,13 +518,15 @@ export default function UtlDrawer({
         display: "flex",
         flexDirection: "column",
         height: "100%",
-        justifyContent: "space-between",
+        maxHeight: "100dvh",
+        minHeight: 0,
+        overflow: "hidden",
         paddingTop: 14,
         paddingBottom: 14,
       }}
     >
-      {/* Top Brand + Quick Search */}
-      <div>
+      {/* Top Brand + Quick Search + Scrollable Navigation */}
+      <div style={{ flex: 1, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden" }}>
         <div
           style={{
             display: "flex",
@@ -641,7 +657,7 @@ export default function UtlDrawer({
         </div>
 
         {/* Grouped Navigation */}
-        <div style={{ overflowY: "auto", maxHeight: "calc(100vh - 245px)" }}>
+        <div style={{ flex: 1, minHeight: 0, overflowY: "auto" }}>
           {overviewItems.length > 0 && (
             <>
               {open && (
@@ -685,7 +701,13 @@ export default function UtlDrawer({
       </div>
 
       {/* Bottom Footer: Logout + User Profile Card */}
-      <div style={{ padding: open ? "8px 12px 0 12px" : "8px 8px 0 8px" }}>
+      <div
+        style={{
+          padding: open ? "10px 12px 0 12px" : "10px 8px 0 8px",
+          flexShrink: 0,
+          borderTop: "1px solid rgba(167, 243, 208, 0.14)",
+        }}
+      >
         <List disablePadding sx={{ mb: 1 }}>
           <ListItem disablePadding sx={{ display: "block" }}>
             <Tooltip title={!open ? "Logout" : ""} placement="right" arrow>
@@ -837,8 +859,13 @@ export default function UtlDrawer({
               PaperProps={{
                 sx: {
                   width: 268,
+                  height: "100dvh",
+                  maxHeight: "100dvh",
                   boxSizing: "border-box",
                   overflowX: "hidden",
+                  overflowY: "hidden",
+                  display: "flex",
+                  flexDirection: "column",
                   background:
                     "linear-gradient(175deg, rgba(2, 44, 34, 0.97) 0%, rgba(6, 78, 59, 0.95) 55%, rgba(6, 95, 70, 0.94) 100%)",
                   backdropFilter: "blur(24px) saturate(160%)",

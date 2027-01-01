@@ -124,21 +124,31 @@ jobs:
           const fs = require('fs');
           const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
           const existing = readJson('f12-sm/f12-sm/stack-manifest.json');
-          existing.generatedAt = new Date().toISOString();
-          existing.nodeVersionRequired = fs.readFileSync('.nvmrc', 'utf8').trim();
-          existing.projects.backend.dependencies = readJson('f12-sm/f12-sm/package.json').dependencies || {};
-          existing.projects.rootCms.dependencies = readJson('f12-sm-root-cms-sparkit/f12-sm-root-cms-sparkit/package.json').dependencies || {};
-          existing.projects.rootCms.devDependencies = readJson('f12-sm-root-cms-sparkit/f12-sm-root-cms-sparkit/package.json').devDependencies || {};
-          existing.projects.userCms.dependencies = readJson('f12-sm-user-cms-sparkit/f12-sm-user-cms-sparkit/package.json').dependencies || {};
-          existing.projects.userCms.devDependencies = readJson('f12-sm-user-cms-sparkit/f12-sm-user-cms-sparkit/package.json').devDependencies || {};
-          existing.projects.utlCms.dependencies = readJson('f12-sm-utilities-cms-sparkit/f12-sm-utilities-cms-sparkit/package.json').dependencies || {};
-          existing.projects.utlCms.devDependencies = readJson('f12-sm-utilities-cms-sparkit/f12-sm-utilities-cms-sparkit/package.json').devDependencies || {};
+          const nextNode = fs.readFileSync('.nvmrc', 'utf8').trim();
+          const next = JSON.parse(JSON.stringify(existing));
+          next.nodeVersionRequired = nextNode;
+          next.projects.backend.dependencies = readJson('f12-sm/f12-sm/package.json').dependencies || {};
+          next.projects.rootCms.dependencies = readJson('f12-sm-root-cms-sparkit/f12-sm-root-cms-sparkit/package.json').dependencies || {};
+          next.projects.rootCms.devDependencies = readJson('f12-sm-root-cms-sparkit/f12-sm-root-cms-sparkit/package.json').devDependencies || {};
+          next.projects.userCms.dependencies = readJson('f12-sm-user-cms-sparkit/f12-sm-user-cms-sparkit/package.json').dependencies || {};
+          next.projects.userCms.devDependencies = readJson('f12-sm-user-cms-sparkit/f12-sm-user-cms-sparkit/package.json').devDependencies || {};
+          next.projects.utlCms.dependencies = readJson('f12-sm-utilities-cms-sparkit/f12-sm-utilities-cms-sparkit/package.json').dependencies || {};
+          next.projects.utlCms.devDependencies = readJson('f12-sm-utilities-cms-sparkit/f12-sm-utilities-cms-sparkit/package.json').devDependencies || {};
           const pub = fs.readFileSync('amserp-mobile/pubspec.yaml', 'utf8');
           for (const pkg of ['material_ui', 'cupertino_icons', 'http', 'shared_preferences']) {
             const m = pub.match(new RegExp('^\\\\s+' + pkg + ':\\\\s*([^\\\\r\\\\n]+)', 'm'));
-            if (m) existing.projects.mobile.dependencies[pkg] = m[1].trim();
+            if (m) next.projects.mobile.dependencies[pkg] = m[1].trim();
           }
-          fs.writeFileSync('f12-sm/f12-sm/stack-manifest.json', JSON.stringify(existing, null, 2));
+          const changed =
+            existing.nodeVersionRequired !== next.nodeVersionRequired ||
+            JSON.stringify(existing.projects) !== JSON.stringify(next.projects);
+          if (changed) {
+            next.generatedAt = new Date().toISOString();
+            fs.writeFileSync('f12-sm/f12-sm/stack-manifest.json', JSON.stringify(next, null, 2));
+            console.log('Updated stack-manifest.json with new dependency versions.');
+          } else {
+            console.log('Manifest dependencies unchanged; leaving stack-manifest.json untouched.');
+          }
           "
 
       - name: Commit and push verified stack updates
@@ -173,7 +183,7 @@ jobs:
         run: |
           set -e
           if [ -z "$VERCEL_TOKEN" ]; then
-            echo "VERCEL_TOKEN secret not set; skipping direct CLI redeploy."
+            echo "::warning::VERCEL_TOKEN secret not set; skipping direct CLI redeploy (relying on Vercel Git integration)."
             exit 0
           fi
           deploy_if_selected() {
@@ -182,7 +192,7 @@ jobs:
             local pid="$3"
             if echo ",$UPDATE_TARGETS," | grep -q ",$key,"; then
               echo "Redeploying $key ($pid) to Vercel production..."
-              (cd "$dir" && VERCEL_PROJECT_ID="$pid" npx --yes vercel deploy --prod --yes --token "$VERCEL_TOKEN")
+              (cd "$dir" && VERCEL_PROJECT_ID="$pid" npx --yes vercel deploy --prod --yes --scope "$VERCEL_ORG_ID" --token "$VERCEL_TOKEN")
             fi
           }
           deploy_if_selected "backend" "f12-sm/f12-sm" "prj_TWujI9Dq0XBLVXR6Y6Lhyd5fTXvo"

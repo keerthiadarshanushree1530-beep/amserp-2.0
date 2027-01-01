@@ -89,6 +89,7 @@ async function fetchJsonWithTimeout(url, headers = {}, timeoutMs = 6000) {
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(url, {
+      cache: 'no-store',
       headers: {
         'User-Agent': 'AMSERP-Stack-Monitor/1.0',
         Accept: 'application/json',
@@ -110,6 +111,7 @@ async function fetchTextWithTimeout(url, timeoutMs = 5000) {
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(url, {
+      cache: 'no-store',
       headers: { 'User-Agent': 'AMSERP-Stack-Monitor/1.0' },
       signal: controller.signal,
     });
@@ -221,6 +223,7 @@ async function loadCurrentManifest() {
       const timer = setTimeout(() => controller.abort(), 5000);
       try {
         const res = await fetch(apiUrl, {
+          cache: 'no-store',
           headers: {
             Authorization: `Bearer ${process.env.GITHUB_UPDATE_TOKEN}`,
             Accept: 'application/vnd.github.raw+json',
@@ -338,6 +341,26 @@ async function fetchLatestNodeLts() {
   }
 }
 
+const MANUAL_MIGRATION_REASONS = {
+  'Node.js LTS': 'Vercel production runtime is pinned to supported Node 24.x Active LTS.',
+  express: 'Express v5 changes wildcard routing & async semantics — requires manual backend migration.',
+  mongoose: 'Mongoose v9 introduces breaking query/schema changes — requires manual backend migration.',
+  helmet: 'Helmet v5+ changes default CSP & middleware signatures — requires manual security review.',
+  multer: 'Multer v2 alters multipart stream API — requires manual upload controller migration.',
+  nodemailer: 'Nodemailer v7+ changes transport API — requires manual email service audit.',
+  'firebase-admin': 'Firebase Admin v12+ drops legacy FCM methods — requires manual push notification migration.',
+  '@mui/material': 'MUI major upgrade alters Grid/slot props & theme tokens — requires manual UI migration.',
+  '@mui/icons-material': 'Must remain version-aligned with @mui/material.',
+  '@mui/x-charts': 'MUI X Charts major release has breaking series/axis API changes.',
+  tailwindcss: 'Tailwind v4 replaces JS config with CSS-first @theme — requires manual stylesheet migration.',
+  typescript: 'Pinned to TypeScript 5.x for Next.js 16 & eslint-config-next compatibility.',
+  eslint: 'Must stay aligned with eslint-config-next and Next.js 16.',
+  'eslint-config-next': 'Version-locked with Next.js 16.',
+  react: 'React core major requires coordinated upgrade with Next.js and MUI.',
+  'react-dom': 'Must stay version-aligned with React.',
+  next: 'Next.js core major requires coordinated host/remote Module Federation testing.',
+};
+
 function getAutoUpdateCapability() {
   const isVercel = process.env.VERCEL === '1';
   const hasGithubToken = Boolean(process.env.GITHUB_UPDATE_TOKEN);
@@ -370,19 +393,210 @@ function getAutoUpdateCapability() {
   };
 }
 
-async function getAuditLogs(limit = 10) {
+async function getAuditLogsRaw(limit = 15) {
   try {
     const db = mongoose.connection?.db;
     if (!db) return [];
     return await db
       .collection('system_update_logs')
-      .find({}, { projection: { _id: 0 } })
+      .find({})
       .sort({ createdAt: -1 })
       .limit(limit)
       .toArray();
   } catch (_) {
     return [];
   }
+}
+
+async function fetchGithubRunsAndEnrich(limit = 5, includeStepProgress = false) {
+  if (!process.env.GITHUB_UPDATE_TOKEN) return [];
+  try {
+    const runsUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/actions/workflows/${WORKFLOW_FILE}/runs?per_page=${limit}`;
+    const runsRes = await fetchJsonWithTimeout(
+      runsUrl,
+      {
+        Authorization: `Bearer ${process.env.GITHUB_UPDATE_TOKEN}`,
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+      },
+      5000
+    );
+    const runsList = runsRes?.workflow_runs || [];
+    return await Promise.all(
+      runsList.map(async (run) => {
+        let artifacts = [];
+        let failureDetail = '';
+        let currentJob = '';
+        let currentStep = '';
+        try {
+          const artData = await fetchJsonWithTimeout(
+            `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/actions/runs/${run.id}/artifacts`,
+            {
+              Authorization: `Bearer ${process.env.GITHUB_UPDATE_TOKEN}`,
+              Accept: 'application/vnd.github+json',
+              'X-GitHub-Api-Version': '2022-11-28',
+            },
+            3500
+          );
+          artifacts = (artData?.artifacts || [])
+            .filter((a) => !a.expired)
+            .map((a) => ({ id: a.id, name: a.name, sizeInBytes: a.size_in_bytes }));
+        } catch (_) {}
+
+        const isActive = run.status === 'queued' || run.status === 'in_progress' || run.status === 'waiting';
+        const isFirstFailed = run.conclusion === 'failure' && runsList[0]?.id === run.id;
+        if ((includeStepProgress && isActive) || isFirstFailed) {
+          try {
+            const jobsData = await fetchJsonWithTimeout(
+              `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/actions/runs/${run.id}/jobs`,
+              {
+                Authorization: `Bearer ${process.env.GITHUB_UPDATE_TOKEN}`,
+                Accept: 'application/vnd.github+json',
+                'X-GitHub-Api-Version': '2022-11-28',
+              },
+              3500
+            );
+            const jobs = jobsData?.jobs || [];
+            if (isActive) {
+              const runningJob = jobs.find((j) => j.status === 'in_progress') || jobs.find((j) => j.status === 'queued') || jobs[0];
+              if (runningJob) {
+                currentJob = runningJob.name || '';
+                const steps = runningJob.steps || [];
+                const activeStep = steps.find((s) => s.status === 'in_progress') || steps[steps.length - 1];
+                if (activeStep) {
+                  currentStep = `${activeStep.name} (${activeStep.status})`;
+                }
+              }
+            }
+            if (isFirstFailed) {
+              const failedJob = jobs.find((j) => j.conclusion === 'failure');
+              if (failedJob?.id) {
+                const logRes = await fetch(
+                  `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/actions/jobs/${failedJob.id}/logs`,
+                  {
+                    cache: 'no-store',
+                    headers: {
+                      Authorization: `Bearer ${process.env.GITHUB_UPDATE_TOKEN}`,
+                      'User-Agent': 'AMSERP-Stack-Monitor/1.0',
+                    },
+                  }
+                );
+                if (logRes.ok) {
+                  const logText = await logRes.text();
+                  const lines = logText.split(/\r?\n/);
+                  const errIdx = lines.findIndex((l) => l.includes('##[error]Process completed with exit code'));
+                  const endIdx = errIdx > 0 ? errIdx + 1 : lines.length;
+                  failureDetail = lines.slice(Math.max(0, endIdx - 70), endIdx).join('\n');
+                }
+              }
+            }
+          } catch (_) {}
+        }
+
+        return {
+          id: run.id,
+          status: run.status,
+          conclusion: run.conclusion,
+          createdAt: run.created_at,
+          updatedAt: run.updated_at,
+          url: run.html_url,
+          actor: run.actor?.login || '',
+          artifacts,
+          ...(currentJob ? { currentJob } : {}),
+          ...(currentStep ? { currentStep } : {}),
+          ...(failureDetail ? { failureDetail } : {}),
+        };
+      })
+    );
+  } catch (err) {
+    logger.warn('Could not fetch GitHub workflow runs:', err.message);
+    return [];
+  }
+}
+
+async function reconcileAuditLogsWithRuns(rawLogs = [], githubRuns = []) {
+  const db = mongoose.connection?.db;
+  const usedRunIds = new Set();
+  const reconciled = [];
+
+  for (const doc of rawLogs) {
+    const clean = { ...doc };
+    delete clean._id;
+
+    const shouldReconcile =
+      (clean.status === 'DISPATCHED' || clean.status === 'QUEUED' || clean.status === 'IN_PROGRESS') &&
+      clean.createdAt &&
+      githubRuns.length > 0;
+
+    if (shouldReconcile) {
+      const logTs = new Date(clean.createdAt).getTime();
+      let bestRun = null;
+      let bestDelta = Infinity;
+      for (const run of githubRuns) {
+        if (usedRunIds.has(run.id)) continue;
+        const runTs = new Date(run.createdAt).getTime();
+        const delta = Math.abs(runTs - logTs);
+        // Workflow dispatch starts within seconds of the audit log timestamp
+        if (delta <= 180000 && delta < bestDelta) {
+          bestRun = run;
+          bestDelta = delta;
+        }
+      }
+
+      if (bestRun) {
+        usedRunIds.add(bestRun.id);
+        let derivedStatus = clean.status;
+        if (bestRun.status === 'completed') {
+          derivedStatus =
+            bestRun.conclusion === 'success'
+              ? 'COMPLETED'
+              : bestRun.conclusion === 'cancelled'
+              ? 'CANCELLED'
+              : 'FAILED';
+        } else if (bestRun.status === 'in_progress') {
+          derivedStatus = 'IN_PROGRESS';
+        } else if (bestRun.status === 'queued' || bestRun.status === 'waiting') {
+          derivedStatus = 'QUEUED';
+        }
+
+        clean.status = derivedStatus;
+        clean.runId = bestRun.id;
+        clean.workflowUrl = bestRun.url || clean.workflowUrl;
+        if (bestRun.status === 'completed') {
+          clean.completedAt = bestRun.updatedAt;
+          if (bestRun.conclusion === 'success') {
+            clean.message = `Completed Run #${bestRun.id}${
+              Array.isArray(bestRun.artifacts) && bestRun.artifacts.length > 0
+                ? ` (${bestRun.artifacts.map((a) => a.name).join(', ')})`
+                : ''
+            }.`;
+          } else {
+            clean.message = `Workflow Run #${bestRun.id} finished with conclusion: ${bestRun.conclusion}.`;
+          }
+          if (db && doc._id) {
+            db.collection('system_update_logs')
+              .updateOne(
+                { _id: doc._id },
+                {
+                  $set: {
+                    status: clean.status,
+                    runId: clean.runId,
+                    workflowUrl: clean.workflowUrl,
+                    completedAt: clean.completedAt,
+                    message: clean.message,
+                  },
+                }
+              )
+              .catch(() => {});
+          }
+        }
+      }
+    }
+
+    reconciled.push(clean);
+  }
+
+  return reconciled;
 }
 
 async function writeAuditLog(entry) {
@@ -417,12 +631,14 @@ exports.checkStackStatus = async (req, res) => {
       ...TRACKED_PACKAGES.utlCms,
     ];
 
-    const [npmLatest, pubLatest, nodeLatestLts, recentLogs] = await Promise.all([
+    const [npmLatest, pubLatest, nodeLatestLts, rawLogs, recentRuns] = await Promise.all([
       fetchNpmLatestMap(allNpmPkgs),
       fetchPubLatestMap(TRACKED_PACKAGES.mobile),
       fetchLatestNodeLts(),
-      getAuditLogs(10),
+      getAuditLogsRaw(15),
+      fetchGithubRunsAndEnrich(5, false),
     ]);
+    const recentLogs = await reconcileAuditLogsWithRuns(rawLogs, recentRuns);
 
     const stacks = [];
     const runtimeNodeCurrent = process.version.replace(/^v/, '');
@@ -440,6 +656,8 @@ exports.checkStackStatus = async (req, res) => {
           status: nodeDiff.status,
           outdated: nodeDiff.outdated,
           autoUpdatable: false,
+          migrationRequired: nodeDiff.outdated,
+          pinReason: nodeDiff.outdated ? MANUAL_MIGRATION_REASONS['Node.js LTS'] : undefined,
           registryUrl: 'https://nodejs.org/en/about/previous-releases',
         },
       ],
@@ -464,13 +682,17 @@ exports.checkStackStatus = async (req, res) => {
           const current = combinedDeps[pkg];
           const latest = npmLatest[pkg];
           const diff = classifyVersionDiff(current, latest);
+          const pinReason = MANUAL_MIGRATION_REASONS[pkg];
+          const migrationRequired = Boolean(pinReason && diff.status === 'major');
           return {
             name: pkg,
             current,
             latest: latest || 'Unavailable',
             status: diff.status,
             outdated: diff.outdated,
-            autoUpdatable: diff.autoUpdatable,
+            autoUpdatable: diff.autoUpdatable && !migrationRequired,
+            migrationRequired,
+            ...(migrationRequired ? { pinReason } : {}),
             registryUrl: `https://www.npmjs.com/package/${pkg}`,
           };
         });
@@ -517,6 +739,8 @@ exports.checkStackStatus = async (req, res) => {
     const outdatedItems = flatItems.filter((i) => i.outdated);
     const safeUpdateCount = outdatedItems.filter((i) => i.status === 'patch' || i.status === 'minor').length;
     const majorUpdateCount = outdatedItems.filter((i) => i.status === 'major').length;
+    const autoUpdatableCount = outdatedItems.filter((i) => i.autoUpdatable).length;
+    const manualMigrationCount = outdatedItems.filter((i) => !i.autoUpdatable).length;
     const upToDateCount = flatItems.filter((i) => i.status === 'up-to-date').length;
 
     const responsePayload = {
@@ -528,6 +752,8 @@ exports.checkStackStatus = async (req, res) => {
         outdatedCount: outdatedItems.length,
         safeUpdateCount,
         majorUpdateCount,
+        autoUpdatableCount,
+        manualMigrationCount,
         upToDateCount,
       },
       stacks,
@@ -741,89 +967,11 @@ exports.applyStackUpdates = async (req, res) => {
 exports.getWorkflowStatus = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   try {
-    const recentLogs = await getAuditLogs(15);
-    let githubRuns = [];
-
-    if (process.env.GITHUB_UPDATE_TOKEN) {
-      try {
-        const runsUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/actions/workflows/${WORKFLOW_FILE}/runs?per_page=5`;
-        const runsRes = await fetchJsonWithTimeout(
-          runsUrl,
-          {
-            Authorization: `Bearer ${process.env.GITHUB_UPDATE_TOKEN}`,
-            Accept: 'application/vnd.github+json',
-            'X-GitHub-Api-Version': '2022-11-28',
-          },
-          5000
-        );
-        const runsList = runsRes?.workflow_runs || [];
-        githubRuns = await Promise.all(
-          runsList.map(async (run) => {
-            let artifacts = [];
-            let failureDetail = '';
-            try {
-              const artData = await fetchJsonWithTimeout(
-                `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/actions/runs/${run.id}/artifacts`,
-                {
-                  Authorization: `Bearer ${process.env.GITHUB_UPDATE_TOKEN}`,
-                  Accept: 'application/vnd.github+json',
-                  'X-GitHub-Api-Version': '2022-11-28',
-                },
-                3500
-              );
-              artifacts = (artData?.artifacts || [])
-                .filter((a) => !a.expired)
-                .map((a) => ({ id: a.id, name: a.name, sizeInBytes: a.size_in_bytes }));
-            } catch (_) {}
-            if (run.conclusion === 'failure' && runsList[0]?.id === run.id) {
-              try {
-                const jobsData = await fetchJsonWithTimeout(
-                  `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/actions/runs/${run.id}/jobs`,
-                  {
-                    Authorization: `Bearer ${process.env.GITHUB_UPDATE_TOKEN}`,
-                    Accept: 'application/vnd.github+json',
-                    'X-GitHub-Api-Version': '2022-11-28',
-                  },
-                  3500
-                );
-                const failedJob = (jobsData?.jobs || []).find((j) => j.conclusion === 'failure');
-                if (failedJob?.id) {
-                  const logRes = await fetch(
-                    `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/actions/jobs/${failedJob.id}/logs`,
-                    {
-                      headers: {
-                        Authorization: `Bearer ${process.env.GITHUB_UPDATE_TOKEN}`,
-                        'User-Agent': 'AMSERP-Stack-Monitor/1.0',
-                      },
-                    }
-                  );
-                  if (logRes.ok) {
-                    const logText = await logRes.text();
-                    const lines = logText.split(/\r?\n/);
-                    const errIdx = lines.findIndex((l) => l.includes('##[error]Process completed with exit code'));
-                    const endIdx = errIdx > 0 ? errIdx + 1 : lines.length;
-                    failureDetail = lines.slice(Math.max(0, endIdx - 70), endIdx).join('\n');
-                  }
-                }
-              } catch (_) {}
-            }
-            return {
-              id: run.id,
-              status: run.status,
-              conclusion: run.conclusion,
-              createdAt: run.created_at,
-              updatedAt: run.updated_at,
-              url: run.html_url,
-              actor: run.actor?.login || '',
-              artifacts,
-              ...(failureDetail ? { failureDetail } : {}),
-            };
-          })
-        );
-      } catch (err) {
-        logger.warn('Could not fetch GitHub workflow runs:', err.message);
-      }
-    }
+    const [rawLogs, githubRuns] = await Promise.all([
+      getAuditLogsRaw(15),
+      fetchGithubRunsAndEnrich(5, true),
+    ]);
+    const recentLogs = await reconcileAuditLogsWithRuns(rawLogs, githubRuns);
 
     return res.status(RESPONSE_CODES.OK).json(
       createSuccessResponse({

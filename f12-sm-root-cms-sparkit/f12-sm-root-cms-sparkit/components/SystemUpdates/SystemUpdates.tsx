@@ -27,6 +27,7 @@ import {
   TableHead,
   TableRow,
   TextField,
+  Tooltip,
   Typography,
 } from "@mui/material";
 import {
@@ -50,6 +51,8 @@ interface StackItem {
   status: "up-to-date" | "patch" | "minor" | "major" | "unknown";
   outdated: boolean;
   autoUpdatable: boolean;
+  migrationRequired?: boolean;
+  pinReason?: string;
   registryUrl?: string;
 }
 
@@ -76,6 +79,8 @@ interface CheckPayload {
     outdatedCount: number;
     safeUpdateCount: number;
     majorUpdateCount: number;
+    autoUpdatableCount?: number;
+    manualMigrationCount?: number;
     upToDateCount: number;
   };
   stacks: StackProject[];
@@ -87,6 +92,7 @@ interface CheckPayload {
     triggeredByEmail?: string;
     message?: string;
     workflowUrl?: string;
+    runId?: number;
     createdAt?: string;
   }>;
 }
@@ -133,6 +139,8 @@ export default function SystemUpdates() {
   const [githubRuns, setGithubRuns] = useState<any[]>([]);
   const [liveTracking, setLiveTracking] = useState(false);
   const lastHandledCompletedRunRef = useRef<number | null>(null);
+  const dispatchedAtRef = useRef<number | null>(null);
+  const sawInFlightRef = useRef(false);
   const mountedRef = useRef(true);
 
   useEffect(() => {
@@ -150,12 +158,14 @@ export default function SystemUpdates() {
       : `${API_BASE}/user/cms/system-updates/check`;
     const [res, statusRes] = await Promise.all([
       fetch(checkUrl, {
+        cache: "no-store",
         headers: {
           "Content-Type": "application/json",
           authorization: token,
         },
       }),
       fetch(`${API_BASE}/user/cms/system-updates/status`, {
+        cache: "no-store",
         headers: {
           "Content-Type": "application/json",
           authorization: token,
@@ -262,6 +272,8 @@ export default function SystemUpdates() {
       }
       setConfirmOpen(false);
       setPassword("");
+      dispatchedAtRef.current = Date.now();
+      sawInFlightRef.current = false;
       setLiveTracking(true);
       toast.success(
         json?.data?.message ||
@@ -278,16 +290,22 @@ export default function SystemUpdates() {
   const activeRun = githubRuns.find(
     (run) => run.status === "queued" || run.status === "in_progress" || run.status === "waiting"
   );
-  const activeRunId = activeRun?.id ?? null;
-  const shouldPoll = liveTracking || activeRunId !== null;
+  const hasActiveRun = Boolean(activeRun);
+  const shouldPoll = liveTracking || hasActiveRun;
+
+  useEffect(() => {
+    if (hasActiveRun) {
+      sawInFlightRef.current = true;
+    }
+  }, [hasActiveRun]);
 
   useEffect(() => {
     if (!shouldPoll || !accessToken) return;
-    let sawInFlight = activeRunId !== null;
 
-    const pollTimer = setInterval(async () => {
+    const pollOnce = async () => {
       try {
         const statusRes = await fetch(`${API_BASE}/user/cms/system-updates/status`, {
+          cache: "no-store",
           headers: {
             "Content-Type": "application/json",
             authorization: accessToken,
@@ -297,23 +315,41 @@ export default function SystemUpdates() {
         if (!mountedRef.current || !statusRes.ok || !statusJson?.success) return;
 
         const runs: any[] = statusJson.data?.githubRuns || [];
-        const latest = runs[0];
-        if (!latest) return;
+        const logs = statusJson.data?.recentLogs;
+        setGithubRuns(runs);
+        if (Array.isArray(logs)) {
+          setData((prev) => (prev ? { ...prev, recentLogs: logs } : prev));
+        }
 
-        if (latest.status === "queued" || latest.status === "in_progress" || latest.status === "waiting") {
-          sawInFlight = true;
-          setGithubRuns(runs);
+        const dispatchedAt = dispatchedAtRef.current;
+        const targetRun =
+          (dispatchedAt
+            ? runs.find((r) => new Date(r.createdAt).getTime() >= dispatchedAt - 30000)
+            : null) || runs[0];
+        if (!targetRun) return;
+
+        if (
+          targetRun.status === "queued" ||
+          targetRun.status === "in_progress" ||
+          targetRun.status === "waiting"
+        ) {
+          sawInFlightRef.current = true;
           return;
         }
 
-        if (
-          latest.status === "completed" &&
-          sawInFlight &&
-          lastHandledCompletedRunRef.current !== latest.id
-        ) {
-          lastHandledCompletedRunRef.current = latest.id;
-          // Fetch fresh stack counts BEFORE stopping liveTracking so cleanup does not abort refresh
-          const checkRes = await fetch(`${API_BASE}/user/cms/system-updates/check`, {
+        const isCompletedForThisDispatch =
+          targetRun.status === "completed" &&
+          (sawInFlightRef.current ||
+            (dispatchedAt !== null && new Date(targetRun.createdAt).getTime() >= dispatchedAt - 30000));
+
+        if (isCompletedForThisDispatch && lastHandledCompletedRunRef.current !== targetRun.id) {
+          lastHandledCompletedRunRef.current = targetRun.id;
+          dispatchedAtRef.current = null;
+          sawInFlightRef.current = false;
+
+          // Bypass server 5-minute lambda cache after a workflow finishes
+          const checkRes = await fetch(`${API_BASE}/user/cms/system-updates/check?refresh=1`, {
+            cache: "no-store",
             headers: {
               "Content-Type": "application/json",
               authorization: accessToken,
@@ -324,23 +360,22 @@ export default function SystemUpdates() {
           if (checkRes.ok && checkJson?.success) {
             setData(checkJson.data);
           }
-          setGithubRuns(runs);
           setLiveTracking(false);
-          if (latest.conclusion === "success") {
+          if (targetRun.conclusion === "success") {
             toast.success("Auto-update & builds completed! Live counts refreshed.");
           } else {
-            toast.error(`Auto-update finished with status: ${latest.conclusion || "failed"}. Check build log.`);
+            toast.error(`Auto-update finished with status: ${targetRun.conclusion || "failed"}. Check build log.`);
           }
-        } else {
-          setGithubRuns(runs);
         }
       } catch (_) {}
-    }, 5000);
+    };
+
+    const pollTimer = setInterval(pollOnce, 5000);
 
     return () => {
       clearInterval(pollTimer);
     };
-  }, [shouldPoll, accessToken, activeRunId]);
+  }, [shouldPoll, accessToken]);
 
   const term = search.trim().toLowerCase();
   const filteredStacks = (data?.stacks || [])
@@ -454,7 +489,9 @@ export default function SystemUpdates() {
                       </Typography>
                       <Typography variant="body2" sx={{ color: "text.secondary", fontWeight: 500 }}>
                         {activeRun
-                          ? `GitHub Actions Run #${activeRun.id} (${activeRun.status}) — upgrading packages, building Web & Mobile APK/iOS, and redeploying Vercel. Auto-refreshing every 5s.`
+                          ? `GitHub Actions Run #${activeRun.id} (${activeRun.status})${
+                              activeRun.currentJob ? ` · ${activeRun.currentJob}` : ""
+                            }${activeRun.currentStep ? ` — ${activeRun.currentStep}` : ""}. Auto-refreshing every 5s.`
                           : "Dispatching workflow to GitHub Actions... Auto-refreshing every 5s."}
                       </Typography>
                     </Box>
@@ -484,7 +521,24 @@ export default function SystemUpdates() {
                 </CardContent>
               </Card>
             )}
-            {data.summary.outdatedCount > 0 ? (
+            {data.summary.outdatedCount === 0 ? (
+              <Alert
+                severity="success"
+                icon={<CheckCircleOutline />}
+                sx={{ mb: 2.5 }}
+              >
+                All tracked platform stacks are currently up to date!
+              </Alert>
+            ) : (data.summary.autoUpdatableCount ?? data.summary.safeUpdateCount) === 0 ? (
+              <Alert
+                severity="info"
+                icon={<CheckCircleOutline />}
+                sx={{ mb: 2.5, alignItems: "center" }}
+              >
+                <strong>All auto-updatable packages are up to date!</strong>{" "}
+                {data.summary.majorUpdateCount} major framework release(s) (Node 24, Express 4, Tailwind 3, MUI 6, etc.) remain pinned for manual migration review so auto-updates do not break production. Running Password &amp; Update System will verify builds and rebuild Android APK &amp; iOS IPA.
+              </Alert>
+            ) : (
               <Alert
                 severity="warning"
                 icon={<WarningAmber />}
@@ -495,15 +549,7 @@ export default function SystemUpdates() {
                 </strong>{" "}
                 across your platform ({data.summary.safeUpdateCount} safe
                 patch/minor updates, {data.summary.majorUpdateCount} major
-                releases requiring review).
-              </Alert>
-            ) : (
-              <Alert
-                severity="success"
-                icon={<CheckCircleOutline />}
-                sx={{ mb: 2.5 }}
-              >
-                All tracked platform stacks are currently up to date!
+                releases).
               </Alert>
             )}
 
@@ -547,13 +593,13 @@ export default function SystemUpdates() {
                 <Card sx={{ background: "var(--kpi-pink-bg) !important", borderColor: "var(--kpi-pink-border) !important" }}>
                   <CardContent>
                     <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 700 }}>
-                      Major Upgrades
+                      Major (Manual Review)
                     </Typography>
                     <Typography variant="h4" className="tabular-nums" sx={{ fontWeight: 800, color: "#F43F5E" }}>
                       {data.summary.majorUpdateCount}
                     </Typography>
                     <Typography variant="caption" sx={{ color: "text.secondary", fontWeight: 500 }}>
-                      May contain breaking changes
+                      Pinned to prevent breaking changes
                     </Typography>
                   </CardContent>
                 </Card>
@@ -574,6 +620,72 @@ export default function SystemUpdates() {
                 </Card>
               </Grid>
             </Grid>
+
+            {/* Latest Cloud Build & Mobile Artifacts Summary */}
+            {githubRuns[0] && (
+              <Card sx={{ mb: 2.5 }}>
+                <CardContent sx={{ py: 1.75, "&:last-child": { pb: 1.75 } }}>
+                  <Stack
+                    direction={{ xs: "column", md: "row" }}
+                    justifyContent="space-between"
+                    alignItems={{ xs: "flex-start", md: "center" }}
+                    spacing={1.5}
+                  >
+                    <Stack direction="row" spacing={1.2} alignItems="center" flexWrap="wrap" useFlexGap>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 800, color: "text.primary" }}>
+                        Latest Cloud Build #{githubRuns[0].id}
+                      </Typography>
+                      <Chip
+                        size="small"
+                        label={
+                          githubRuns[0].status === "completed"
+                            ? (githubRuns[0].conclusion || "completed").toUpperCase()
+                            : githubRuns[0].status.toUpperCase()
+                        }
+                        color={
+                          githubRuns[0].conclusion === "success"
+                            ? "success"
+                            : githubRuns[0].conclusion === "failure"
+                              ? "error"
+                              : "info"
+                        }
+                      />
+                      <Typography variant="caption" color="text.secondary">
+                        {new Date(githubRuns[0].updatedAt || githubRuns[0].createdAt).toLocaleString()}
+                      </Typography>
+                    </Stack>
+                    <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
+                      {Array.isArray(githubRuns[0].artifacts) &&
+                        githubRuns[0].artifacts.map((art: any) => (
+                          <Chip
+                            key={art.id || art.name}
+                            size="small"
+                            color="success"
+                            variant="outlined"
+                            label={`${art.name}${art.sizeInBytes ? ` (${(art.sizeInBytes / (1024 * 1024)).toFixed(1)} MB)` : ""}`}
+                            component="a"
+                            href={`${githubRuns[0].url}#artifacts`}
+                            target="_blank"
+                            rel="noreferrer"
+                            clickable
+                          />
+                        ))}
+                      <Button
+                        size="small"
+                        variant="outlined"
+                        href={githubRuns[0].url}
+                        target="_blank"
+                        rel="noreferrer"
+                        endIcon={<OpenInNew fontSize="small" />}
+                        sx={{ borderColor: "var(--card-border)", color: "var(--control-text)", fontWeight: 700 }}
+                      >
+                        Build Log
+                      </Button>
+                    </Stack>
+                  </Stack>
+                </CardContent>
+              </Card>
+            )}
 
             {/* Auto-Update Controls */}
             <Card sx={{ mb: 3 }}>
@@ -781,7 +893,24 @@ export default function SystemUpdates() {
                                       {item.latest}
                                     </TableCell>
                                     <TableCell>
-                                      <Chip size="small" label={chip.label} color={chip.color} />
+                                      {item.outdated && !item.autoUpdatable ? (
+                                        <Tooltip
+                                          title={
+                                            item.pinReason ||
+                                            "Major framework version requires manual code migration."
+                                          }
+                                          arrow
+                                        >
+                                          <Chip
+                                            size="small"
+                                            label="Manual Migration"
+                                            color="warning"
+                                            variant="outlined"
+                                          />
+                                        </Tooltip>
+                                      ) : (
+                                        <Chip size="small" label={chip.label} color={chip.color} />
+                                      )}
                                     </TableCell>
                                     <TableCell align="right">
                                       {item.registryUrl && (
@@ -935,7 +1064,22 @@ export default function SystemUpdates() {
                           </TableCell>
                           <TableCell>{log.mode || "-"}</TableCell>
                           <TableCell>{log.triggeredByEmail || "-"}</TableCell>
-                          <TableCell>{log.message || "-"}</TableCell>
+                          <TableCell>
+                            <Stack direction="row" spacing={1} alignItems="center">
+                              <span>{log.message || "-"}</span>
+                              {log.workflowUrl && (
+                                <IconButton
+                                  size="small"
+                                  href={log.workflowUrl}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  aria-label="Open workflow run"
+                                >
+                                  <OpenInNew fontSize="inherit" />
+                                </IconButton>
+                              )}
+                            </Stack>
+                          </TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
