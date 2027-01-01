@@ -303,7 +303,7 @@ export default function AttendanceList({ orgId, session }: StudentListProps) {
           </>
         }
       />
-      <Box sx={{ width: "100%", backgroundColor: "#fff" }}>
+      <Box sx={{ width: "100%", background: "var(--card-bg)", borderRadius: "20px", border: "1px solid var(--card-border)", overflow: "hidden" }}>
         <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
           <Tabs
             value={tabs}

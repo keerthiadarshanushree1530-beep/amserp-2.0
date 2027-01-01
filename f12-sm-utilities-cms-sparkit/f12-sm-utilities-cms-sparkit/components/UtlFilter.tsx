@@ -30,12 +30,12 @@ export default function UtlFilter({
                 borderRadius: "10px",
                 px: 2,
                 py: 0.7,
-                color: "#BE123C",
-                backgroundColor: "#FFF1F2",
-                borderColor: "#FDA4AF",
+                color: "var(--modal-cancel-text)",
+                backgroundColor: "var(--modal-cancel-bg)",
+                borderColor: "var(--modal-cancel-border)",
                 "&:hover": {
-                  backgroundColor: "#FFE4E6",
-                  borderColor: "#FB7185",
+                  filter: "brightness(0.95)",
+                  borderColor: "var(--modal-cancel-border)",
                 },
               }}
             >

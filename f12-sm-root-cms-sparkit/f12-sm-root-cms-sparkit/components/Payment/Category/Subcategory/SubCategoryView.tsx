@@ -97,7 +97,7 @@ export default function SubCategoryView({
           </Grid>
 
           <Grid xs={12} sm={12} md={12} item className="tw-grid">
-            <Box sx={{ width: "100%", backgroundColor: "#fff" }}>
+            <Box sx={{ width: "100%", background: "var(--card-bg)", borderRadius: "20px", border: "1px solid var(--card-border)", overflow: "hidden" }}>
               <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                 <Tabs
                   value={tabs}

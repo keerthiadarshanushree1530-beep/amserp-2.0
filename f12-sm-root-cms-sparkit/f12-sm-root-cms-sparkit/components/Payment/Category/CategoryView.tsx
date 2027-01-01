@@ -162,7 +162,7 @@ export default function CategoryView({
               </div>
             </Grid>
             <Grid sm={12} md={12} item>
-              <Box sx={{ width: "100%", backgroundColor: "#fff" }}>
+              <Box sx={{ width: "100%", background: "var(--card-bg)", borderRadius: "20px", border: "1px solid var(--card-border)", overflow: "hidden" }}>
                 <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
                   <Tabs
                     value={tabs}

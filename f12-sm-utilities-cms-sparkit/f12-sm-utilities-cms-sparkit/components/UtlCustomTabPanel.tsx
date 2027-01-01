@@ -16,9 +16,9 @@ export function UtlCustomTabPanel(props: UtlTabPanelProps) {
       {value === index && (
         <Box
           sx={{
-            backgroundColor: "#fff",
-            borderBottomLeftRadius: 8,
-            borderBottomRightRadius: 8,
+            backgroundColor: "transparent",
+            borderBottomLeftRadius: 16,
+            borderBottomRightRadius: 16,
             minHeight: "58vh",
           }}
         >

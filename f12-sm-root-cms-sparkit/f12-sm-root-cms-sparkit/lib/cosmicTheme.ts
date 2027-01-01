@@ -366,6 +366,26 @@ export function getCosmicTheme(mode: ThemeMode = "light") {
           },
         },
       },
+      MuiTab: {
+        styleOverrides: {
+          root: {
+            color: t.textSecondary,
+            fontWeight: 600,
+            textTransform: "none",
+            "&.Mui-selected": {
+              color: t.primary,
+              fontWeight: 700,
+            },
+          },
+        },
+      },
+      MuiTabs: {
+        styleOverrides: {
+          indicator: {
+            backgroundColor: t.primary,
+          },
+        },
+      },
     },
   });
 }

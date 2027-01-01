@@ -98,7 +98,7 @@ export default function ClassReport({ orgId, session }: any) {
         searchTitle=""
       />
 
-      <Box sx={{ width: "100%", backgroundColor: "#fff" }}>
+      <Box sx={{ width: "100%", background: "var(--card-bg)", borderRadius: "20px", border: "1px solid var(--card-border)", overflow: "hidden" }}>
         <div className="p-5  bg-white">
           <div className="flex justify-normal items-center">
             <div className="border-[1px] p-4 overflow-hidden  border-dashed border-[#38897a] bg-[#38897a3b] rounded-[5px]  h-full w-full">

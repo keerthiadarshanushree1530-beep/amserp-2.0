@@ -48,7 +48,7 @@ function CustomTabPanel(props: TabPanelProps) {
       {value === index && (
         <Box
           sx={{
-            backgroundColor: "#fff",
+            backgroundColor: "transparent",
             borderBottomLeftRadius: 8,
             borderBottomRightRadius: 8,
             minHeight: "58vh",

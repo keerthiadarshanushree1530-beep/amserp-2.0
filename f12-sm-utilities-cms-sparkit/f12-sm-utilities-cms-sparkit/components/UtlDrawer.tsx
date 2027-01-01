@@ -926,13 +926,13 @@ export default function UtlDrawer({
                     <h1
                       style={{
                         margin: 0,
-                        fontSize: isNarrowPhone ? "17px" : "21px",
+                        fontSize: isNarrowPhone ? "17px" : isCompactViewport ? "19px" : "21px",
                         fontWeight: 800,
                         letterSpacing: "-0.02em",
                         color: "var(--app-text)",
                         overflow: "hidden",
                         textOverflow: "ellipsis",
-                        whiteSpace: isNarrowPhone ? "normal" : "nowrap",
+                        whiteSpace: isCompactViewport ? "normal" : "nowrap",
                       }}
                     >
                       {pathname === "/"
@@ -1212,13 +1212,21 @@ export default function UtlDrawer({
         onClose={() => setCmdOpen(false)}
         fullWidth
         maxWidth="xs"
+        slotProps={{
+          backdrop: {
+            sx: {
+              backgroundColor: "rgba(2, 44, 34, 0.72)",
+              backdropFilter: "blur(14px)",
+            },
+          },
+        }}
         PaperProps={{
           style: {
             borderRadius: 24,
-            backgroundColor: "var(--app-bg)",
-            backgroundImage: "var(--modal-bg)",
-            backdropFilter: "blur(20px) saturate(160%)",
+            backgroundColor: "var(--surface-solid)",
+            backgroundImage: "none",
             border: "1px solid var(--card-border)",
+            boxShadow: "0 28px 70px rgba(2, 44, 34, 0.55)",
             color: "var(--app-text)",
           },
         }}
