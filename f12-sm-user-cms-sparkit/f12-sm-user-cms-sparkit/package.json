@@ -13,7 +13,7 @@
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
-    "@hookform/resolvers": "^7.0.36",
+    "@hookform/resolvers": "^7.1.2",
     "@module-federation/enhanced": "^2.9.7",
     "@mui/icons-material": "^6.5.0",
     "@mui/material": "^6.5.0",
@@ -24,11 +24,11 @@
     "next-auth": "^4.24.15",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-hook-form": "^7.94.0",
+    "react-hook-form": "^7.95.0",
     "react-phone-input-2": "^2.15.1",
     "react-redux": "^9.3.3",
     "react-toastify": "^11.2.0",
-    "webpack": "^5.114.4",
+    "webpack": "^5.114.5",
     "yup": "^1.7.1"
   },
   "devDependencies": {
