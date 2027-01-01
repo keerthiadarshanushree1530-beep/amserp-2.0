@@ -151,7 +151,7 @@ export default function ClassDueReport({ orgId, session }: any) {
                     color="primary"
                     className={` ${
                       classId
-                        ? " from-[#03a083] to-[#03a083] hover:from-[#028f74] hover:to-[#028f74]"
+                        ? " from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46]"
                         : "from-[#a2a2a2] to-[#a2a2a2] hover:from-[#a2a2a2] hover:to-[#a2a2a2]"
                     }
                     !ml-[5px]  bg-gradient-to-r !text-white p-3 !px-[30px]  shadow-sm `}
@@ -177,7 +177,7 @@ export default function ClassDueReport({ orgId, session }: any) {
                     color="primary"
                     className={`!ml-[5px] bg-gradient-to-r ${
                       report?.length > 0
-                        ? " from-[#03a083] to-[#03a083] hover:from-[#028f74] hover:to-[#028f74]"
+                        ? " from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46]"
                         : "from-[#a2a2a2] to-[#a2a2a2] hover:from-[#a2a2a2] hover:to-[#a2a2a2]"
                     }   !text-white p-3 !px-[40px]  shadow-sm `}
                   >

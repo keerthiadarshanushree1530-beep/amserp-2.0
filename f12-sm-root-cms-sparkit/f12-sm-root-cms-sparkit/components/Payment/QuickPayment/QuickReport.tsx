@@ -43,7 +43,7 @@ const QuickReport = () => {
         <Button
           onClick={printPDF}
           sx={{ textTransform: "none" }}
-          className="!mb-4 !-mt-2 !px-6 ! bg-gradient-to-r from-[#03a083] to-[#03a083] hover:from-[#028f74] hover:to-[#028f74] !text-white "
+          className="!mb-4 !-mt-2 !px-6 ! bg-gradient-to-r from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46] !text-white "
         >
           <Print className="!text-white mr-2" />
           Print Receipt
@@ -71,37 +71,37 @@ const QuickReport = () => {
                 <tr>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left rounded-tl-[5px] !text-[#039c7f] !bg-none"
+                    className=" !pt-3 border-b border-gray-500  text-left rounded-tl-[5px] !text-[#059669] !bg-none"
                   >
                     <p className="py-3 pt-0">S.No</p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left !text-[#039c7f]"
+                    className=" !pt-3 border-b border-gray-500  text-left !text-[#059669]"
                   >
                     <p className="py-3 pt-0">Admission No.</p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left !text-[#039c7f]"
+                    className=" !pt-3 border-b border-gray-500  text-left !text-[#059669]"
                   >
                     <p className="py-3 pt-0">Student Name</p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left !text-[#039c7f]"
+                    className=" !pt-3 border-b border-gray-500  text-left !text-[#059669]"
                   >
                     <p className="py-3 pt-0">Amount</p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left !text-[#039c7f]"
+                    className=" !pt-3 border-b border-gray-500  text-left !text-[#059669]"
                   >
                     <p className="py-3 pt-0">Fine</p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left !text-[#039c7f]"
+                    className=" !pt-3 border-b border-gray-500  text-left !text-[#059669]"
                   >
                     <p className="py-3 pt-0">Paid Date</p>
                   </th>

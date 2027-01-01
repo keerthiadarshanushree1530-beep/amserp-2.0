@@ -403,10 +403,10 @@ export default function SystemUpdates() {
             onClick={handleOpenConfirm}
             disabled={loading || !data}
             sx={{
-              background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #C026D3 100%)",
+              background: "linear-gradient(135deg, #059669 0%, #047857 100%)",
               color: "#FFFFFF",
               fontWeight: 700,
-              "&:hover": { background: "linear-gradient(135deg, #4338CA 0%, #6D28D9 55%, #A21CAF 100%)" },
+              "&:hover": { background: "linear-gradient(135deg, #047857 0%, #065F46 100%)" },
               whiteSpace: "nowrap",
               flex: { xs: "1 1 220px", sm: "0 0 auto" },
             }}
@@ -424,7 +424,7 @@ export default function SystemUpdates() {
 
       {loading && !data ? (
         <Card sx={{ p: 6, textAlign: "center" }}>
-          <CircularProgress sx={{ color: "#6366F1", mb: 2 }} />
+          <CircularProgress sx={{ color: "var(--primary-color)", mb: 2 }} />
           <Typography variant="body1" sx={{ color: "text.primary", fontWeight: 600 }}>
             Checking live npm, pub.dev, and Node.js LTS registries across all stacks...
           </Typography>
@@ -475,9 +475,9 @@ export default function SystemUpdates() {
                   <LinearProgress
                     sx={{
                       borderRadius: 2,
-                      backgroundColor: "rgba(99, 102, 241, 0.16)",
+                      backgroundColor: "rgba(16, 185, 129, 0.18)",
                       "& .MuiLinearProgress-bar": {
-                        background: "linear-gradient(90deg, #4F46E5, #DB2777)",
+                        background: "linear-gradient(90deg, #059669, #34D399)",
                       },
                     }}
                   />
@@ -586,7 +586,7 @@ export default function SystemUpdates() {
                 >
                   <Box sx={{ flex: 1, minWidth: 0, width: "100%" }}>
                     <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap sx={{ mb: 0.5 }}>
-                      <Security sx={{ color: "#6366F1", fontSize: 20 }} />
+                      <Security sx={{ color: "var(--primary-color)", fontSize: 20 }} />
                       <Typography variant="subtitle1" sx={{ fontWeight: 800, color: "text.primary" }}>
                         Website &amp; Mobile Auto-Update Configuration
                       </Typography>
@@ -660,10 +660,10 @@ export default function SystemUpdates() {
                     startIcon={<LockOutlined />}
                     onClick={handleOpenConfirm}
                     sx={{
-                      background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #C026D3 100%)",
+                      background: "linear-gradient(135deg, #059669 0%, #047857 100%)",
                       color: "#FFFFFF",
                       fontWeight: 700,
-                      "&:hover": { background: "linear-gradient(135deg, #4338CA 0%, #6D28D9 55%, #A21CAF 100%)" },
+                      "&:hover": { background: "linear-gradient(135deg, #047857 0%, #065F46 100%)" },
                       whiteSpace: "nowrap",
                     }}
                   >
@@ -1006,10 +1006,10 @@ export default function SystemUpdates() {
               disabled={applying}
               startIcon={applying ? <CircularProgress size={16} color="inherit" /> : <LockOutlined />}
               sx={{
-                background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #C026D3 100%)",
+                background: "linear-gradient(135deg, #059669 0%, #047857 100%)",
                 color: "#FFFFFF",
                 fontWeight: 700,
-                "&:hover": { background: "linear-gradient(135deg, #4338CA 0%, #6D28D9 55%, #A21CAF 100%)" },
+                "&:hover": { background: "linear-gradient(135deg, #047857 0%, #065F46 100%)" },
               }}
             >
               {applying ? "Verifying & Updating..." : "Verify Password & Start Update"}

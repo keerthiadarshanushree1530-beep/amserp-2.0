@@ -460,7 +460,7 @@ export default function AllocationForm({
                         }}
                         className={`${
                           divisionId
-                            ? "!bg-[#039c7f]"
+                            ? "!bg-[#059669]"
                             : "!bg-gray-400 !cursor-not-allowed"
                         } !text-white`}
                         onClick={() => {

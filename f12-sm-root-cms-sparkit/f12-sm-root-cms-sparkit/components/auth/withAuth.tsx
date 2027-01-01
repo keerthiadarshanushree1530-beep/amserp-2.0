@@ -33,7 +33,7 @@ export default function withAuth(
 
     if (authorisationRequired && status === "loading") {
       return (
-        <div style={{ display: "flex", flexDirection: "column", gap: 14, background: "#FFFFFF" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 14, background: "var(--app-bg)", padding: 12 }}>
           <div className="cosmic-bento-skeleton" style={{ height: 120 }} />
           <div className="cosmic-bento-skeleton" style={{ height: 280 }} />
         </div>
@@ -77,7 +77,7 @@ export default function withAuth(
                 variant="contained"
                 onClick={() => router.push("/")}
                 sx={{
-                  backgroundImage: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%)",
+                  backgroundImage: "linear-gradient(135deg, #059669 0%, #047857 100%)",
                   textTransform: "none",
                 }}
               >

@@ -66,7 +66,7 @@ export default function UtlSearch({
         onChange={handleChange}
         onKeyDown={handleKeyDown}
       />
-      <SearchOutlined sx={{ color: "#4F46E5", fontSize: 19 }} />
+      <SearchOutlined sx={{ color: "var(--primary-color)", fontSize: 19 }} />
     </div>
   );
 }

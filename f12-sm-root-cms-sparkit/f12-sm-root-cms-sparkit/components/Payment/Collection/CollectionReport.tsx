@@ -58,7 +58,7 @@ const CollectionReport = () => {
           <div className="border border-gray-500 rounded-lg mb-4">
             <div className="text-center border-b border-gray-500 py-4 pt-0 rounded-t-lg">
               <h6 className="text-lg font-medium">
-                <p className="py-3 pt-0 !text-[#039c7f] ">Fee Receipt</p>
+                <p className="py-3 pt-0 !text-[#059669] ">Fee Receipt</p>
               </h6>
             </div>
             <div className="px-4 ">
@@ -113,55 +113,55 @@ const CollectionReport = () => {
                 <tr>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left rounded-tl-[5px] !text-[#039c7f] !bg-none"
+                    className=" !pt-3 border-b border-gray-500  text-left rounded-tl-[5px] !text-[#059669] !bg-none"
                   >
                     <p className="py-3 pt-0 text-[12px]">Sub Catergory</p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left !text-[#039c7f]"
+                    className=" !pt-3 border-b border-gray-500  text-left !text-[#059669]"
                   >
                     <p className="py-3 pt-0 text-[12px]">Fee Type</p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left !text-[#039c7f]"
+                    className=" !pt-3 border-b border-gray-500  text-left !text-[#059669]"
                   >
                     <p className="py-3 pt-0 text-[12px]">Amount</p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left !text-[#039c7f]"
+                    className=" !pt-3 border-b border-gray-500  text-left !text-[#059669]"
                   >
                     <p className="py-3 pt-0 text-[12px]">Fine</p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left !text-[#039c7f]"
+                    className=" !pt-3 border-b border-gray-500  text-left !text-[#059669]"
                   >
                     <p className="py-3 pt-0 text-[12px]">Discount</p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left !text-[#039c7f]"
+                    className=" !pt-3 border-b border-gray-500  text-left !text-[#059669]"
                   >
                     <p className="py-3 pt-0 text-[12px]">Paid Date</p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left !text-[#039c7f]"
+                    className=" !pt-3 border-b border-gray-500  text-left !text-[#059669]"
                   >
                     <p className="py-3 pt-0 text-[12px]">Mode of Pay</p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left !text-[#039c7f]"
+                    className=" !pt-3 border-b border-gray-500  text-left !text-[#059669]"
                   >
                     <p className="py-3 pt-0 text-[12px]">Receipt</p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left !text-[#039c7f]  rounded-tr-[5px]"
+                    className=" !pt-3 border-b border-gray-500  text-left !text-[#059669]  rounded-tr-[5px]"
                   >
                     <p className="py-3 pt-0 text-[12px]">Fine</p>
                   </th>
@@ -227,25 +227,25 @@ const CollectionReport = () => {
                 <tr>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 text-center border-b !text-[#039c7f]  border-gray-400 px-4  pb-4 rounded-tl-[5px]"
+                    className=" !pt-3 text-center border-b !text-[#059669]  border-gray-400 px-4  pb-4 rounded-tl-[5px]"
                   >
                     <p className="py-3 pt-0">Total Fine </p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 text-center border-b !text-[#039c7f]  border-gray-400 px-4  pb-4 rounded-tl-[5px]"
+                    className=" !pt-3 text-center border-b !text-[#059669]  border-gray-400 px-4  pb-4 rounded-tl-[5px]"
                   >
                     <p className="py-3 pt-0">Total Discount </p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 text-center border-b !text-[#039c7f]  border-gray-400 px-4  pb-4 rounded-tl-[5px]"
+                    className=" !pt-3 text-center border-b !text-[#059669]  border-gray-400 px-4  pb-4 rounded-tl-[5px]"
                   >
                     <p className="py-3 pt-0">Total Amount </p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 text-center border-b !text-[#039c7f]  border-gray-400 px-4  pb-4"
+                    className=" !pt-3 text-center border-b !text-[#059669]  border-gray-400 px-4  pb-4"
                   >
                     <p className="py-3 pt-0">Paid Amount</p>
                   </th>
@@ -275,7 +275,7 @@ const CollectionReport = () => {
               </thead>
             </table>
 
-            <p className="font-bold text-xs my-4 ml-2 !text-[#039c7f] ">
+            <p className="font-bold text-xs my-4 ml-2 !text-[#059669] ">
               (Amount in words:{" "}
               <span className="text-xs">
                 {toWords(Number(reportDetails?.totalAmount ?? 0)).toUpperCase()}
@@ -287,13 +287,13 @@ const CollectionReport = () => {
                 <tr>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 text-left !text-[#039c7f]   px-4 pb-4"
+                    className=" !pt-3 text-left !text-[#059669]   px-4 pb-4"
                   >
                     <p className="py-3 pt-0">Details : </p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 text-right !text-[#039c7f]   px-4 pb-4"
+                    className=" !pt-3 text-right !text-[#059669]   px-4 pb-4"
                   >
                     <p className="py-3 pt-0">Signature : </p>
                   </th>
@@ -316,7 +316,7 @@ const CollectionReport = () => {
         <Button
           onClick={printPDF}
           sx={{ textTransform: "none" }}
-          className="!mt-4 !px-6 ! bg-gradient-to-r from-[#03a083] to-[#03a083] hover:from-[#028f74] hover:to-[#028f74] !text-white "
+          className="!mt-4 !px-6 ! bg-gradient-to-r from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46] !text-white "
         >
           <Print className="!text-white mr-2" />
           Print Receipt

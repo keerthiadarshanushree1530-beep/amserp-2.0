@@ -20,10 +20,10 @@ export default function KanbanBoardView({ data }: any) {
               h-[15px] w-[15px] p-1 mr-1 rounded-[2px] float-end
               ${
                 data.priority === 0
-                  ? "from-blue-600 to-blue-400"
+                  ? "from-amber-500 to-amber-400"
                   : data.priority === 1
-                  ? "from-green-600 to-green-400"
-                  : "from-red-600 to-red-400"
+                  ? "from-emerald-600 to-emerald-400"
+                  : "from-rose-600 to-rose-400"
               }
               `}
                 ></div>

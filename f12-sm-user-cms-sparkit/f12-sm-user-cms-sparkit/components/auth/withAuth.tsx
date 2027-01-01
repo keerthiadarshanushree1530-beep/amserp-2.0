@@ -87,8 +87,9 @@ export default function withAuth(
             <Box sx={{ display: "flex", gap: 1.5 }}>
               <Button
                 variant="contained"
+                color="primary"
                 onClick={() => router.push("/")}
-                sx={{ bgcolor: "#039c7f", "&:hover": { bgcolor: "#02826a" }, textTransform: "none" }}
+                sx={{ textTransform: "none" }}
               >
                 Home
               </Button>

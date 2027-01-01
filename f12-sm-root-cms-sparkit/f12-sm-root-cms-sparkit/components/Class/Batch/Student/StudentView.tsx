@@ -198,7 +198,7 @@ export default function StudentView({
             </Box>
             {isTeacher && (
               <Link
-                className="text-[14px] text-[#039c7f] underline pt-5 absolute right-0 top-4"
+                className="text-[14px] text-[#059669] underline pt-5 absolute right-0 top-4"
                 href={`/student/${studentDetails?.id}`}
               >
                 Student Record

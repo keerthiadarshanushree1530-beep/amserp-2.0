@@ -172,7 +172,7 @@ export default function UtlImageUpload(props: UtlImageUploadProps) {
         {image?.length > 0 && (
           <div className="relative">
             <img
-              className="object-cover rounded-[10px] border-[.5px] border-[#0e2e4ceb]"
+              className="object-cover rounded-[12px] border border-[var(--border-subtle)]"
               style={{
                 width: props?.width,
                 height: props?.width,
@@ -190,7 +190,7 @@ export default function UtlImageUpload(props: UtlImageUploadProps) {
                   width: props?.width,
                   height: props?.width,
                 }}
-                className="flex justify-center items-center hover:bg-[#099e839d] text-white font-bold rounded-[10px]"
+                className="flex justify-center items-center hover:bg-emerald-600/60 text-white font-bold rounded-[12px]"
               >
                 <div
                   onClick={props?.onClick}
@@ -222,7 +222,7 @@ export default function UtlImageUpload(props: UtlImageUploadProps) {
             >
               <p
                 style={{ right: props?.rightPosition ?? "60px" }}
-                className={` cursor-pointer absolute z-10 rounded-full text-white bg-[#44b5a1] m-0 w-[20px] h-[20px] flex justify-center items-center p-[10px] text-center -top-[5px] `}
+                className={` cursor-pointer absolute z-10 rounded-full text-white bg-[#10B981] m-0 w-[20px] h-[20px] flex justify-center items-center p-[10px] text-center -top-[5px] `}
               >
                 {imageData && imageData?.length}
               </p>
@@ -231,7 +231,7 @@ export default function UtlImageUpload(props: UtlImageUploadProps) {
           <Button
             sx={{ textTransform: "none", width: props?.width }}
             onClick={handleClick}
-            className={`!text-[12px] !bg-black !mt-1 hover:!bg-blue-700 !text-white !py-[4px] !px-[10px] !rounded-lg`}
+            className={`!text-[12px] !bg-emerald-700 !mt-1 hover:!bg-emerald-800 !text-white !py-[4px] !px-[10px] !rounded-lg`}
           >
             Upload <Upload className="ml-1 !w-[20px] !h-[20px]" />
           </Button>

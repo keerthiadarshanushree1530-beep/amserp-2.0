@@ -19,12 +19,13 @@ export default function UtlGoBack({ title, handleEdit, url }: GoBackProps) {
 
   return (
     <>
-      <div className="flex justify-between items-start border-b-1 border-black mb-4">
+      <div className="flex justify-between items-start border-b border-[var(--divider-subtle)] pb-2 mb-4">
         <div className="flex flex-col justify-end">
-          <p className="text-[22px] text-[#535353] mb-1">{title}</p>
+          <p className="text-[22px] font-bold mb-1" style={{ color: "var(--app-text)" }}>{title}</p>
           <p
             onClick={goBack}
-            className={`!text-[#039c7f] text-[12px] !rounded-md cursor-pointer underline :!text-[#039c7f] `}
+            className="text-[12px] font-semibold rounded-md cursor-pointer underline"
+            style={{ color: "var(--primary-color)" }}
           >
             <KeyboardDoubleArrowLeftIcon onClick={goBack} />
             Go Back
@@ -34,7 +35,8 @@ export default function UtlGoBack({ title, handleEdit, url }: GoBackProps) {
           <Tooltip arrow title="Edit">
             <EditNoteOutlined
               onClick={handleEdit}
-              className=" !text-[#039c7f] !bg-none cursor-pointer !w-[35px] !h-[35px]"
+              sx={{ color: "var(--primary-color)" }}
+              className="!bg-none cursor-pointer !w-[35px] !h-[35px]"
             />
           </Tooltip>
         )}

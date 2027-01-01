@@ -178,7 +178,7 @@ export default function AttendanceStudentList({
                 }}
                 onClick={updateStatus}
                 color="primary"
-                className="bg-gradient-to-r from-[#03a083] to-[#03a083] hover:from-[#028f74] hover:to-[#028f74] !text-white p-3  shadow-sm"
+                className="bg-gradient-to-r from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46] !text-white p-3  shadow-sm"
               >
                 <FactCheck className="!text-white transition-all duration-300 ease-in-out transform hover:scale-110 mr-2" />{" "}
                 Mark Attendance
@@ -290,7 +290,7 @@ export default function AttendanceStudentList({
                         color="primary"
                         className={`bg-gradient-to-r ${
                           isAdded
-                            ? "from-[#03a083] to-[#03a083] hover:from-[#028f74] hover:to-[#028f74]"
+                            ? "from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46]"
                             : "!bg-gray-400 cursor-not-allowed"
                         } !text-white p-1  shadow-sm`}
                       >

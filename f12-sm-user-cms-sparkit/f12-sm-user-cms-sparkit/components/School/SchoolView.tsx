@@ -237,7 +237,7 @@ function SchoolView({
                       </p>
                       <Button
                         variant="outlined"
-                        className="!text-[#fff] !border-[#039c7f] !bg-[#039c7f]"
+                        className="!text-[#fff] !border-[#059669] !bg-[#059669]"
                       >
                         <WifiProtectedSetup />
                       </Button>

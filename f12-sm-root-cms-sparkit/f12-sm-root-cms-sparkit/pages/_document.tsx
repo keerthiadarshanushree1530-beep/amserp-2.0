@@ -14,12 +14,12 @@ export default function Document() {
         <link rel="dns-prefetch" href="https://amserp2-utl-cms.vercel.app" />
         <link rel="dns-prefetch" href="https://amserp2-backend.vercel.app" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
           rel="stylesheet"
         />
         <link rel="icon" href="/images/fav.png" sizes="any" />
       </Head>
-      <body className="cosmic-light-theme">
+      <body className="emerald-glass-theme">
         <script
           dangerouslySetInnerHTML={{
             __html: `try{if(localStorage.getItem('amserp_theme')==='dark'){document.documentElement.classList.add('dark');}}catch(e){}`,

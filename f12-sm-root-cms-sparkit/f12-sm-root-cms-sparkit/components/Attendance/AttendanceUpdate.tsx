@@ -61,9 +61,9 @@ export default function AttendanceUpdate({
               }
             }}
             sx={{
-              color: "#039c7f",
+              color: "#059669",
               "&.Mui-checked": {
-                color: "#039c7f",
+                color: "#059669",
               },
             }}
           />
@@ -79,9 +79,9 @@ export default function AttendanceUpdate({
               size="small"
               onClick={() => setIsLate(!isLate)}
               sx={{
-                color: "#039c7f",
+                color: "#059669",
                 "&.Mui-checked": {
-                  color: "#039c7f",
+                  color: "#059669",
                 },
               }}
             />

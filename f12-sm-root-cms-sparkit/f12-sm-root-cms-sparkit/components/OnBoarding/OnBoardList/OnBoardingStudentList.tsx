@@ -482,7 +482,7 @@ export default function OnBoardingStudentList({
                 }}
                 className={`!px-5 !text-white ${
                   isData
-                    ? "!cursor-pointer !bg-[#039c7f] "
+                    ? "!cursor-pointer !bg-[#059669] "
                     : " !cursor-not-allowed !bg-gray-500"
                 }`}
               >

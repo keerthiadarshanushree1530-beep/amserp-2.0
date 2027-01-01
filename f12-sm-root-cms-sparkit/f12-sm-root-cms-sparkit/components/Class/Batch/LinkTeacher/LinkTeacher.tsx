@@ -204,7 +204,7 @@ const CustomAutocomplete = ({
               <Save
                 className={`!mr-2 tw-view-button !w-[35px] !h-[35px] ${
                   selectedSubjects.length > 0
-                    ? "!text-blue-500"
+                    ? "!text-emerald-600"
                     : "!text-gray-300"
                 }`}
               />

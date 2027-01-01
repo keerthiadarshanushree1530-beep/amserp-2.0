@@ -462,7 +462,7 @@ export default function CollectionBoard({
                 }}
                 onClick={handleFilter}
                 color="primary"
-                className="bg-gradient-to-r from-[#03a083] to-[#03a083] hover:from-[#028f74] hover:to-[#028f74] !text-white p-3  shadow-sm"
+                className="bg-gradient-to-r from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46] !text-white p-3  shadow-sm"
               >
                 <EscalatorWarning className="!text-white transition-all duration-300 ease-in-out transform hover:scale-110 mr-2" />{" "}
                 Change Student
@@ -470,8 +470,8 @@ export default function CollectionBoard({
             </div>
             <Grid container spacing={1} className="pl-2 pr-4 py-5">
               <Grid xs={12} sm={12} md={12} item className="tw-grid">
-                <h2 className="text-xl text-left font-semibold flex items-center text-[#039c7f]">
-                  <EscalatorWarning className="!text-[#039c7f] mr-2" /> Student
+                <h2 className="text-xl text-left font-semibold flex items-center text-[#059669]">
+                  <EscalatorWarning className="!text-[#059669] mr-2" /> Student
                   Details
                 </h2>
               </Grid>
@@ -552,13 +552,13 @@ export default function CollectionBoard({
                               title={
                                 <div className="p-2">
                                   <p className="text-[12px]">{row?.n}</p>
-                                  <p className="text-[10px] text-[#039c7f]">
+                                  <p className="text-[10px] text-[#059669]">
                                     Admission number : {row?.an}
                                   </p>
-                                  <p className="text-[10px] text-[#039c7f]">
+                                  <p className="text-[10px] text-[#059669]">
                                     UniqueId : {row?.u}
                                   </p>
-                                  <p className="text-[10px] text-[#039c7f]">
+                                  <p className="text-[10px] text-[#059669]">
                                     Class : {row.c ?? "--"} / {row.d ?? "--"}
                                   </p>
                                 </div>
@@ -600,7 +600,7 @@ export default function CollectionBoard({
                 }}
                 onClick={handleFilter}
                 color="primary"
-                className="bg-gradient-to-r from-[#03a083] to-[#03a083] hover:from-[#028f74] hover:to-[#028f74] !text-white p-3  shadow-sm"
+                className="bg-gradient-to-r from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46] !text-white p-3  shadow-sm"
               >
                 <EscalatorWarning className="!text-white transition-all duration-300 ease-in-out transform hover:scale-110 mr-2" />{" "}
                 Select Student

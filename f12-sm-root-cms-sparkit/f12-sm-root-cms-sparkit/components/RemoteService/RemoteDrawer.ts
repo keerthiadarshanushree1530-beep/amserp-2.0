@@ -20,9 +20,9 @@ function DrawerSkeleton() {
         className: "hidden md:block",
         style: {
           width: 248,
-          borderRight: "1px solid rgba(99, 102, 241, 0.25)",
+          borderRight: "1px solid rgba(167, 243, 208, 0.18)",
           background:
-            "linear-gradient(175deg, #312E81 0%, #4338CA 45%, #6D28D9 82%, #7E22CE 100%)",
+            "linear-gradient(175deg, rgba(2, 44, 34, 0.96) 0%, rgba(6, 78, 59, 0.95) 54%, rgba(6, 95, 70, 0.93) 100%)",
           padding: 16,
         },
       },

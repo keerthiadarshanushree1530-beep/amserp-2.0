@@ -166,7 +166,7 @@ export default function EnquiryList({ orgId, session }: SubjectListProps) {
             <div className="mr-5 flex items-center ml-2">
               <div
                 className={`bg-gradient-to-r
-              h-[15px] w-[15px] p-1 rounded-[2px] float-end from-red-600 to-red-400
+              h-[15px] w-[15px] p-1 rounded-[2px] float-end from-rose-600 to-rose-400
               `}
               ></div>
               <p className="ml-1 text-[12px]">: High</p>
@@ -174,7 +174,7 @@ export default function EnquiryList({ orgId, session }: SubjectListProps) {
             <div className="mr-5 flex items-center">
               <div
                 className={`bg-gradient-to-r
-              h-[15px] w-[15px] p-1 rounded-[2px] float-end from-blue-600 to-blue-400
+              h-[15px] w-[15px] p-1 rounded-[2px] float-end from-amber-500 to-amber-400
               `}
               ></div>
               <p className="ml-1 text-[12px]">: Medium</p>
@@ -182,7 +182,7 @@ export default function EnquiryList({ orgId, session }: SubjectListProps) {
             <div className="mr-5 flex items-center">
               <div
                 className={`bg-gradient-to-r
-              h-[15px] w-[15px] p-1 rounded-[2px] float-end from-green-600 to-green-400
+              h-[15px] w-[15px] p-1 rounded-[2px] float-end from-emerald-600 to-emerald-400
               `}
               ></div>
               <p className="ml-1 text-[12px]">: Low</p>

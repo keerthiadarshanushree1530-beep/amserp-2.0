@@ -56,7 +56,7 @@ export default function OnBoardingUpload({
             }}
             onClick={openFile}
             color="primary"
-            className="bg-gradient-to-r from-[#03a083] to-[#03a083] hover:from-[#028f74] hover:to-[#028f74] !text-white p-3 rounded-[5px] shadow-sm "
+            className="bg-gradient-to-r from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46] !text-white p-3 rounded-[5px] shadow-sm "
           >
             <FileUpload className="text-white" /> Upload File
           </Button>
@@ -69,11 +69,11 @@ export default function OnBoardingUpload({
             onClick={downloadFile}
             className="mb-2 w-full px-5 flex justify-between items-center"
           >
-            <h2 className="text-xl text-left font-semibold flex items-center text-[#039c7f] ">
-              <WarningAmber className=" text-[#039c7f] mr-1" /> Instructions
+            <h2 className="text-xl text-left font-semibold flex items-center text-[#059669] ">
+              <WarningAmber className=" text-[#059669] mr-1" /> Instructions
             </h2>
-            <div className="bg-[#26a69a] cursor-pointer flex items-center border-[1px] border-[#039c7f] w-[150px]">
-              <div className="bg-[#028f74] p-1">
+            <div className="bg-[#10B981] cursor-pointer flex items-center border-[1px] border-[#059669] w-[150px]">
+              <div className="bg-[#047857] p-1">
                 <InsertDriveFileOutlined className="text-white" />
               </div>
               <div>
@@ -86,32 +86,32 @@ export default function OnBoardingUpload({
 
           <ul className="list-disc pl-5 space-y-3 text-gray-700">
             <li className="flex items-start">
-              <FiberManualRecord className="text-[#039c7f] mr-2" />
+              <FiberManualRecord className="text-[#059669] mr-2" />
               <span className="text-[14px]">
                 Download the Excel template from the above link.
               </span>
             </li>
             <li className="flex items-start">
-              <FiberManualRecord className="text-[#039c7f] mr-2" />
+              <FiberManualRecord className="text-[#059669] mr-2" />
               <span className="text-[14px]">
                 For a successful data import, the data in the import file must
                 be formatted correctly and must match data in ERP for master
                 data.{" "}
-                <a href="#" className="text-[#039c7f] hover:underline">
+                <a href="#" className="text-[#059669] hover:underline">
                   Click here
                 </a>{" "}
                 to see all master data.
               </span>
             </li>
             <li className="flex items-start">
-              <FiberManualRecord className="text-[#039c7f] mr-2" />
+              <FiberManualRecord className="text-[#059669] mr-2" />
               <span className="text-[14px]">
                 Please make sure all the mandatory fields have values in the
                 Excel.
               </span>
             </li>
             <li className="flex items-start">
-              <FiberManualRecord className="text-[#039c7f] mr-2" />
+              <FiberManualRecord className="text-[#059669] mr-2" />
               <span className="text-[14px]">
                 The guardian email ID is used to identify siblings. Use unique
                 email IDs for each guardian, and for siblings, you can use the
@@ -119,7 +119,7 @@ export default function OnBoardingUpload({
               </span>
             </li>
             <li className="flex items-start">
-              <FiberManualRecord className="text-[#039c7f] mr-2" />
+              <FiberManualRecord className="text-[#059669] mr-2" />
               <span className="text-[14px]">
                 All dates should be in the format yyyy-mm-dd (e.g., 2019-10-20).
               </span>

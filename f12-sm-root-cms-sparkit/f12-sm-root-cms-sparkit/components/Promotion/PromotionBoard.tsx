@@ -330,7 +330,7 @@ export default function PromotionBoard({
                 <div
                   className={`relative top-[200px] w-[40px] h-[40px] rounded-full   ${
                     isSelected
-                      ? "bg-[#039c7f] hover:bg-green-600"
+                      ? "bg-[#059669] hover:bg-green-600"
                       : "bg-gray-400 cursor-not-allowed"
                   }`}
                 >
@@ -515,7 +515,7 @@ function EmptyPlaceHolder() {
         alt="No data"
         className="w-[120px] -mt-[40px] mb-6"
       />
-      <p className="text-[15px] sm:text-[10px] font-bold text-[#03a083] flex items-center mb-2">
+      <p className="text-[15px] sm:text-[10px] font-bold text-[#059669] flex items-center mb-2">
         <span>There is No Data</span>
         <Folder className="inline-block ml-2" />
       </p>

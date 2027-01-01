@@ -66,7 +66,7 @@ const PromotionCardLeft: React.FC<PromotionCardLeftProps> = ({
         <EscalatorWarning className="tw-view-icon mr-2" />
         <div>
           <p className="text-[12px]">{LimitLetter(row?.name, 8)}</p>
-          <p className="text-[8px] text-[#039c7f] line-clamp-1">
+          <p className="text-[8px] text-[#059669] line-clamp-1">
             Adm no. : {row?.admission}
           </p>
         </div>
@@ -78,20 +78,20 @@ const PromotionCardLeft: React.FC<PromotionCardLeftProps> = ({
           title={
             <div className="p-2">
               <p className="text-[12px]">{row?.name}</p>
-              <p className="text-[10px] text-[#039c7f]">
+              <p className="text-[10px] text-[#059669]">
                 Admission number : {row?.admission}
               </p>
-              <p className="text-[10px] text-[#039c7f]">
+              <p className="text-[10px] text-[#059669]">
                 Academic : {moment(row.startYear).format("DD-MM-YYYY") ?? "--"}{" "}
                 to {moment(row.endYear).format("DD-MM-YYYY") ?? "--"}
               </p>
-              <p className="text-[10px] text-[#039c7f]">
+              <p className="text-[10px] text-[#059669]">
                 Class : {row.class ?? "--"} / {row.batch ?? "--"}
               </p>
-              <p className="text-[10px] text-[#039c7f]">
+              <p className="text-[10px] text-[#059669]">
                 Guardian : {row?.guardian}
               </p>
-              <p className="text-[10px] text-[#039c7f]">
+              <p className="text-[10px] text-[#059669]">
                 Phone Number : {row?.guardianPhoneNumber}
               </p>
             </div>

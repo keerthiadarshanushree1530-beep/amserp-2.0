@@ -20,7 +20,7 @@ export default function UtlNoDataNonList({
       <img
         src={`${process.env.BASE_URL}/images/no-data.png`}
         alt="No data"
-        className="w-40 sm:w-52 mb-5 opacity-85 drop-shadow-[0_10px_30px_rgba(99,102,241,0.3)]"
+        className="w-40 sm:w-52 mb-5 opacity-85 drop-shadow-[0_10px_30px_rgba(5,150,105,0.22)]"
       />
       <p
         className="text-xl sm:text-2xl font-bold flex items-center mb-2"
@@ -28,14 +28,14 @@ export default function UtlNoDataNonList({
       >
         <span>{title ? title : "There is No Data"}</span>
         {Icon ? (
-          <Icon className="inline-block ml-2 text-indigo-500" />
+          <Icon className="inline-block ml-2 text-emerald-600" />
         ) : (
-          <Folder className="inline-block ml-2 text-indigo-500" />
+          <Folder className="inline-block ml-2 text-emerald-600" />
         )}
       </p>
       <p
         className="text-sm mb-5 max-w-md font-medium"
-        style={{ color: "var(--app-text-subtle)" }}
+        style={{ color: "var(--app-text-muted)" }}
       >
         {description
           ? description
@@ -45,12 +45,12 @@ export default function UtlNoDataNonList({
         <Button
           sx={{
             textTransform: "none",
-            background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%)",
+            background: "linear-gradient(135deg, #059669 0%, #047857 100%)",
             color: "#fff",
             px: 2.5,
             py: 1.1,
             borderRadius: "12px",
-            boxShadow: "0 8px 24px -4px rgba(79, 70, 229, 0.45)",
+            boxShadow: "0 8px 24px -4px rgba(5, 150, 105, 0.45)",
           }}
           onClick={handleOpen}
         >

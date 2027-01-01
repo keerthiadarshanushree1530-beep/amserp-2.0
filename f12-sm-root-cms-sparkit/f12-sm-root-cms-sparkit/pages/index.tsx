@@ -21,8 +21,8 @@ function Home() {
           p: 3,
         }}
       >
-        <Paper elevation={2} sx={{ maxWidth: 520, width: "100%", p: 4, borderRadius: 3 }}>
-          <Typography variant="h5" fontWeight={700} color="#039c7f" gutterBottom>
+        <Paper elevation={2} sx={{ maxWidth: 520, width: "100%", p: 4, borderRadius: "22px" }}>
+          <Typography variant="h5" fontWeight={700} color="primary" gutterBottom>
             Guardian Account — Mobile App Access
           </Typography>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>

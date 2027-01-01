@@ -11,8 +11,8 @@ import React from "react";
 export default function OnboardingMultArrayCard({ data, title }: any) {
   return (
     <div className="p-7">
-      <Card className="border-[1px] border-[#039c7f] w-[200px]">
-        <div className="bg-[#039c7f] text-white p-[8px] text-[16px]">
+      <Card className="border-[1px] border-[#059669] w-[200px]">
+        <div className="bg-[#059669] text-white p-[8px] text-[16px]">
           <p className="text-center">{title}</p>
         </div>
         <div>
@@ -20,7 +20,7 @@ export default function OnboardingMultArrayCard({ data, title }: any) {
             {data.map((item: any, index: number) => (
               <ListItem key={index}>
                 <ListItemText
-                  className="text-[#039c7f] border-b-[2px] pl-4 pb-2"
+                  className="text-[#059669] border-b-[2px] pl-4 pb-2"
                   primary={`▪️ ${item.startYear} - ${item.endYear}`}
                 />
               </ListItem>

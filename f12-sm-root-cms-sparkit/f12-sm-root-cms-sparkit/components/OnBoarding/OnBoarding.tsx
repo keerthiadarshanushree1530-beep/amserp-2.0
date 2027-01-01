@@ -214,8 +214,8 @@ export default function OnBoardingViewList({
         </CustomTabs>
         <div className="h-full w-full flex   flex-col overflow-hidden pb-5 ">
           <div className="mb-2 w-full px-5 flex justify-between items-center">
-            <h2 className="text-xl text-left font-semibold flex items-center text-[#039c7f] ">
-              <Forum className=" text-[#039c7f] mr-1" /> Upload Tips
+            <h2 className="text-xl text-left font-semibold flex items-center text-[#059669] ">
+              <Forum className=" text-[#059669] mr-1" /> Upload Tips
             </h2>
           </div>
           <span className="text-[14px] pl-5">

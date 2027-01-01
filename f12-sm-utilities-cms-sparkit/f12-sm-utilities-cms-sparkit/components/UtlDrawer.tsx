@@ -14,6 +14,7 @@ import {
   Close,
   DarkMode,
   DateRange,
+  Home as HomeIcon,
   LightMode,
   Logout,
   Menu as MenuIcon,
@@ -44,9 +45,10 @@ const openedMixin = (theme: Theme): CSSObject => ({
   }),
   overflowX: "hidden",
   background:
-    "linear-gradient(175deg, #312E81 0%, #4338CA 45%, #6D28D9 82%, #7E22CE 100%)",
-  borderRight: "1px solid rgba(99, 102, 241, 0.28)",
-  boxShadow: "6px 0 28px -8px rgba(79, 70, 229, 0.32)",
+    "linear-gradient(175deg, rgba(2, 44, 34, 0.96) 0%, rgba(6, 78, 59, 0.95) 54%, rgba(6, 95, 70, 0.93) 100%)",
+  backdropFilter: "blur(24px) saturate(160%)",
+  borderRight: "1px solid rgba(167, 243, 208, 0.18)",
+  boxShadow: "6px 0 32px -8px rgba(2, 44, 34, 0.42)",
 });
 
 const closedMixin = (theme: Theme): CSSObject => ({
@@ -55,13 +57,11 @@ const closedMixin = (theme: Theme): CSSObject => ({
     duration: theme.transitions.duration.leavingScreen,
   }),
   overflowX: "hidden",
-  width: `calc(${theme.spacing(8)} + 4px)`,
-  [theme.breakpoints.up("sm")]: {
-    width: `calc(${theme.spacing(9)} + 2px)`,
-  },
+  width: 76,
   background:
-    "linear-gradient(175deg, #312E81 0%, #4338CA 45%, #6D28D9 82%, #7E22CE 100%)",
-  borderRight: "1px solid rgba(99, 102, 241, 0.28)",
+    "linear-gradient(175deg, rgba(2, 44, 34, 0.96) 0%, rgba(6, 78, 59, 0.95) 54%, rgba(6, 95, 70, 0.93) 100%)",
+  backdropFilter: "blur(24px) saturate(160%)",
+  borderRight: "1px solid rgba(167, 243, 208, 0.18)",
 });
 
 const StyledDrawer = styled(MuiDrawer, {
@@ -127,6 +127,7 @@ export default function UtlDrawer({
   const router: any = useRouter();
   const theme = useTheme();
   const isCompactViewport = useMediaQuery(theme.breakpoints.down("md"));
+  const isMobileNav = useMediaQuery("(max-width:767px)");
   const isNarrowPhone = useMediaQuery(theme.breakpoints.down("sm"));
   const [desktopOpen, setDesktopOpen] = React.useState<boolean>(true);
   const [mobileOpen, setMobileOpen] = React.useState<boolean>(false);
@@ -317,22 +318,23 @@ export default function UtlDrawer({
                 px: open ? 1.5 : 0,
                 py: 0.9,
                 minHeight: 40,
-                borderRadius: "12px",
+                borderRadius: "14px",
                 justifyContent: open ? "flex-start" : "center",
                 position: "relative",
+                transition: "all 200ms ease",
                 background: isActive
-                  ? "linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.14) 100%)"
+                  ? "linear-gradient(90deg, rgba(16, 185, 129, 0.34) 0%, rgba(110, 231, 183, 0.16) 100%)"
                   : "transparent",
                 border: isActive
-                  ? "1px solid rgba(255, 255, 255, 0.45)"
+                  ? "1px solid rgba(110, 231, 183, 0.5)"
                   : "1px solid transparent",
                 boxShadow: isActive
-                  ? "0 6px 18px -6px rgba(15, 23, 42, 0.35)"
+                  ? "0 8px 20px -6px rgba(2, 44, 34, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2)"
                   : "none",
                 "&:hover": {
                   background: isActive
-                    ? "linear-gradient(90deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.18) 100%)"
-                    : "rgba(255, 255, 255, 0.11)",
+                    ? "linear-gradient(90deg, rgba(16, 185, 129, 0.42) 0%, rgba(110, 231, 183, 0.22) 100%)"
+                    : "rgba(167, 243, 208, 0.1)",
                 },
               }}
             >
@@ -341,7 +343,7 @@ export default function UtlDrawer({
                   minWidth: 0,
                   mr: open ? 1.4 : 0,
                   justifyContent: "center",
-                  color: isActive ? "#FFFFFF" : "#E0E7FF",
+                  color: isActive ? "#FFFFFF" : "#A7F3D0",
                 }}
               >
                 {IconComponent && <IconComponent sx={{ fontSize: 19 }} />}
@@ -351,7 +353,7 @@ export default function UtlDrawer({
                   style={{
                     fontSize: "13.5px",
                     fontWeight: isActive ? 700 : 500,
-                    color: isActive ? "#FFFFFF" : "#F1F5F9",
+                    color: isActive ? "#FFFFFF" : "#ECFDF5",
                     flex: 1,
                     overflow: "hidden",
                     textOverflow: "ellipsis",
@@ -367,9 +369,9 @@ export default function UtlDrawer({
                     fontWeight: 700,
                     padding: "1px 7px",
                     borderRadius: "999px",
-                    background: "linear-gradient(135deg, #EC4899, #F43F5E)",
-                    color: "#FFFFFF",
-                    boxShadow: "0 2px 10px rgba(236, 72, 153, 0.45)",
+                    background: "linear-gradient(135deg, #10B981, #34D399)",
+                    color: "#022C22",
+                    boxShadow: "0 2px 10px rgba(52, 211, 153, 0.45)",
                     marginLeft: 6,
                   }}
                 >
@@ -380,7 +382,7 @@ export default function UtlDrawer({
                 <ChevronRight
                   sx={{
                     fontSize: 17,
-                    color: isActive ? "#FFFFFF" : "#C7D2FE",
+                    color: isActive ? "#FFFFFF" : "#A7F3D0",
                     transform: isExpanded ? "rotate(90deg)" : "rotate(0deg)",
                     transition: "transform 0.2s ease",
                   }}
@@ -397,7 +399,7 @@ export default function UtlDrawer({
                 marginTop: 4,
                 marginBottom: 4,
                 paddingLeft: 10,
-                borderLeft: "1px solid rgba(255, 255, 255, 0.28)",
+                borderLeft: "1px solid rgba(167, 243, 208, 0.28)",
                 display: "flex",
                 flexDirection: "column",
                 gap: 2,
@@ -424,7 +426,7 @@ export default function UtlDrawer({
                         sx={{
                           fontSize: 15,
                           mr: 1.1,
-                          color: subActive ? "#FFFFFF" : "#E0E7FF",
+                          color: subActive ? "#FFFFFF" : "#A7F3D0",
                         }}
                       />
                     )}
@@ -432,7 +434,7 @@ export default function UtlDrawer({
                       style={{
                         fontSize: "12.5px",
                         fontWeight: subActive ? 700 : 500,
-                        color: subActive ? "#FFFFFF" : "#E2E8F0",
+                        color: subActive ? "#FFFFFF" : "#D1FAE5",
                       }}
                     >
                       {subItem.text}
@@ -477,7 +479,7 @@ export default function UtlDrawer({
                       background: subActive ? "var(--pill-bg)" : "transparent",
                     }}
                   >
-                    {SubIcon && <SubIcon sx={{ fontSize: 16, mr: 1.2, color: "#6366F1" }} />}
+                    {SubIcon && <SubIcon sx={{ fontSize: 16, mr: 1.2, color: "var(--primary-color)" }} />}
                     <span
                       style={{
                         fontSize: 13,
@@ -618,7 +620,7 @@ export default function UtlDrawer({
             }}
           >
             <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              <Search sx={{ fontSize: 16, color: "#E0E7FF" }} />
+              <Search sx={{ fontSize: 16, color: "#A7F3D0" }} />
               {open && <span>Search</span>}
             </span>
             {open && (
@@ -628,8 +630,8 @@ export default function UtlDrawer({
                   fontWeight: 700,
                   padding: "1px 6px",
                   borderRadius: 5,
-                  background: "rgba(255, 255, 255, 0.22)",
-                  color: "#FFFFFF",
+                  background: "rgba(167, 243, 208, 0.22)",
+                  color: "#ECFDF5",
                 }}
               >
                 ⌘K
@@ -648,7 +650,7 @@ export default function UtlDrawer({
                     fontSize: 10,
                     fontWeight: 700,
                     letterSpacing: "0.08em",
-                    color: "#C7D2FE",
+                    color: "#6EE7B7",
                     padding: "4px 20px 6px 20px",
                     textTransform: "uppercase",
                   }}
@@ -668,7 +670,7 @@ export default function UtlDrawer({
                     fontSize: 10,
                     fontWeight: 700,
                     letterSpacing: "0.08em",
-                    color: "#C7D2FE",
+                    color: "#6EE7B7",
                     padding: "12px 20px 6px 20px",
                     textTransform: "uppercase",
                   }}
@@ -741,8 +743,8 @@ export default function UtlDrawer({
                 width: 32,
                 height: 32,
                 borderRadius: "50%",
-                background: "linear-gradient(135deg, #4F46E5, #EC4899)",
-                border: "2px solid rgba(255,255,255,0.6)",
+                background: "linear-gradient(135deg, #059669, #34D399)",
+                border: "2px solid rgba(167, 243, 208, 0.7)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -781,7 +783,7 @@ export default function UtlDrawer({
                 <div
                   style={{
                     fontSize: 11,
-                    color: "#E0E7FF",
+                    color: "#A7F3D0",
                     whiteSpace: "nowrap",
                     overflow: "hidden",
                     textOverflow: "ellipsis",
@@ -838,9 +840,10 @@ export default function UtlDrawer({
                   boxSizing: "border-box",
                   overflowX: "hidden",
                   background:
-                    "linear-gradient(175deg, #312E81 0%, #4338CA 45%, #6D28D9 82%, #7E22CE 100%)",
-                  borderRight: "1px solid rgba(99, 102, 241, 0.28)",
-                  boxShadow: "12px 0 36px -8px rgba(49, 46, 129, 0.45)",
+                    "linear-gradient(175deg, rgba(2, 44, 34, 0.97) 0%, rgba(6, 78, 59, 0.95) 55%, rgba(6, 95, 70, 0.94) 100%)",
+                  backdropFilter: "blur(24px) saturate(160%)",
+                  borderRight: "1px solid rgba(167, 243, 208, 0.2)",
+                  boxShadow: "12px 0 40px -8px rgba(2, 44, 34, 0.55)",
                 },
               }}
             >
@@ -852,7 +855,7 @@ export default function UtlDrawer({
             </StyledDrawer>
           )}
 
-          {/* Main Workspace Shell (Light & Dark Adaptive Canvas) */}
+          {/* Main Workspace Shell (Emerald Liquid Glass Canvas) */}
           <Box
             component="main"
             className="cosmic-shell"
@@ -861,8 +864,9 @@ export default function UtlDrawer({
               width: "100%",
               minWidth: 0,
               maxWidth: "100%",
-              px: { xs: 1.5, sm: 2.5, lg: 3.5 },
-              py: { xs: 1.5, sm: 2.2 },
+              px: { xs: 1.5, sm: 2.5, lg: "28px" },
+              pt: { xs: 1.5, sm: 2.5, lg: "28px" },
+              pb: isMobileNav ? "96px" : "28px",
               position: "relative",
               zIndex: 1,
               backgroundColor: "var(--app-bg)",
@@ -870,23 +874,27 @@ export default function UtlDrawer({
               color: "var(--app-text)",
             }}
           >
-            {/* Top Gradient Command Header */}
+            <div style={{ maxWidth: 1600, margin: "0 auto", width: "100%" }}>
+            {/* Top Floating Liquid Glass Header */}
             <header
               style={{
                 display: "flex",
                 flexWrap: "wrap",
                 alignItems: "center",
                 justifyContent: "space-between",
-                gap: 10,
-                marginBottom: 16,
-                padding: isNarrowPhone ? "12px 14px" : "14px 20px",
-                borderRadius: 16,
+                gap: 12,
+                minHeight: 72,
+                marginBottom: 20,
+                padding: isNarrowPhone ? "12px 14px" : "14px 22px",
+                borderRadius: 20,
                 background: "var(--header-bg)",
+                backdropFilter: "blur(24px) saturate(160%)",
+                WebkitBackdropFilter: "blur(24px) saturate(160%)",
                 border: "1px solid var(--header-border)",
-                boxShadow: "0 10px 26px -14px rgba(79, 70, 229, 0.22)",
+                boxShadow: "var(--glass-shadow), var(--glass-highlight)",
               }}
             >
-              <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0, flex: "1 1 220px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0, flex: "1 1 220px" }}>
                 {isCompactViewport && (
                   <IconButton
                     onClick={() => setMobileOpen(true)}
@@ -894,24 +902,31 @@ export default function UtlDrawer({
                     sx={{
                       width: 40,
                       height: 40,
-                      borderRadius: "11px",
+                      borderRadius: "12px",
                       flexShrink: 0,
-                      background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%)",
+                      background: "linear-gradient(135deg, #059669 0%, #047857 100%)",
                       color: "#FFFFFF",
-                      boxShadow: "0 6px 16px -4px rgba(79, 70, 229, 0.5)",
-                      "&:hover": { background: "linear-gradient(135deg, #4338CA 0%, #6D28D9 100%)" },
+                      boxShadow: "0 6px 16px -4px rgba(5, 150, 105, 0.45)",
+                      "&:hover": { background: "linear-gradient(135deg, #047857 0%, #065F46 100%)" },
                     }}
                   >
                     <MenuIcon sx={{ fontSize: 21 }} />
                   </IconButton>
                 )}
                 <div style={{ display: "flex", flexDirection: "column", gap: 2, minWidth: 0 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 600, color: "var(--primary-color)" }}>
+                    <span>Spark-It ERP</span>
+                    <span style={{ opacity: 0.6 }}>/</span>
+                    <span style={{ color: "var(--app-text-muted)" }}>
+                      {pathname === "/" ? "Dashboard Overview" : activeRouteLabel}
+                    </span>
+                  </div>
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <WbSunnyOutlined sx={{ fontSize: 19, color: "#6366F1", flexShrink: 0 }} />
+                    <WbSunnyOutlined sx={{ fontSize: 19, color: "var(--primary-color)", flexShrink: 0 }} />
                     <h1
                       style={{
                         margin: 0,
-                        fontSize: isNarrowPhone ? "16.5px" : "21px",
+                        fontSize: isNarrowPhone ? "17px" : "21px",
                         fontWeight: 800,
                         letterSpacing: "-0.02em",
                         color: "var(--app-text)",
@@ -946,8 +961,8 @@ export default function UtlDrawer({
                     display: "inline-flex",
                     alignItems: "center",
                     gap: 6,
-                    padding: "6px 11px",
-                    borderRadius: 10,
+                    padding: "7px 12px",
+                    borderRadius: 12,
                     background: "var(--control-bg)",
                     border: "1px solid var(--card-border)",
                     color: "var(--control-text)",
@@ -955,7 +970,7 @@ export default function UtlDrawer({
                     fontWeight: 600,
                   }}
                 >
-                  <DateRange sx={{ fontSize: 15, color: "#6366F1" }} />
+                  <DateRange sx={{ fontSize: 15, color: "var(--primary-color)" }} />
                   <span>{academicLabel || "Live Session"}</span>
                 </div>
 
@@ -969,13 +984,13 @@ export default function UtlDrawer({
                           globalSearchProps.handleSearch();
                         }}
                         sx={{
-                          width: 38,
-                          height: 38,
-                          borderRadius: "10px",
+                          width: 40,
+                          height: 40,
+                          borderRadius: "12px",
                           background: "var(--control-bg)",
                           border: "1px solid var(--card-border)",
                           color: "var(--control-text)",
-                          "&:hover": { borderColor: "#6366F1", color: "#6366F1" },
+                          "&:hover": { borderColor: "var(--primary-color)", color: "var(--primary-color)" },
                         }}
                       >
                         <Search sx={{ fontSize: 18 }} />
@@ -988,20 +1003,20 @@ export default function UtlDrawer({
                       size="small"
                       onClick={() => router.replace(router.asPath)}
                       sx={{
-                        width: 38,
-                        height: 38,
-                        borderRadius: "10px",
+                        width: 40,
+                        height: 40,
+                        borderRadius: "12px",
                         background: "var(--control-bg)",
                         border: "1px solid var(--card-border)",
                         color: "var(--control-text)",
-                        "&:hover": { borderColor: "#6366F1", color: "#6366F1" },
+                        "&:hover": { borderColor: "var(--primary-color)", color: "var(--primary-color)" },
                       }}
                     >
                       <Refresh sx={{ fontSize: 18 }} />
                     </IconButton>
                   </Tooltip>
 
-                  <Tooltip title={themeMode === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}>
+                  <Tooltip title={themeMode === "dark" ? "Switch to Light Emerald" : "Switch to Dark Emerald"}>
                     <button
                       type="button"
                       data-testid="theme-toggle-btn"
@@ -1011,9 +1026,9 @@ export default function UtlDrawer({
                         display: "inline-flex",
                         alignItems: "center",
                         gap: 6,
-                        height: 38,
-                        padding: isNarrowPhone ? "0 10px" : "0 12px",
-                        borderRadius: 10,
+                        height: 40,
+                        padding: isNarrowPhone ? "0 10px" : "0 13px",
+                        borderRadius: 12,
                         background: "var(--control-bg)",
                         border: "1px solid var(--card-border)",
                         color: "var(--control-text)",
@@ -1024,9 +1039,9 @@ export default function UtlDrawer({
                       }}
                     >
                       {themeMode === "dark" ? (
-                        <LightMode sx={{ fontSize: 17, color: "#FBBF24" }} />
+                        <LightMode sx={{ fontSize: 17, color: "#6EE7B7" }} />
                       ) : (
-                        <DarkMode sx={{ fontSize: 17, color: "#4F46E5" }} />
+                        <DarkMode sx={{ fontSize: 17, color: "#059669" }} />
                       )}
                       <span className="hidden sm:inline">
                         {themeMode === "dark" ? "Light" : "Dark"}
@@ -1041,12 +1056,12 @@ export default function UtlDrawer({
                       display: "inline-flex",
                       alignItems: "center",
                       gap: 6,
-                      minHeight: 38,
-                      padding: isNarrowPhone ? "7px 11px" : "7px 14px",
-                      borderRadius: 10,
-                      background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #C026D3 100%)",
-                      border: "1px solid rgba(99, 102, 241, 0.35)",
-                      boxShadow: "0 8px 20px -5px rgba(79, 70, 229, 0.55)",
+                      minHeight: 40,
+                      padding: isNarrowPhone ? "7px 12px" : "8px 15px",
+                      borderRadius: 12,
+                      background: "linear-gradient(135deg, #059669 0%, #047857 100%)",
+                      border: "1px solid rgba(110, 231, 183, 0.35)",
+                      boxShadow: "0 8px 22px -5px rgba(5, 150, 105, 0.45)",
                       color: "#FFFFFF",
                       fontSize: 12.5,
                       fontWeight: 700,
@@ -1064,7 +1079,116 @@ export default function UtlDrawer({
             <div key={pathname} className="cosmic-enter">
               {children ?? <></>}
             </div>
+            </div>
           </Box>
+
+          {/* Floating Liquid Glass Mobile Bottom Navigation (<768px) */}
+          {isMobileNav && (
+            <nav
+              aria-label="Mobile quick navigation"
+              style={{
+                position: "fixed",
+                left: 12,
+                right: 12,
+                bottom: 12,
+                zIndex: 1100,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-around",
+                padding: "8px 10px",
+                borderRadius: 20,
+                background: "var(--header-bg)",
+                backdropFilter: "blur(24px) saturate(160%)",
+                WebkitBackdropFilter: "blur(24px) saturate(160%)",
+                border: "1px solid var(--header-border)",
+                boxShadow: "var(--glass-shadow), var(--glass-highlight)",
+              }}
+            >
+              {[
+                { label: "Home", url: "/", icon: HomeIcon },
+                ...flatRoutes.filter((r) => r.url !== "/").slice(0, 2).map((r) => ({
+                  label: r.label.split("/").pop()?.trim() || r.label,
+                  url: r.url,
+                  icon: r.icon || HomeIcon,
+                })),
+              ].map((navItem) => {
+                const NavIcon = navItem.icon;
+                const active = pathname === navItem.url;
+                return (
+                  <button
+                    key={navItem.url}
+                    type="button"
+                    onClick={() => changePage(navItem.url)}
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      gap: 2,
+                      padding: "6px 10px",
+                      borderRadius: 12,
+                      border: "none",
+                      background: active ? "var(--pill-bg)" : "transparent",
+                      color: active ? "var(--primary-color)" : "var(--app-text-muted)",
+                      fontSize: 10.5,
+                      fontWeight: active ? 700 : 500,
+                      cursor: "pointer",
+                      minWidth: 56,
+                      maxWidth: 84,
+                    }}
+                  >
+                    <NavIcon sx={{ fontSize: 19 }} />
+                    <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: "100%" }}>
+                      {navItem.label}
+                    </span>
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => setCmdOpen(true)}
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  gap: 2,
+                  padding: "6px 10px",
+                  borderRadius: 12,
+                  border: "none",
+                  background: "transparent",
+                  color: "var(--app-text-muted)",
+                  fontSize: 10.5,
+                  fontWeight: 500,
+                  cursor: "pointer",
+                  minWidth: 56,
+                }}
+              >
+                <Search sx={{ fontSize: 19 }} />
+                <span>Jump</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(true)}
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "center",
+                  gap: 2,
+                  padding: "6px 10px",
+                  borderRadius: 12,
+                  border: "none",
+                  background: "transparent",
+                  color: "var(--app-text-muted)",
+                  fontSize: 10.5,
+                  fontWeight: 500,
+                  cursor: "pointer",
+                  minWidth: 56,
+                }}
+              >
+                <MenuIcon sx={{ fontSize: 19 }} />
+                <span>Menu</span>
+              </button>
+            </nav>
+          )}
 
           {router.pathname !== "/student" && (
             <UtlGlobalSearch
@@ -1090,9 +1214,10 @@ export default function UtlDrawer({
         maxWidth="xs"
         PaperProps={{
           style: {
-            borderRadius: 18,
+            borderRadius: 24,
             backgroundColor: "var(--app-bg)",
             backgroundImage: "var(--modal-bg)",
+            backdropFilter: "blur(20px) saturate(160%)",
             border: "1px solid var(--card-border)",
             color: "var(--app-text)",
           },
@@ -1111,7 +1236,7 @@ export default function UtlDrawer({
               marginBottom: 12,
             }}
           >
-            <Search sx={{ fontSize: 18, color: "#6366F1" }} />
+            <Search sx={{ fontSize: 18, color: "var(--primary-color)" }} />
             <input
               autoFocus
               value={cmdQuery}
@@ -1150,7 +1275,7 @@ export default function UtlDrawer({
                     justifyContent: "space-between",
                     width: "100%",
                     padding: "9px 12px",
-                    borderRadius: 10,
+                    borderRadius: 12,
                     background: isCurrent ? "var(--pill-bg)" : "transparent",
                     border: "none",
                     color: isCurrent ? "var(--pill-text)" : "var(--app-text)",
@@ -1161,7 +1286,7 @@ export default function UtlDrawer({
                   }}
                 >
                   <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    {RIcon && <RIcon sx={{ fontSize: 17, color: "#6366F1" }} />}
+                    {RIcon && <RIcon sx={{ fontSize: 17, color: "var(--primary-color)" }} />}
                     <span>{route.label}</span>
                   </span>
                   <span style={{ fontSize: 11, color: "var(--app-text-subtle)", fontFamily: "monospace" }}>

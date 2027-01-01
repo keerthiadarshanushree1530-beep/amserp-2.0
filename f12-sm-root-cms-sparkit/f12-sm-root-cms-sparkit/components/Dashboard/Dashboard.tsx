@@ -126,25 +126,25 @@ export default function Dashboard() {
       label: "Students Enrolled",
       value: studentTotal,
       pct: Math.round((studentTotal / totalEntities) * 100),
-      gradient: "linear-gradient(90deg, #6366F1, #818CF8)",
+      gradient: "linear-gradient(90deg, #065F46, #059669)",
     },
     {
       label: "Faculty & Staff",
       value: staffTotal,
       pct: Math.round((staffTotal / totalEntities) * 100),
-      gradient: "linear-gradient(90deg, #8B5CF6, #C084FC)",
+      gradient: "linear-gradient(90deg, #059669, #10B981)",
     },
     {
       label: "Active Classes",
       value: classTotal,
       pct: Math.round((classTotal / totalEntities) * 100),
-      gradient: "linear-gradient(90deg, #EC4899, #F472B6)",
+      gradient: "linear-gradient(90deg, #10B981, #34D399)",
     },
     {
       label: "Class Divisions",
       value: divTotal,
       pct: Math.round((divTotal / totalEntities) * 100),
-      gradient: "linear-gradient(90deg, #06B6D4, #22D3EE)",
+      gradient: "linear-gradient(90deg, #34D399, #6EE7B7)",
     },
   ];
 
@@ -154,21 +154,21 @@ export default function Dashboard() {
       sub: `${studentTotal} enrolled`,
       url: "/student",
       badge: "Manage",
-      icon: <EscalatorWarning sx={{ fontSize: 16, color: "#4F46E5" }} />,
+      icon: <EscalatorWarning sx={{ fontSize: 16, color: "#059669" }} />,
     },
     {
       label: "Attendance Register",
       sub: "Daily roll call",
       url: "/attendance",
       badge: "Today",
-      icon: <ChecklistRtl sx={{ fontSize: 16, color: "#059669" }} />,
+      icon: <ChecklistRtl sx={{ fontSize: 16, color: "#047857" }} />,
     },
     {
       label: "Fee Collection",
       sub: "Invoices & dues",
       url: "/fee/collection",
       badge: "Finance",
-      icon: <Payment sx={{ fontSize: 16, color: "#DB2777" }} />,
+      icon: <Payment sx={{ fontSize: 16, color: "#D97706" }} />,
     },
     ...(isSuperAdmin
       ? [
@@ -177,7 +177,7 @@ export default function Dashboard() {
             sub: "Tenant branches",
             url: "/school",
             badge: "Active",
-            icon: <School sx={{ fontSize: 16, color: "#0891B2" }} />,
+            icon: <School sx={{ fontSize: 16, color: "#065F46" }} />,
           },
         ]
       : []),
@@ -209,7 +209,7 @@ export default function Dashboard() {
               variant="contained"
               onClick={() => router.push("/system-updates")}
               sx={{
-                background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%)",
+                background: "linear-gradient(135deg, #059669 0%, #047857 100%)",
                 color: "#fff",
                 whiteSpace: "nowrap",
               }}
@@ -225,7 +225,7 @@ export default function Dashboard() {
       )}
 
       {status !== "loading" ? (
-        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           {/* Row 1: 4 KPI Cards with micro-sparklines */}
           <DashboardCard
             studentCount={dashboard?.totalStudent ?? 0}
@@ -238,7 +238,7 @@ export default function Dashboard() {
           />
 
           {/* Row 2: 8-col Attendance Trend Curve + 4-col Today Radial Pulse */}
-          <Grid container spacing={2}>
+          <Grid container spacing={2.5}>
             <Grid item xs={12} lg={8}>
               <DashboardBarChart attendance={dashboard?.attendance ?? []} />
             </Grid>
@@ -251,7 +251,7 @@ export default function Dashboard() {
           </Grid>
 
           {/* Row 3: 5-col Recent Activity/Notices + 4-col Campus Distribution + 3-col Academic Core */}
-          <Grid container spacing={2}>
+          <Grid container spacing={2.5}>
             <Grid item xs={12} sm={6} lg={5}>
               {isTeacher && dashboard?.notificationList?.length > 0 ? (
                 <DashboardNotification notifications={dashboard?.notificationList} />
@@ -284,7 +284,7 @@ export default function Dashboard() {
                       style={{
                         background: "transparent",
                         border: "none",
-                        color: "#6366F1",
+                        color: "var(--primary-color)",
                         fontSize: 12,
                         fontWeight: 700,
                         cursor: "pointer",

@@ -85,7 +85,7 @@ export default function UtlExcelUpload(props: UtlExcelUploadProps) {
           <Button
             sx={{ textTransform: "none" }}
             onClick={handleClick}
-            className="bg-gradient-to-r from-[#03a083] to-[#03a083] hover:from-[#028f74] hover:to-[#028f74] !text-white p-3 rounded-[5px] shadow-sm "
+            className="tw-button !text-white p-3"
           >
             <FileUpload className="text-white" /> Upload File
           </Button>

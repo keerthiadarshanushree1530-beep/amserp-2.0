@@ -154,7 +154,7 @@ export default function DashboardBarChart({ attendance }: { attendance: any }) {
                 fontWeight: 700,
                 background:
                   chartMode === m
-                    ? "linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%)"
+                    ? "linear-gradient(135deg, #059669 0%, #047857 100%)"
                     : "transparent",
                 color: chartMode === m ? "#FFFFFF" : "var(--app-text-muted)",
               }}
@@ -173,21 +173,21 @@ export default function DashboardBarChart({ attendance }: { attendance: any }) {
         >
           <defs>
             <linearGradient id="attStrokeGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#6366F1" />
-              <stop offset="55%" stopColor="#8B5CF6" />
-              <stop offset="100%" stopColor="#EC4899" />
+              <stop offset="0%" stopColor="#059669" />
+              <stop offset="55%" stopColor="#10B981" />
+              <stop offset="100%" stopColor="#34D399" />
             </linearGradient>
             <linearGradient id="attFillGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#8B5CF6" stopOpacity="0.34" />
-              <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0.01" />
+              <stop offset="0%" stopColor="#10B981" stopOpacity="0.32" />
+              <stop offset="100%" stopColor="#6EE7B7" stopOpacity="0.02" />
             </linearGradient>
             <linearGradient id="barPresentGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#22D3EE" />
-              <stop offset="100%" stopColor="#6366F1" />
+              <stop offset="0%" stopColor="#34D399" />
+              <stop offset="100%" stopColor="#059669" />
             </linearGradient>
             <linearGradient id="barAbsentGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#F472B6" />
-              <stop offset="100%" stopColor="#9333EA" />
+              <stop offset="0%" stopColor="#FBBF24" />
+              <stop offset="100%" stopColor="#D97706" />
             </linearGradient>
           </defs>
 
@@ -228,16 +228,16 @@ export default function DashboardBarChart({ attendance }: { attendance: any }) {
                 stroke="url(#attStrokeGrad)"
                 strokeWidth="2.8"
                 strokeLinecap="round"
-                style={{ filter: "drop-shadow(0 0 10px rgba(139, 92, 246, 0.55))" }}
+                style={{ filter: "drop-shadow(0 0 8px rgba(16, 185, 129, 0.38))" }}
               />
               <path
                 d={absentPath}
                 fill="none"
-                stroke="#06B6D4"
+                stroke="#D97706"
                 strokeWidth="2"
                 strokeDasharray="4 4"
                 strokeLinecap="round"
-                opacity="0.85"
+                opacity="0.88"
               />
               {presentPts.map((pt, i) => (
                 <g
@@ -250,8 +250,8 @@ export default function DashboardBarChart({ attendance }: { attendance: any }) {
                     cx={pt.x}
                     cy={pt.y}
                     r={hoverIdx === i ? 6 : 3.5}
-                    fill={hoverIdx === i ? "#4F46E5" : "#FFFFFF"}
-                    stroke="#4F46E5"
+                    fill={hoverIdx === i ? "#059669" : "#FFFFFF"}
+                    stroke="#059669"
                     strokeWidth="2.4"
                   />
                   <rect
@@ -327,19 +327,19 @@ export default function DashboardBarChart({ attendance }: { attendance: any }) {
               top: 6,
               right: 10,
               padding: "6px 12px",
-              borderRadius: 10,
-              background: "linear-gradient(135deg, #1E1B4B, #312E81)",
-              border: "1px solid rgba(99, 102, 241, 0.4)",
+              borderRadius: 12,
+              background: "linear-gradient(135deg, #022C22, #064E3B)",
+              border: "1px solid rgba(110, 231, 183, 0.35)",
               fontSize: 12,
               color: "#FFFFFF",
-              boxShadow: "0 8px 20px rgba(49, 46, 129, 0.35)",
+              boxShadow: "0 8px 20px rgba(2, 44, 34, 0.38)",
               maxWidth: "calc(100% - 16px)",
               pointerEvents: "none",
             }}
           >
             <strong>{weekData[hoverIdx].label}</strong> ({weekData[hoverIdx].dateLabel}):{" "}
             <span style={{ color: "#6EE7B7", fontWeight: 700 }}>{weekData[hoverIdx].p} Present</span> ·{" "}
-            <span style={{ color: "#F9A8D4", fontWeight: 700 }}>{weekData[hoverIdx].a} Absent</span>
+            <span style={{ color: "#FDE68A", fontWeight: 700 }}>{weekData[hoverIdx].a} Absent</span>
           </div>
         )}
       </div>
@@ -348,11 +348,11 @@ export default function DashboardBarChart({ attendance }: { attendance: any }) {
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 4 }}>
         <div style={{ display: "flex", gap: 16, fontSize: 12, color: "var(--app-text-muted)", fontWeight: 600 }}>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#6366F1" }} />
+            <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#059669" }} />
             Present
           </span>
           <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#0891B2" }} />
+            <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#D97706" }} />
             Absent
           </span>
         </div>

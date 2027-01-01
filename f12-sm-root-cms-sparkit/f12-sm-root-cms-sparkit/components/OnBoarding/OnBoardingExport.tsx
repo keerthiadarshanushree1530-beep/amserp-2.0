@@ -584,8 +584,8 @@ export default function OnBoardingExport({
             color="primary"
             className={
               studentField?.length > 0
-                ? "bg-gradient-to-r from-[#03a083] to-[#03a083] hover:from-[#028f74] hover:to-[#028f74] !text-white p-3 rounded-[5px] shadow-sm "
-                : "rom-[#03a083] !bg-[#bdbdbd] !text-white"
+                ? "bg-gradient-to-r from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46] !text-white p-3 rounded-[5px] shadow-sm "
+                : "rom-[#059669] !bg-[#bdbdbd] !text-white"
             }
           >
             <Download className="text-white" /> Download File
@@ -596,20 +596,20 @@ export default function OnBoardingExport({
         </div>
         <div className="h-full w-full flex items-center justify-center flex-col overflow-y-scroll">
           <div className="mb-2 w-full px-5 flex justify-between items-center">
-            <h2 className="text-xl text-left font-semibold flex items-center text-[#039c7f] ">
-              <WarningAmber className=" text-[#039c7f] mr-1" /> Instructions
+            <h2 className="text-xl text-left font-semibold flex items-center text-[#059669] ">
+              <WarningAmber className=" text-[#059669] mr-1" /> Instructions
             </h2>
           </div>
 
           <ul className="list-disc pl-5 space-y-3 text-gray-700">
             <li className="flex items-start">
-              <FiberManualRecord className="text-[#039c7f] mr-2" />
+              <FiberManualRecord className="text-[#059669] mr-2" />
               <span className="text-[14px]">
                 First, select the desired field from the autocomplete options.
               </span>
             </li>
             <li className="flex items-start">
-              <FiberManualRecord className="text-[#039c7f] mr-2" />
+              <FiberManualRecord className="text-[#059669] mr-2" />
               <span className="text-[14px]">
                 There are many fields available, such as Date of Birth and
                 Joining Date, but the system only downloads the data you select,
@@ -617,27 +617,27 @@ export default function OnBoardingExport({
               </span>
             </li>
             <li className="flex items-start">
-              <FiberManualRecord className="text-[#039c7f] mr-2" />
+              <FiberManualRecord className="text-[#059669] mr-2" />
               <span className="text-[14px]">
                 Make sure to choose the fields you want.
               </span>
             </li>
             <li className="flex items-start">
-              <FiberManualRecord className="text-[#039c7f] mr-2" />
+              <FiberManualRecord className="text-[#059669] mr-2" />
               <span className="text-[14px]">
                 Review your selections carefully to ensure you capture all
                 necessary information for your records.
               </span>
             </li>
             <li className="flex items-start">
-              <FiberManualRecord className="text-[#039c7f] mr-2" />
+              <FiberManualRecord className="text-[#059669] mr-2" />
               <span className="text-[14px]">
                 After making your selections, you can proceed to download the
                 data in your preferred format.
               </span>
             </li>
             <li className="flex items-start">
-              <FiberManualRecord className="text-[#039c7f] mr-2" />
+              <FiberManualRecord className="text-[#059669] mr-2" />
               <span className="text-[14px]">
                 If you need to make changes, you can easily go back and adjust
                 your selections before finalizing the download.

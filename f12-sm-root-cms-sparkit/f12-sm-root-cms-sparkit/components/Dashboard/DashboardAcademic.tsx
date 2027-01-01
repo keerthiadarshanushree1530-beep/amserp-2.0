@@ -39,7 +39,7 @@ export default function DashboardAcademic({
               width: 30,
               height: 30,
               borderRadius: 9,
-              background: "linear-gradient(135deg, #7C3AED, #6366F1)",
+              background: "linear-gradient(135deg, #064E3B, #059669)",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
@@ -91,7 +91,7 @@ export default function DashboardAcademic({
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <VerifiedUser sx={{ fontSize: 17, color: "#10B981" }} />
+            <VerifiedUser sx={{ fontSize: 17, color: "var(--primary-color)" }} />
             <div>
               <div style={{ fontSize: 12.5, fontWeight: 700, color: "var(--app-text)" }}>
                 Stack Monitor
@@ -103,7 +103,7 @@ export default function DashboardAcademic({
               </div>
             </div>
           </div>
-          <OpenInNew sx={{ fontSize: 15, color: "#6366F1" }} />
+          <OpenInNew sx={{ fontSize: 15, color: "var(--primary-color)" }} />
         </div>
       ) : (
         <div

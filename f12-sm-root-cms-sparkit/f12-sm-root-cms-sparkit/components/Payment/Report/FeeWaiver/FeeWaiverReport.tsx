@@ -263,7 +263,7 @@ export default function FeeWaiverReport({
                     getReport();
                   }}
                   color="primary"
-                  className="!ml-[5px]  bg-gradient-to-r from-[#03a083] to-[#03a083] hover:from-[#028f74] hover:to-[#028f74] !text-white p-3 !px-6  shadow-sm "
+                  className="!ml-[5px]  bg-gradient-to-r from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46] !text-white p-3 !px-6  shadow-sm "
                 >
                   {false ? (
                     <CircularProgress size={20} style={{ color: "white" }} />

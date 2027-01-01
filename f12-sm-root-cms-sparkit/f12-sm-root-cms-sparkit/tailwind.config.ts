@@ -25,7 +25,7 @@ const config: Config = {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic":
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
-        "background-theme-color": "linear- gradient(90deg,rgba(0, 157, 127, 1) 32 %,rgba(0, 189, 152, 1) 62 %,rgba(0, 196, 158, 1) 85 %,rgba(5, 203, 164, 1) 100 %,rgba(0, 255, 205, 1) 100 %,)",
+        "background-theme-color": "linear-gradient(135deg, #064E3B 0%, #059669 55%, #34D399 100%)",
 
       },
       color: {

@@ -82,7 +82,7 @@ export default function DashboardNotification({ notifications }: any) {
               width: 30,
               height: 30,
               borderRadius: 9,
-              background: "linear-gradient(135deg, #059669, #0891B2)",
+              background: "linear-gradient(135deg, #059669, #10B981)",
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",

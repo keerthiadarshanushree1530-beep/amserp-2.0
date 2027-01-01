@@ -308,7 +308,7 @@ export default function ReportPayment({ orgId, session }: OnBoardingListProps) {
                               })
                       }
                       color="primary"
-                      className="w-[200px] justify-center bg-gradient-to-r from-[#03a083] to-[#03a083] hover:from-[#028f74] hover:to-[#028f74] !text-white p-3  shadow-sm"
+                      className="w-[200px] justify-center bg-gradient-to-r from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46] !text-white p-3  shadow-sm"
                     >
                       {schoolWiseDueReportStatus === "loading" ? (
                         <CircularProgress
@@ -399,7 +399,7 @@ export default function ReportPayment({ orgId, session }: OnBoardingListProps) {
                                 }
                           }
                           color="primary"
-                          className="!ml-[5px] !w-full !mt-4 bg-gradient-to-r from-[#03a083] to-[#03a083] hover:from-[#028f74] hover:to-[#028f74] !text-white p-3 !px-6  shadow-sm"
+                          className="!ml-[5px] !w-full !mt-4 bg-gradient-to-r from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46] !text-white p-3 !px-6  shadow-sm"
                         >
                           {individualWiseReportStatus == "loading" ||
                           divisionWiseReportStatus == "loading" ||
@@ -569,7 +569,7 @@ export default function ReportPayment({ orgId, session }: OnBoardingListProps) {
                           //  tabs !== 1 ? handleApplyFilter() : exportToExcel()
                         }
                         color="primary"
-                        className="!ml-[5px] !w-[250px] bg-gradient-to-r from-[#03a083] to-[#03a083] hover:from-[#028f74] hover:to-[#028f74] !text-white p-3 !px-6  shadow-sm"
+                        className="!ml-[5px] !w-[250px] bg-gradient-to-r from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46] !text-white p-3 !px-6  shadow-sm"
                       >
                         {individualWiseReportStatus == "loading" ||
                         divisionWiseReportStatus == "loading" ||

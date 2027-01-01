@@ -97,20 +97,20 @@ export default function Login({
           width: "100%",
           maxWidth: 980,
           minHeight: 540,
-          borderRadius: 22,
+          borderRadius: 24,
           overflow: "hidden",
           flexWrap: "wrap",
           background: "var(--login-card-bg)",
+          backdropFilter: "blur(24px) saturate(160%)",
           border: "1px solid var(--card-border)",
-          boxShadow:
-            "0 28px 70px -18px rgba(79, 70, 229, 0.28), 0 6px 20px rgba(15, 23, 42, 0.08)",
+          boxShadow: "var(--glass-shadow), var(--glass-highlight)",
         }}
       >
         {/* Mobile Brand Header Banner */}
         <div
           className="flex sm:hidden w-full items-center justify-between px-5 py-4"
           style={{
-            background: "linear-gradient(135deg, #312E81 0%, #4F46E5 55%, #DB2777 100%)",
+            background: "linear-gradient(135deg, #022C22 0%, #064E3B 55%, #059669 100%)",
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -119,20 +119,20 @@ export default function Login({
                 width: 34,
                 height: 34,
                 borderRadius: 10,
-                background: "rgba(255,255,255,0.22)",
-                border: "1px solid rgba(255,255,255,0.38)",
+                background: "rgba(167, 243, 208, 0.2)",
+                border: "1px solid rgba(167, 243, 208, 0.38)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
               }}
             >
-              <AutoAwesome sx={{ fontSize: 18, color: "#fff" }} />
+              <AutoAwesome sx={{ fontSize: 18, color: "#6EE7B7" }} />
             </div>
             <div>
               <div style={{ color: "#FFFFFF", fontWeight: 700, fontSize: 16 }}>
                 Spark-It SM
               </div>
-              <div style={{ color: "#E0E7FF", fontSize: 11 }}>
+              <div style={{ color: "#A7F3D0", fontSize: 11 }}>
                 School Command Workspace
               </div>
             </div>
@@ -143,15 +143,15 @@ export default function Login({
               fontWeight: 700,
               padding: "3px 8px",
               borderRadius: 999,
-              background: "rgba(255,255,255,0.22)",
-              color: "#FFFFFF",
+              background: "rgba(110, 231, 183, 0.22)",
+              color: "#ECFDF5",
             }}
           >
-            2027 OS
+            Emerald Glass
           </span>
         </div>
 
-        {/* Left Gradient Visual Panel */}
+        {/* Left Emerald Liquid Glass Visual Panel */}
         <div
           className="hidden sm:flex"
           style={{
@@ -161,8 +161,8 @@ export default function Login({
             justifyContent: "space-between",
             padding: 36,
             background:
-              "linear-gradient(160deg, #312E81 0%, #4F46E5 50%, #7C3AED 82%, #DB2777 100%)",
-            borderRight: "1px solid rgba(99, 102, 241, 0.2)",
+              "linear-gradient(160deg, #022C22 0%, #064E3B 45%, #065F46 76%, #059669 100%)",
+            borderRight: "1px solid rgba(167, 243, 208, 0.22)",
           }}
         >
           <img
@@ -174,7 +174,7 @@ export default function Login({
               width: "100%",
               height: "100%",
               objectFit: "cover",
-              opacity: 0.2,
+              opacity: 0.16,
               mixBlendMode: "luminosity",
             }}
           />
@@ -184,15 +184,15 @@ export default function Login({
                 width: 38,
                 height: 38,
                 borderRadius: 11,
-                background: "linear-gradient(135deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.14) 100%)",
-                border: "1px solid rgba(255,255,255,0.4)",
+                background: "linear-gradient(135deg, rgba(16,185,129,0.36) 0%, rgba(167,243,208,0.16) 100%)",
+                border: "1px solid rgba(167,243,208,0.4)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                boxShadow: "0 8px 24px -4px rgba(15, 23, 42, 0.35)",
+                boxShadow: "0 8px 24px -4px rgba(2, 44, 34, 0.45)",
               }}
             >
-              <AutoAwesome sx={{ fontSize: 20, color: "#fff" }} />
+              <AutoAwesome sx={{ fontSize: 20, color: "#6EE7B7" }} />
             </div>
             <span style={{ color: "#FFFFFF", fontWeight: 700, fontSize: 18, letterSpacing: "-0.02em" }}>
               Spark-It SM
@@ -203,9 +203,9 @@ export default function Login({
                 fontWeight: 700,
                 padding: "2px 8px",
                 borderRadius: 999,
-                background: "rgba(255,255,255,0.2)",
-                border: "1px solid rgba(255,255,255,0.34)",
-                color: "#FFFFFF",
+                background: "rgba(110,231,183,0.18)",
+                border: "1px solid rgba(167,243,208,0.34)",
+                color: "#ECFDF5",
               }}
             >
               2027 OS
@@ -217,19 +217,20 @@ export default function Login({
               position: "relative",
               zIndex: 1,
               padding: 22,
-              borderRadius: 18,
-              background: "rgba(15, 23, 42, 0.42)",
-              backdropFilter: "blur(12px)",
-              border: "1px solid rgba(255, 255, 255, 0.28)",
+              borderRadius: 20,
+              background: "rgba(2, 44, 34, 0.56)",
+              backdropFilter: "blur(20px) saturate(160%)",
+              border: "1px solid rgba(167, 243, 208, 0.25)",
+              boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.14)",
             }}
           >
-            <p style={{ margin: "0 0 6px 0", fontSize: 12, fontWeight: 700, color: "#E0E7FF", letterSpacing: "0.06em", textTransform: "uppercase" }}>
-              School Command Workspace
+            <p style={{ margin: "0 0 6px 0", fontSize: 12, fontWeight: 700, color: "#6EE7B7", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+              Emerald Glass Workspace
             </p>
-            <h2 style={{ margin: "0 0 8px 0", fontSize: 22, fontWeight: 700, color: "#FFFFFF", lineHeight: 1.3 }}>
+            <h2 style={{ margin: "0 0 8px 0", fontSize: 22, fontWeight: 700, color: "#F0FDF4", lineHeight: 1.3 }}>
               Unified Admissions, Attendance, Academics &amp; Fees
             </h2>
-            <p style={{ margin: 0, fontSize: 13, color: "#F1F5F9", lineHeight: 1.55 }}>
+            <p style={{ margin: 0, fontSize: 13, color: "#D1FAE5", lineHeight: 1.55 }}>
               Real-time analytics for Super Admins, School Admins, and Faculty with automated cloud stack monitoring.
             </p>
           </div>
@@ -249,7 +250,7 @@ export default function Login({
                   display: "inline-block",
                   fontSize: 12,
                   fontWeight: 700,
-                  color: "#6366F1",
+                  color: "var(--primary-color)",
                   marginBottom: 8,
                   letterSpacing: "0.04em",
                 }}
@@ -330,13 +331,13 @@ export default function Login({
                         size="small"
                         sx={{
                           "& .MuiOutlinedInput-root": {
-                            borderRadius: "10px",
+                            borderRadius: "12px",
                             backgroundColor: "var(--card-inner-bg)",
                             color: "var(--app-text)",
                             height: 44,
                             "& fieldset": { borderColor: "var(--card-border)" },
-                            "&:hover fieldset": { borderColor: "#6366F1" },
-                            "&.Mui-focused fieldset": { borderColor: "#6366F1", borderWidth: "1.5px" },
+                            "&:hover fieldset": { borderColor: "var(--primary-color)" },
+                            "&.Mui-focused fieldset": { borderColor: "var(--primary-color)", borderWidth: "1.5px" },
                           },
                           "& input::placeholder": {
                             color: "var(--app-text-subtle)",
@@ -382,7 +383,7 @@ export default function Login({
                 </Alert>
               )}
 
-              <p style={{ fontSize: 13, textAlign: "right", color: "#6366F1", fontWeight: 600, margin: "14px 0 18px 0" }}>
+              <p style={{ fontSize: 13, textAlign: "right", color: "var(--primary-color)", fontWeight: 600, margin: "14px 0 18px 0" }}>
                 Forgot Password?
               </p>
 
@@ -397,10 +398,10 @@ export default function Login({
                   fontSize: "15px",
                   fontWeight: 700,
                   color: "#FFFFFF",
-                  background: "linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #DB2777 100%)",
-                  boxShadow: "0 10px 26px -6px rgba(79, 70, 229, 0.55)",
+                  background: "linear-gradient(135deg, #059669 0%, #047857 55%, #065F46 100%)",
+                  boxShadow: "0 10px 26px -6px rgba(5, 150, 105, 0.5)",
                   "&:hover": {
-                    background: "linear-gradient(135deg, #4338CA 0%, #6D28D9 55%, #BE185D 100%)",
+                    background: "linear-gradient(135deg, #047857 0%, #065F46 55%, #022C22 100%)",
                   },
                 }}
               >

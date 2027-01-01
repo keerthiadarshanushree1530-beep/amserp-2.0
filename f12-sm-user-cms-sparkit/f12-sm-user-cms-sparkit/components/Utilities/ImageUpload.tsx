@@ -140,7 +140,7 @@ export default function ImageUpload(props: any) {
         {image?.length > 0 && (
           <div className="relative">
             <img
-              className={`object-cover  rounded-[10px] border-[.5px] border-[#0e2e4ceb]`}
+              className={`object-cover rounded-[12px] border border-[var(--border-subtle)]`}
               style={{
                 width: `${props?.width}`,
                 height: `${props?.width}`,
@@ -161,7 +161,7 @@ export default function ImageUpload(props: any) {
                   width: `${props?.width}`,
                   height: `${props?.width}`,
                 }}
-                className={`flex justify-center items-center hover:bg-[#0e2e4ceb] text-white font-bold rounded-[10px]`}
+                className={`flex justify-center items-center hover:bg-emerald-950/75 text-white font-bold rounded-[12px]`}
               >
                 <div
                   onClick={handleClick}
@@ -193,7 +193,7 @@ export default function ImageUpload(props: any) {
         {/* Custom styled button */}
         <label
           htmlFor="file-upload"
-          className="cursor-pointer text-[12px] bg-black hover:bg-blue-700 text-white py-[5px] px-[10px] rounded-lg"
+          className="cursor-pointer text-[12px] bg-emerald-600 hover:bg-emerald-700 text-white py-[5px] px-[10px] rounded-lg"
         >
           Upload <Download className="ml-1 !w-[20px] !h-[20px]" />
         </label>

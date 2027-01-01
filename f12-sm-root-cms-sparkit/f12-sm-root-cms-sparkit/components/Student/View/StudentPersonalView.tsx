@@ -256,7 +256,7 @@ export default function StudentPersonalView({ session, handleApi }: any) {
                       arrow
                       title="Assign Division"
                     >
-                      <Edit className="!w-[20px] cursor-pointer !h-[20px] text-[#039c7f] pb-1" />
+                      <Edit className="!w-[20px] cursor-pointer !h-[20px] text-[#059669] pb-1" />
                     </Tooltip>
                   </p>
                 </Grid>

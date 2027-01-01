@@ -341,7 +341,7 @@ export default function QuickPayment({ orgId, session }: OnBoardingListProps) {
                   }}
                   onClick={handleApplyFilter}
                   color="primary"
-                  className="!ml-[15px] bg-gradient-to-r from-[#03a083] to-[#03a083] hover:from-[#028f74] hover:to-[#028f74] !text-white p-3  shadow-sm"
+                  className="!ml-[15px] bg-gradient-to-r from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46] !text-white p-3  shadow-sm"
                 >
                   {reportStatus === "loading" ? (
                     <div role="status">

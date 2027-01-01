@@ -132,7 +132,7 @@ export default function DivisionReportList({
               sx={{ textTransform: "none" }}
               className={` ${
                 quickpayment && quickpayment?.length > 0
-                  ? "!bg-gradient-to-r from-[#03a083] to-[#03a083] hover:from-[#028f74] hover:to-[#028f74]"
+                  ? "!bg-gradient-to-r from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46]"
                   : "!bg-gray-400 !cursor-not-allowed"
               }  !text-white !mt-4 !px-6 `}
             >

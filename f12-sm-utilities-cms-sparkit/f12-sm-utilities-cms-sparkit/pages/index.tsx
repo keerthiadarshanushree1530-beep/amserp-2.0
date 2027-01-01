@@ -27,15 +27,16 @@ export default function Home() {
     <Box
       sx={{
         minHeight: "100vh",
-        bgcolor: "#f5f7f8",
+        backgroundColor: "var(--app-bg)",
+        backgroundImage: "var(--app-bg-image)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
         p: 3,
       }}
     >
-      <Paper elevation={2} sx={{ maxWidth: 680, width: "100%", p: 4, borderRadius: 2 }}>
-        <Typography variant="h5" fontWeight={700} color="#039c7f" gutterBottom>
+      <Paper elevation={2} sx={{ maxWidth: 680, width: "100%", p: 4, borderRadius: "22px" }}>
+        <Typography variant="h5" fontWeight={700} color="primary" gutterBottom>
           Utilities CMS — Module Federation 2.0 Remote (utl)
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
@@ -58,7 +59,8 @@ export default function Home() {
             component="a"
             href={mainCmsUrl}
             variant="contained"
-            sx={{ bgcolor: "#039c7f", "&:hover": { bgcolor: "#02826a" }, textTransform: "none" }}
+            color="primary"
+            sx={{ textTransform: "none" }}
           >
             Open Main CMS
           </Button>
@@ -66,7 +68,8 @@ export default function Home() {
             component={Link}
             href="/mf/remoteEntry.js"
             variant="outlined"
-            sx={{ textTransform: "none", borderColor: "#039c7f", color: "#039c7f" }}
+            color="primary"
+            sx={{ textTransform: "none" }}
           >
             Inspect /mf/remoteEntry.js
           </Button>

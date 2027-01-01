@@ -57,7 +57,7 @@ const PromotionCardRight: React.FC<PromotionCardRightProps> = ({
   return (
     <motion.div
       className={` flex items-center justify-between shadow-inner rounded-[8px] p-3 w-1/2 ${
-        isOld ? "bg-white" : "bg-[#039c7f]"
+        isOld ? "bg-white" : "bg-[#059669]"
       }`}
       initial={{
         x: !isOld ? -500 : position.x,
@@ -69,7 +69,7 @@ const PromotionCardRight: React.FC<PromotionCardRightProps> = ({
       <div className="flex items-center ">
         <EscalatorWarning
           className={`tw-view-icon mr-2 ${
-            !isOld ? "!text-white" : "!text-[#039c7f]"
+            !isOld ? "!text-white" : "!text-[#059669]"
           }`}
         />{" "}
         <div>
@@ -77,7 +77,7 @@ const PromotionCardRight: React.FC<PromotionCardRightProps> = ({
             {LimitLetter(row?.name, 8)}
           </p>
           <p
-            className={`text-[8px] ${!isOld ? "text-white" : "text-[#039c7f]"}`}
+            className={`text-[8px] ${!isOld ? "text-white" : "text-[#059669]"}`}
           >
             Adm no : {row?.admission}
           </p>
@@ -89,20 +89,20 @@ const PromotionCardRight: React.FC<PromotionCardRightProps> = ({
           title={
             <div className="p-2">
               <p className="text-[12px]">{row?.name}</p>
-              <p className="text-[10px] text-[#039c7f]">
+              <p className="text-[10px] text-[#059669]">
                 Admission number : {row?.admission}
               </p>
-              <p className="text-[10px] text-[#039c7f]">
+              <p className="text-[10px] text-[#059669]">
                 Academic : {moment(row.startYear).format("DD-MM-YYYY") ?? "--"}{" "}
                 to {moment(row.endYear).format("DD-MM-YYYY") ?? "--"}
               </p>
-              <p className="text-[10px] text-[#039c7f]">
+              <p className="text-[10px] text-[#059669]">
                 Class : {row.class ?? "--"} / {row.batch ?? "--"}
               </p>
-              <p className="text-[10px] text-[#039c7f]">
+              <p className="text-[10px] text-[#059669]">
                 Guardian : {row?.guardian}
               </p>
-              <p className="text-[10px] text-[#039c7f]">
+              <p className="text-[10px] text-[#059669]">
                 Phone Number : {row?.guardianPhoneNumber}
               </p>
             </div>

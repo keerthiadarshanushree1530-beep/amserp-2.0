@@ -308,9 +308,9 @@ export default function StudentList({ orgId, session }: StudentListProps) {
                   setIsWithdrawn(!isWithdraw);
                 }}
                 sx={{
-                  color: "#039c7f",
+                  color: "#059669",
                   "&.Mui-checked": {
-                    color: "#039c7f",
+                    color: "#059669",
                   },
                 }}
               />

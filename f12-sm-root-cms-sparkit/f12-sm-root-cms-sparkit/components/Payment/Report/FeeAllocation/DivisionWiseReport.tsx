@@ -49,7 +49,7 @@ export default function DivisionWiseFeeAllocationReport() {
           disabled={reportDetails && reportDetails.length == 0}
           onClick={printPDF}
           sx={{ textTransform: "none" }}
-          className="!mt-4 !px-6 ! bg-gradient-to-r from-[#03a083] to-[#03a083] hover:from-[#028f74] hover:to-[#028f74] !text-white !mb-4 "
+          className="!mt-4 !px-6 ! bg-gradient-to-r from-[#059669] to-[#047857] hover:from-[#047857] hover:to-[#065F46] !text-white !mb-4 "
         >
           {false ? (
             <CircularProgress size={20} style={{ color: "white" }} />
@@ -84,43 +84,43 @@ export default function DivisionWiseFeeAllocationReport() {
                 <tr>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left rounded-tl-[5px] !text-[#039c7f] !bg-none"
+                    className=" !pt-3 border-b border-gray-500  text-left rounded-tl-[5px] !text-[#059669] !bg-none"
                   >
                     <p className="py-3 pt-0">S.No</p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left !text-[#039c7f]"
+                    className=" !pt-3 border-b border-gray-500  text-left !text-[#059669]"
                   >
                     <p className="py-3 pt-0">Fee Category</p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left !text-[#039c7f]"
+                    className=" !pt-3 border-b border-gray-500  text-left !text-[#059669]"
                   >
                     <p className="py-3 pt-0">Fee Sub Category</p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left !text-[#039c7f]"
+                    className=" !pt-3 border-b border-gray-500  text-left !text-[#059669]"
                   >
                     <p className="py-3 pt-0">Fee For</p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left !text-[#039c7f]"
+                    className=" !pt-3 border-b border-gray-500  text-left !text-[#059669]"
                   >
                     <p className="py-3 pt-0">Student Name</p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left !text-[#039c7f]"
+                    className=" !pt-3 border-b border-gray-500  text-left !text-[#059669]"
                   >
                     <p className="py-3 pt-0">Fee Amount</p>
                   </th>
                   <th
                     style={{ background: "none" }}
-                    className=" !pt-3 border-b border-gray-500  text-left !text-[#039c7f]"
+                    className=" !pt-3 border-b border-gray-500  text-left !text-[#059669]"
                   >
                     <p className="py-3 pt-0">Fee Type</p>
                   </th>

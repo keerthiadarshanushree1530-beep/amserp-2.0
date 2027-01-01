@@ -79,8 +79,8 @@ export default function OnBoardingClassCard({ orgId, session }: any) {
 
   return (
     <div className="p-7">
-      <Card className="border-[1px] border-[#039c7f] w-[200px]">
-        <div className="bg-[#039c7f] text-white p-[8px] text-[16px]">
+      <Card className="border-[1px] border-[#059669] w-[200px]">
+        <div className="bg-[#059669] text-white p-[8px] text-[16px]">
           <p className="text-center">{"Class & Division"}</p>
         </div>
         <CardContent>
@@ -104,7 +104,7 @@ export default function OnBoardingClassCard({ orgId, session }: any) {
                     id="panel1bh-header"
                   >
                     <ListItemText
-                      className="text-[#039c7f]"
+                      className="text-[#059669]"
                       primary={`▪️ ${item.className}`}
                     />
                   </AccordionSummary>

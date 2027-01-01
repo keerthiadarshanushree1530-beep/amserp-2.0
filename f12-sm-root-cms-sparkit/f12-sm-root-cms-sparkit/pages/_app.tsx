@@ -40,13 +40,14 @@ const StyledAutocompletePopper = styled("div")(() => ({
   [`& .${autocompleteClasses.paper}`]: {
     backgroundColor: "var(--app-bg)",
     backgroundImage: "var(--modal-bg)",
+    backdropFilter: "blur(24px) saturate(160%)",
     border: "1px solid var(--card-border)",
     color: "var(--app-text)",
     fontSize: 13,
-    borderRadius: 14,
+    borderRadius: 16,
     padding: 8,
     marginTop: 8,
-    boxShadow: "0 20px 50px -10px rgba(79, 70, 229, 0.28)",
+    boxShadow: "var(--glass-shadow)",
   },
 }));
 
@@ -240,7 +241,7 @@ function ComponentWrapper({
             <>
               <EscalatorWarning
                 sx={{
-                  color: "#4F46E5",
+                  color: "var(--primary-color)",
                   position: "absolute",
                   zIndex: "10",
                   top: "9px",
@@ -310,7 +311,7 @@ function ComponentWrapper({
                         color: "var(--app-text)",
                         padding: "6px 10px",
                         "& fieldset": { borderColor: "var(--card-border)" },
-                        "&.Mui-focused fieldset": { borderColor: "#6366F1", borderWidth: 2 },
+                        "&.Mui-focused fieldset": { borderColor: "var(--primary-color)", borderWidth: 2 },
                       },
                       "& .MuiInputBase-input": {
                         marginLeft: "28px",

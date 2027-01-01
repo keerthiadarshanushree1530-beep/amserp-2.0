@@ -162,7 +162,7 @@ export default function PromotionList({
         {!isMainPage && (
           <p
             onClick={() => setIsMainPage(true)}
-            className={`!text-[#039c7f] text-[12px] !rounded-md cursor-pointer underline :!text-[#039c7f] `}
+            className={`!text-[#059669] text-[12px] !rounded-md cursor-pointer underline :!text-[#059669] `}
           >
             <KeyboardDoubleArrowLeft />
             Go Back
@@ -177,7 +177,7 @@ export default function PromotionList({
                 className="absolute top-2 right-2 cursor-pointer"
                 onClick={() => openClass("")}
               >
-                <AddHomeWork className="text-[#039c7f]" />
+                <AddHomeWork className="text-[#059669]" />
               </Tooltip>
               <Tooltip
                 className="text-center"
@@ -195,9 +195,9 @@ export default function PromotionList({
                         ? "Click next button to start promotion"
                         : "Please select current class and division, choose the next academic year for promotion, and select the corresponding class and division to enable the next button."
                     }
-                    className={`absolute w-[40px] h-[40px] z-10  cursor-pointer bg-[#039c7f] p-2   rounded-full  ${
+                    className={`absolute w-[40px] h-[40px] z-10  cursor-pointer bg-[#059669] p-2   rounded-full  ${
                       isButtonTrue
-                        ? "bg-[#039c7f] "
+                        ? "bg-[#059669] "
                         : "bg-gray-400 cursor-not-allowed"
                     }`}
                   >
@@ -231,8 +231,8 @@ export default function PromotionList({
               </p>
               <div className="w-full flex px-2 justify-between items-start">
                 <div className="flex flex-col">
-                  <h2 className="text-[18px] text-left font-semibold flex items-center text-[#039c7f] mb-4 ml-2 ">
-                    <School className=" text-[#039c7f] mr-1" /> Active Academic
+                  <h2 className="text-[18px] text-left font-semibold flex items-center text-[#059669] mb-4 ml-2 ">
+                    <School className=" text-[#059669] mr-1" /> Active Academic
                   </h2>
                   <TextField
                     name="academic"
@@ -309,7 +309,7 @@ export default function PromotionList({
                   </TextField>
                   <Button
                     onClick={handleReset}
-                    className="!text-white !bg-[#039c7f] hover:!bg-[#1c6356] "
+                    className="!text-white !bg-[#059669] hover:!bg-[#065F46] "
                     sx={{
                       textTransform: "none",
                     }}
@@ -318,8 +318,8 @@ export default function PromotionList({
                   </Button>
                 </div>
                 <div className="flex flex-col">
-                  <h2 className="text-[18px] text-left font-semibold flex items-center text-[#039c7f] mb-4 ml-2 ">
-                    <School className=" text-[#039c7f] mr-1" /> New Academic
+                  <h2 className="text-[18px] text-left font-semibold flex items-center text-[#059669] mb-4 ml-2 ">
+                    <School className=" text-[#059669] mr-1" /> New Academic
                   </h2>
                   <TextField
                     name="academic"
@@ -400,7 +400,7 @@ export default function PromotionList({
                     }}
                     className={`!text-white ] ${
                       isButtonTrue
-                        ? "!bg-[#039c7f] hover:!bg-[#1c6356]"
+                        ? "!bg-[#059669] hover:!bg-[#065F46]"
                         : "!bg-gray-400 !cursor-not-allowed"
                     } `}
                     sx={{
@@ -414,35 +414,35 @@ export default function PromotionList({
             </div>
             <div className="h-full w-full flex items-center justify-center flex-col overflow-hidden">
               <div className="mb-2 w-full px-5 flex justify-between items-center">
-                <h2 className="text-xl text-left font-semibold flex items-center text-[#039c7f] ">
-                  <WarningAmber className=" text-[#039c7f] mr-1" /> Instructions
+                <h2 className="text-xl text-left font-semibold flex items-center text-[#059669] ">
+                  <WarningAmber className=" text-[#059669] mr-1" /> Instructions
                 </h2>
               </div>
 
               <ul className="list-disc pl-5 space-y-3 text-gray-700">
                 <li className="flex items-start">
-                  <FiberManualRecord className="text-[#039c7f] mr-2" />
+                  <FiberManualRecord className="text-[#059669] mr-2" />
                   <span className="text-[14px]">
                     First, select the class and its appropriate division for the
                     current academic year.
                   </span>
                 </li>
                 <li className="flex items-start">
-                  <FiberManualRecord className="text-[#039c7f] mr-2" />
+                  <FiberManualRecord className="text-[#059669] mr-2" />
                   <span className="text-[14px]">
                     Next, choose the academic year you wish to promote students
                     to, and select the corresponding class and division.
                   </span>
                 </li>
                 <li className="flex items-start">
-                  <FiberManualRecord className="text-[#039c7f] mr-2" />
+                  <FiberManualRecord className="text-[#059669] mr-2" />
                   <span className="text-[14px]">
                     If the desired class or division isn&apos;t available,
                     create it using the &quot;Add Section&quot; option.
                   </span>
                 </li>
                 <li className="flex items-start">
-                  <FiberManualRecord className="text-[#039c7f] mr-2" />
+                  <FiberManualRecord className="text-[#059669] mr-2" />
                   <span className="text-[14px]">
                     After selection, you&apos;ll be redirected to a page
                     displaying a list of at least 50 students. If more students
@@ -450,7 +450,7 @@ export default function PromotionList({
                   </span>
                 </li>
                 <li className="flex items-start">
-                  <FiberManualRecord className="text-[#039c7f] mr-2" />
+                  <FiberManualRecord className="text-[#059669] mr-2" />
                   <span className="text-[14px]">
                     You can either select all students or manually choose the
                     ones you want to promote, then click &quot;Promote&quot; to
@@ -458,7 +458,7 @@ export default function PromotionList({
                   </span>
                 </li>
                 <li className="flex items-start">
-                  <FiberManualRecord className="text-[#039c7f] mr-2" />
+                  <FiberManualRecord className="text-[#059669] mr-2" />
                   <span className="text-[14px]">
                     Please review everything carefully. If something isn&apos;t
                     clear, take a moment to read it again.

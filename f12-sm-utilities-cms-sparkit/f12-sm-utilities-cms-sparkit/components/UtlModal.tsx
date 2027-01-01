@@ -21,7 +21,7 @@ const UtlModal = (props: ModalProps) => {
           textTransform: "none",
           fontWeight: 700,
           fontSize: "13px",
-          borderRadius: "10px",
+          borderRadius: "12px",
           px: 2.5,
           py: 0.75,
           color: "var(--modal-cancel-text)",
@@ -63,26 +63,27 @@ const UtlModal = (props: ModalProps) => {
       slotProps={{
         backdrop: {
           sx: {
-            backgroundColor: "rgba(15, 23, 42, 0.45)",
-            backdropFilter: "blur(3px)",
+            backgroundColor: "rgba(2, 44, 34, 0.48)",
+            backdropFilter: "blur(20px)",
           },
         },
       }}
       PaperProps={{
         style: {
-          borderRadius: 18,
+          borderRadius: 24,
           minHeight: 70,
           color: "var(--app-text)",
           backgroundColor: props?.isTransperantBackground ? "transparent" : "var(--app-bg)",
           background: props?.isTransperantBackground
             ? "transparent"
             : "var(--modal-bg)",
+          backdropFilter: props?.isTransperantBackground ? "none" : "blur(24px) saturate(160%)",
           border: props?.isTransperantBackground
             ? "none"
             : "1px solid var(--card-border)",
           boxShadow: props?.isTransperantBackground
             ? "none"
-            : "0 24px 64px -12px rgba(79, 70, 229, 0.28)",
+            : "var(--glass-shadow)",
         },
       }}
     >
@@ -91,9 +92,9 @@ const UtlModal = (props: ModalProps) => {
         color="default"
         elevation={0}
         sx={{
-          borderBottom: "1px solid rgba(99, 102, 241, 0.22)",
+          borderBottom: "1px solid var(--divider-subtle)",
           background:
-            "linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #C026D3 100%)",
+            "linear-gradient(135deg, #064E3B 0%, #059669 65%, #10B981 100%)",
         }}
       >
         <Toolbar className={`!min-h-12`}>
@@ -107,7 +108,7 @@ const UtlModal = (props: ModalProps) => {
                 {props.modalTitle}
               </h3>
               {props?.subTitle && (
-                <p className="text-[11px] text-indigo-100 pb-[8px] mt-[0px]">
+                <p className="text-[11px] text-emerald-100 pb-[8px] mt-[0px]">
                   {props?.subTitle}
                 </p>
               )}
@@ -133,7 +134,7 @@ const UtlModal = (props: ModalProps) => {
         <DialogActions
           style={{
             padding: "12px 24px 18px 24px",
-            borderTop: "1px solid rgba(99, 102, 241, 0.14)",
+            borderTop: "1px solid var(--divider-subtle)",
           }}
         >
           {closeBtn}

@@ -98,9 +98,9 @@ export default function DashboardBirthdayCarousel({
           <svg width="112" height="112" viewBox="0 0 112 112">
             <defs>
               <linearGradient id="todayRingGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#0891B2" />
-                <stop offset="55%" stopColor="#4F46E5" />
-                <stop offset="100%" stopColor="#DB2777" />
+                <stop offset="0%" stopColor="#059669" />
+                <stop offset="55%" stopColor="#10B981" />
+                <stop offset="100%" stopColor="#6EE7B7" />
               </linearGradient>
             </defs>
             <circle
@@ -156,7 +156,7 @@ export default function DashboardBirthdayCarousel({
           </div>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 12.5 }}>
             <span style={{ color: "var(--app-text-muted)", fontWeight: 600, display: "flex", alignItems: "center", gap: 6 }}>
-              <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#DB2777" }} />
+              <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#E11D48" }} />
               Absent
             </span>
             <strong className="tabular-nums" style={{ color: "var(--app-text)" }}>
@@ -197,7 +197,7 @@ export default function DashboardBirthdayCarousel({
           }}
         >
           <span>Weekly activity rhythm</span>
-          <span style={{ color: "#6366F1" }}>Live pulse</span>
+          <span style={{ color: "var(--primary-color)" }}>Live pulse</span>
         </div>
         <div style={{ display: "flex", alignItems: "flex-end", gap: 4, height: 32 }}>
           {barHeights.map((h, i) => (
@@ -209,8 +209,8 @@ export default function DashboardBirthdayCarousel({
                 borderRadius: 4,
                 background:
                   i === barHeights.length - 1
-                    ? "linear-gradient(180deg, #0891B2 0%, #4F46E5 100%)"
-                    : "linear-gradient(180deg, #6366F1 0%, #C7D2FE 100%)",
+                    ? "linear-gradient(180deg, #34D399 0%, #059669 100%)"
+                    : "linear-gradient(180deg, #6EE7B7 0%, #D1FAE5 100%)",
               }}
             />
           ))}

@@ -35,9 +35,9 @@ const SPARKLINES = [
 function KpiCard({ item, index }: { item: KpiItem; index: number }) {
   return (
     <div
-      className="cosmic-enter"
+      className="emerald-glass cosmic-enter"
       style={{
-        padding: "14px 14px",
+        padding: "16px 16px",
         height: "100%",
         display: "flex",
         flexDirection: "column",
@@ -45,11 +45,10 @@ function KpiCard({ item, index }: { item: KpiItem; index: number }) {
         animationDelay: `${index * 60}ms`,
         position: "relative",
         overflow: "hidden",
-        borderRadius: 16,
+        borderRadius: 22,
         background: item.cardGradient,
         border: `1px solid ${item.cardBorder}`,
-        boxShadow:
-          "0 10px 26px -12px rgba(79, 70, 229, 0.16), 0 2px 8px rgba(15, 23, 42, 0.04)",
+        boxShadow: "var(--glass-shadow), var(--glass-highlight)",
       }}
     >
       {/* Top Row: Icon Badge + Label + Trend Chip */}
@@ -83,7 +82,7 @@ function KpiCard({ item, index }: { item: KpiItem; index: number }) {
             padding: "2px 7px",
             borderRadius: 999,
             background: "var(--badge-live-bg)",
-            border: "1px solid rgba(16, 185, 129, 0.35)",
+            border: "1px solid var(--card-border)",
             color: "var(--badge-live-text)",
             whiteSpace: "nowrap",
             flexShrink: 0,
@@ -185,8 +184,8 @@ const DashboardCard = ({
           subtitle: "Published tasks",
           badge: "Diary",
           icon: <House sx={{ fontSize: 17 }} />,
-          accent: "#6366F1",
-          glow: "#818CF8",
+          accent: "#059669",
+          glow: "#34D399",
           cardGradient: "var(--kpi-indigo-bg)",
           cardBorder: "var(--kpi-indigo-border)",
           sparkPath: SPARKLINES[1],
@@ -197,7 +196,7 @@ const DashboardCard = ({
           subtitle: "Session logs",
           badge: "Live",
           icon: <AutoStories sx={{ fontSize: 17 }} />,
-          accent: "#F59E0B",
+          accent: "#D97706",
           glow: "#FBBF24",
           cardGradient: "var(--kpi-amber-bg)",
           cardBorder: "var(--kpi-amber-border)",
@@ -209,8 +208,8 @@ const DashboardCard = ({
           subtitle: "Class updates",
           badge: "Sent",
           icon: <NotificationsActive sx={{ fontSize: 17 }} />,
-          accent: "#EC4899",
-          glow: "#F472B6",
+          accent: "#E11D48",
+          glow: "#FB7185",
           cardGradient: "var(--kpi-pink-bg)",
           cardBorder: "var(--kpi-pink-border)",
           sparkPath: SPARKLINES[3],
@@ -223,7 +222,7 @@ const DashboardCard = ({
           subtitle: "Active enrollments",
           badge: "+Live",
           icon: <SchoolOutlined sx={{ fontSize: 17 }} />,
-          accent: "#10B981",
+          accent: "#059669",
           glow: "#34D399",
           cardGradient: "var(--kpi-green-bg)",
           cardBorder: "var(--kpi-green-border)",
@@ -235,8 +234,8 @@ const DashboardCard = ({
           subtitle: "Staff & faculty",
           badge: "Active",
           icon: <GroupOutlined sx={{ fontSize: 17 }} />,
-          accent: "#6366F1",
-          glow: "#818CF8",
+          accent: "#047857",
+          glow: "#10B981",
           cardGradient: "var(--kpi-indigo-bg)",
           cardBorder: "var(--kpi-indigo-border)",
           sparkPath: SPARKLINES[1],
@@ -247,7 +246,7 @@ const DashboardCard = ({
           subtitle: "Academic grades",
           badge: "Synced",
           icon: <MeetingRoomOutlined sx={{ fontSize: 17 }} />,
-          accent: "#F59E0B",
+          accent: "#D97706",
           glow: "#FBBF24",
           cardGradient: "var(--kpi-amber-bg)",
           cardBorder: "var(--kpi-amber-border)",
@@ -259,8 +258,8 @@ const DashboardCard = ({
           subtitle: "Active sections",
           badge: "100%",
           icon: <RoomPreferencesOutlined sx={{ fontSize: 17 }} />,
-          accent: "#06B6D4",
-          glow: "#22D3EE",
+          accent: "#065F46",
+          glow: "#34D399",
           cardGradient: "var(--kpi-cyan-bg)",
           cardBorder: "var(--kpi-cyan-border)",
           sparkPath: SPARKLINES[3],
@@ -268,7 +267,7 @@ const DashboardCard = ({
       ];
 
   return (
-    <Grid container spacing={2}>
+    <Grid container spacing={2.5}>
       {items.map((item, idx) => (
         <Grid item xs={6} sm={6} lg={3} key={item.label}>
           <KpiCard item={item} index={idx} />

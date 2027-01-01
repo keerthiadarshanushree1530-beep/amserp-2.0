@@ -205,7 +205,7 @@ export default function ClassView({ orgId, session, classId }: ClassViewProps) {
               <Button
                 sx={{ textTransform: "none", width: "100px" }}
                 onClick={openSyllabus}
-                className={`!text-[12px] !bg-black !mt-1 hover:!bg-blue-700 !text-white !py-[4px] !px-[10px] !rounded-lg`}
+                className={`!text-[12px] !bg-emerald-700 !mt-1 hover:!bg-emerald-800 !text-white !py-[4px] !px-[10px] !rounded-lg`}
               >
                 Upload <Upload className="ml-1 !w-[20px] !h-[20px]" />
               </Button>

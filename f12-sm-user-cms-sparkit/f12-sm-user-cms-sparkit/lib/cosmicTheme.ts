@@ -2,69 +2,156 @@ import { createTheme } from "@mui/material/styles";
 
 export type ThemeMode = "light" | "dark";
 
+export const EMERALD_GLASS_TOKENS = {
+  palette: {
+    forest950: "#022C22",
+    forest900: "#064E3B",
+    forest800: "#065F46",
+    emerald700: "#047857",
+    emerald600: "#059669",
+    emerald500: "#10B981",
+    emerald400: "#34D399",
+    mint300: "#6EE7B7",
+    mint200: "#A7F3D0",
+    mint100: "#D1FAE5",
+    mint50: "#ECFDF5",
+  },
+  light: {
+    background: "#F7FBF8",
+    backgroundSecondary: "#EFF8F2",
+    surface: "#FFFFFF",
+    surfaceSecondary: "#F0FDF4",
+    surfaceElevated: "#FFFFFF",
+    primary: "#059669",
+    primaryHover: "#047857",
+    primaryActive: "#065F46",
+    accent: "#6EE7B7",
+    textPrimary: "#102A20",
+    textSecondary: "#64796D",
+    textMuted: "#94A99B",
+    border: "#DCEBE1",
+    divider: "#E7F1E9",
+    glassBackground: "rgba(255, 255, 255, 0.68)",
+    glassBorder: "rgba(255, 255, 255, 0.85)",
+    glassShadow: "0 12px 40px rgba(6, 95, 70, 0.09)",
+    success: "#059669",
+    warning: "#D97706",
+    danger: "#E11D48",
+    info: "#0284C7",
+  },
+  dark: {
+    background: "#071B14",
+    backgroundSecondary: "#0B261B",
+    surface: "#102D20",
+    surfaceSecondary: "#153827",
+    surfaceElevated: "#1A4230",
+    primary: "#34D399",
+    primaryHover: "#6EE7B7",
+    primaryActive: "#10B981",
+    accent: "#6EE7B7",
+    textPrimary: "#F0FDF4",
+    textSecondary: "#B4D1BF",
+    textMuted: "#829F8C",
+    border: "#28513A",
+    divider: "#234532",
+    glassBackground: "rgba(16, 45, 32, 0.78)",
+    glassBorder: "rgba(167, 243, 208, 0.16)",
+    glassShadow: "0 12px 40px rgba(2, 44, 34, 0.52)",
+    success: "#34D399",
+    warning: "#FBBF24",
+    danger: "#FB7185",
+    info: "#38BDF8",
+  },
+};
+
 export function getCosmicTheme(mode: ThemeMode = "light") {
   const isDark = mode === "dark";
+  const t = isDark ? EMERALD_GLASS_TOKENS.dark : EMERALD_GLASS_TOKENS.light;
 
   return createTheme({
     palette: {
       mode,
       primary: {
-        main: isDark ? "#818CF8" : "#4F46E5",
-        light: isDark ? "#A5B4FC" : "#6366F1",
-        dark: isDark ? "#6366F1" : "#4338CA",
-        contrastText: "#FFFFFF",
+        main: t.primary,
+        light: isDark ? "#6EE7B7" : "#10B981",
+        dark: isDark ? "#10B981" : "#047857",
+        contrastText: isDark ? "#022C22" : "#FFFFFF",
       },
       secondary: {
-        main: isDark ? "#A855F7" : "#9333EA",
-        light: "#C084FC",
-        dark: "#7E22CE",
-        contrastText: "#FFFFFF",
+        main: isDark ? "#6EE7B7" : "#065F46",
+        light: "#A7F3D0",
+        dark: "#022C22",
+        contrastText: isDark ? "#022C22" : "#FFFFFF",
       },
       info: {
-        main: isDark ? "#38BDF8" : "#0284C7",
+        main: t.info,
         light: "#38BDF8",
         dark: "#0369A1",
         contrastText: "#FFFFFF",
       },
       success: {
-        main: isDark ? "#34D399" : "#059669",
+        main: t.success,
         light: "#34D399",
         dark: "#047857",
         contrastText: "#FFFFFF",
       },
       warning: {
-        main: isDark ? "#FBBF24" : "#D97706",
+        main: t.warning,
         light: "#FBBF24",
         dark: "#B45309",
         contrastText: "#FFFFFF",
       },
       error: {
-        main: isDark ? "#FB7185" : "#E11D48",
+        main: t.danger,
         light: "#FB7185",
         dark: "#BE123C",
         contrastText: "#FFFFFF",
       },
       background: {
-        default: isDark ? "#070913" : "#FFFFFF",
-        paper: isDark ? "#0F1426" : "#F8FAFF",
+        default: t.background,
+        paper: t.surface,
       },
       text: {
-        primary: isDark ? "#F8FAFC" : "#0F172A",
-        secondary: isDark ? "#CBD5E1" : "#334155",
-        disabled: "#64748B",
+        primary: t.textPrimary,
+        secondary: t.textSecondary,
+        disabled: t.textMuted,
       },
-      divider: isDark ? "rgba(129, 140, 248, 0.2)" : "rgba(99, 102, 241, 0.16)",
+      divider: t.divider,
     },
     typography: {
-      fontFamily:
-        '"Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
-      h1: { fontWeight: 700, letterSpacing: "-0.025em" },
-      h2: { fontWeight: 700, letterSpacing: "-0.025em" },
-      h3: { fontWeight: 700, letterSpacing: "-0.02em" },
-      h4: { fontWeight: 700, letterSpacing: "-0.02em" },
-      h5: { fontWeight: 700, letterSpacing: "-0.015em" },
-      h6: { fontWeight: 700, letterSpacing: "-0.01em" },
+      fontFamily: '"Inter", "Noto Sans Malayalam", system-ui, sans-serif',
+      h1: {
+        fontFamily: '"Plus Jakarta Sans", "Noto Sans Malayalam", system-ui, sans-serif',
+        fontWeight: 700,
+        letterSpacing: "-0.025em",
+      },
+      h2: {
+        fontFamily: '"Plus Jakarta Sans", "Noto Sans Malayalam", system-ui, sans-serif',
+        fontWeight: 700,
+        letterSpacing: "-0.025em",
+      },
+      h3: {
+        fontFamily: '"Plus Jakarta Sans", "Noto Sans Malayalam", system-ui, sans-serif',
+        fontWeight: 700,
+        letterSpacing: "-0.02em",
+      },
+      h4: {
+        fontFamily: '"Plus Jakarta Sans", "Noto Sans Malayalam", system-ui, sans-serif',
+        fontWeight: 700,
+        letterSpacing: "-0.02em",
+      },
+      h5: {
+        fontFamily: '"Plus Jakarta Sans", "Noto Sans Malayalam", system-ui, sans-serif',
+        fontWeight: 700,
+        letterSpacing: "-0.015em",
+      },
+      h6: {
+        fontFamily: '"Plus Jakarta Sans", "Noto Sans Malayalam", system-ui, sans-serif',
+        fontWeight: 700,
+        letterSpacing: "-0.01em",
+      },
       button: {
+        fontFamily: '"Inter", "Noto Sans Malayalam", system-ui, sans-serif',
         textTransform: "none",
         fontWeight: 600,
       },
@@ -76,8 +163,8 @@ export function getCosmicTheme(mode: ThemeMode = "light") {
       MuiCssBaseline: {
         styleOverrides: {
           body: {
-            backgroundColor: isDark ? "#070913" : "#FFFFFF",
-            color: isDark ? "#F8FAFC" : "#0F172A",
+            backgroundColor: t.background,
+            color: t.textPrimary,
             colorScheme: mode,
           },
         },
@@ -85,34 +172,37 @@ export function getCosmicTheme(mode: ThemeMode = "light") {
       MuiPaper: {
         styleOverrides: {
           root: {
-            backgroundColor: isDark ? "#0F1426" : "#F8FAFF",
+            backgroundColor: t.surface,
             backgroundImage: isDark
-              ? "linear-gradient(145deg, rgba(20, 26, 48, 0.94) 0%, rgba(11, 15, 29, 0.94) 100%)"
-              : "linear-gradient(145deg, #FFFFFF 0%, #F5F7FF 55%, #FAF5FF 100%)",
+              ? "linear-gradient(155deg, rgba(16, 45, 32, 0.84) 0%, rgba(11, 38, 27, 0.88) 100%)"
+              : "linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(240, 253, 244, 0.72) 100%)",
+            backdropFilter: "blur(20px) saturate(150%)",
             border: isDark
-              ? "1px solid rgba(129, 140, 248, 0.2)"
-              : "1px solid rgba(99, 102, 241, 0.18)",
+              ? "1px solid rgba(167, 243, 208, 0.16)"
+              : `1px solid ${t.border}`,
             boxShadow: isDark
-              ? "0 16px 36px -14px rgba(0, 0, 0, 0.72)"
-              : "0 10px 28px -12px rgba(79, 70, 229, 0.14), 0 2px 8px rgba(15, 23, 42, 0.04)",
-            color: isDark ? "#F8FAFC" : "#0F172A",
+              ? "0 12px 40px rgba(2, 44, 34, 0.5), inset 0 1px 0 rgba(167, 243, 208, 0.1)"
+              : "0 12px 40px rgba(6, 95, 70, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9)",
+            color: t.textPrimary,
           },
         },
       },
       MuiCard: {
         styleOverrides: {
           root: {
-            backgroundColor: isDark ? "#0F1426" : "#F8FAFF",
+            borderRadius: 22,
+            backgroundColor: t.surface,
             backgroundImage: isDark
-              ? "linear-gradient(145deg, rgba(20, 26, 48, 0.94) 0%, rgba(11, 15, 29, 0.94) 100%)"
-              : "linear-gradient(145deg, #FFFFFF 0%, #EEF2FF 55%, #FAF5FF 100%)",
+              ? "linear-gradient(155deg, rgba(16, 45, 32, 0.82) 0%, rgba(11, 38, 27, 0.84) 100%)"
+              : "linear-gradient(155deg, rgba(255, 255, 255, 0.72) 0%, rgba(240, 253, 244, 0.78) 100%)",
+            backdropFilter: "blur(24px) saturate(160%)",
             border: isDark
-              ? "1px solid rgba(129, 140, 248, 0.22)"
-              : "1px solid rgba(99, 102, 241, 0.2)",
+              ? "1px solid rgba(167, 243, 208, 0.16)"
+              : `1px solid ${t.border}`,
             boxShadow: isDark
-              ? "0 16px 36px -14px rgba(0, 0, 0, 0.72)"
-              : "0 12px 30px -12px rgba(79, 70, 229, 0.16), 0 2px 8px rgba(15, 23, 42, 0.04)",
-            color: isDark ? "#F8FAFC" : "#0F172A",
+              ? "0 12px 40px rgba(2, 44, 34, 0.5), inset 0 1px 0 rgba(167, 243, 208, 0.12)"
+              : "0 12px 40px rgba(6, 95, 70, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+            color: t.textPrimary,
           },
         },
       },
@@ -120,47 +210,59 @@ export function getCosmicTheme(mode: ThemeMode = "light") {
         styleOverrides: {
           root: {
             borderRadius: 12,
+            minHeight: 40,
             fontWeight: 600,
+            transition: "transform 180ms ease, box-shadow 180ms ease, filter 180ms ease",
           },
           containedPrimary: {
-            backgroundImage:
-              "linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #C026D3 100%)",
+            backgroundImage: isDark
+              ? "linear-gradient(135deg, #10B981 0%, #059669 100%)"
+              : "linear-gradient(135deg, #059669 0%, #047857 100%)",
             color: "#FFFFFF",
-            boxShadow: "0 8px 20px -6px rgba(99, 102, 241, 0.55)",
+            boxShadow: "0 8px 20px -6px rgba(5, 150, 105, 0.45)",
             "&:hover": {
-              backgroundImage:
-                "linear-gradient(135deg, #4338CA 0%, #6D28D9 55%, #A21CAF 100%)",
-              boxShadow: "0 10px 24px -4px rgba(99, 102, 241, 0.65)",
+              backgroundImage: isDark
+                ? "linear-gradient(135deg, #34D399 0%, #10B981 100%)"
+                : "linear-gradient(135deg, #047857 0%, #065F46 100%)",
+              color: isDark ? "#022C22" : "#FFFFFF",
+              boxShadow: "0 10px 26px -5px rgba(5, 150, 105, 0.55)",
             },
           },
           outlined: {
-            borderColor: isDark
-              ? "rgba(129, 140, 248, 0.42)"
-              : "rgba(99, 102, 241, 0.34)",
-            color: isDark ? "#E0E7FF" : "#312E81",
-            backgroundImage: isDark
-              ? "linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(139, 92, 246, 0.12))"
-              : "linear-gradient(135deg, rgba(238,242,255,0.7), rgba(250,245,255,0.7))",
+            borderColor: t.border,
+            color: isDark ? "#F0FDF4" : "#065F46",
+            backgroundColor: t.glassBackground,
+            backdropFilter: "blur(12px)",
+            "&:hover": {
+              borderColor: t.primary,
+              backgroundColor: t.surfaceSecondary,
+            },
+          },
+        },
+      },
+      MuiTableContainer: {
+        styleOverrides: {
+          root: {
+            borderRadius: 16,
+            backgroundColor: t.surface,
+            border: `1px solid ${t.border}`,
           },
         },
       },
       MuiTableCell: {
         styleOverrides: {
           head: {
-            background: isDark
-              ? "linear-gradient(90deg, rgba(49, 46, 129, 0.65) 0%, rgba(76, 29, 149, 0.55) 100%)"
-              : "linear-gradient(90deg, #E0E7FF 0%, #EDE9FE 55%, #FCE7F3 100%)",
-            color: isDark ? "#E0E7FF" : "#1E1B4B",
+            backgroundColor: isDark ? "#153827" : "#F0FDF4",
+            backgroundImage: isDark
+              ? "linear-gradient(90deg, #153827 0%, #102D20 100%)"
+              : "linear-gradient(90deg, #ECFDF5 0%, #F0FDF4 100%)",
+            color: isDark ? "#A7F3D0" : "#065F46",
             fontWeight: 700,
-            borderBottom: isDark
-              ? "1px solid rgba(129, 140, 248, 0.25)"
-              : "1px solid rgba(99, 102, 241, 0.24)",
+            borderBottom: `1px solid ${t.divider}`,
           },
           root: {
-            color: isDark ? "#F1F5F9" : "#0F172A",
-            borderBottom: isDark
-              ? "1px solid rgba(255, 255, 255, 0.08)"
-              : "1px solid rgba(148, 163, 184, 0.22)",
+            color: t.textPrimary,
+            borderBottom: `1px solid ${t.divider}`,
           },
         },
       },
@@ -168,25 +270,23 @@ export function getCosmicTheme(mode: ThemeMode = "light") {
         styleOverrides: {
           root: {
             borderRadius: 12,
-            backgroundColor: isDark ? "rgba(255, 255, 255, 0.05)" : "#FFFFFF",
-            color: isDark ? "#F8FAFC" : "#0F172A",
+            backgroundColor: isDark ? "#153827" : "#FFFFFF",
+            color: t.textPrimary,
             "& .MuiOutlinedInput-notchedOutline": {
-              borderColor: isDark
-                ? "rgba(129, 140, 248, 0.28)"
-                : "rgba(99, 102, 241, 0.28)",
+              borderColor: t.border,
             },
             "&:hover .MuiOutlinedInput-notchedOutline": {
-              borderColor: isDark ? "#A5B4FC" : "#6366F1",
+              borderColor: t.primary,
             },
             "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-              borderColor: isDark ? "#818CF8" : "#4F46E5",
+              borderColor: t.primary,
               borderWidth: "2px",
             },
           },
           input: {
-            color: isDark ? "#F8FAFC" : "#0F172A",
+            color: t.textPrimary,
             "&::placeholder": {
-              color: isDark ? "#94A3B8" : "#475569",
+              color: t.textSecondary,
               opacity: 1,
             },
           },
@@ -195,10 +295,10 @@ export function getCosmicTheme(mode: ThemeMode = "light") {
       MuiInputLabel: {
         styleOverrides: {
           root: {
-            color: isDark ? "#CBD5E1" : "#334155",
+            color: t.textSecondary,
             fontWeight: 600,
             "&.Mui-focused": {
-              color: isDark ? "#A5B4FC" : "#4338CA",
+              color: t.primary,
             },
           },
         },
@@ -206,17 +306,17 @@ export function getCosmicTheme(mode: ThemeMode = "light") {
       MuiDialog: {
         styleOverrides: {
           paper: {
-            backgroundColor: isDark ? "#0F1426" : "#FFFFFF",
+            borderRadius: 24,
+            backgroundColor: t.surface,
             backgroundImage: isDark
-              ? "linear-gradient(155deg, #13192E 0%, #0B0F1D 100%)"
-              : "linear-gradient(155deg, #FFFFFF 0%, #F5F7FF 60%, #FAF5FF 100%)",
-            border: isDark
-              ? "1px solid rgba(129, 140, 248, 0.32)"
-              : "1px solid rgba(99, 102, 241, 0.25)",
+              ? "linear-gradient(155deg, rgba(16, 45, 32, 0.94) 0%, rgba(11, 38, 27, 0.96) 100%)"
+              : "linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(240, 253, 244, 0.92) 100%)",
+            backdropFilter: "blur(20px) saturate(160%)",
+            border: `1px solid ${isDark ? "rgba(167, 243, 208, 0.2)" : t.border}`,
             boxShadow: isDark
-              ? "0 24px 64px rgba(0, 0, 0, 0.85)"
-              : "0 24px 60px -15px rgba(79, 70, 229, 0.24)",
-            color: isDark ? "#F8FAFC" : "#0F172A",
+              ? "0 24px 64px rgba(2, 44, 34, 0.78)"
+              : "0 24px 60px -12px rgba(6, 95, 70, 0.18)",
+            color: t.textPrimary,
           },
         },
       },
@@ -224,24 +324,44 @@ export function getCosmicTheme(mode: ThemeMode = "light") {
         styleOverrides: {
           root: {
             fontWeight: 600,
+            borderRadius: 999,
           },
         },
       },
       MuiMenuItem: {
         styleOverrides: {
           root: {
-            color: isDark ? "#F1F5F9" : "#0F172A",
+            color: t.textPrimary,
+            borderRadius: 8,
             "&:hover": {
-              backgroundColor: isDark
-                ? "rgba(129, 140, 248, 0.16)"
-                : "rgba(99, 102, 241, 0.08)",
+              backgroundColor: isDark ? "#1A4230" : "#ECFDF5",
             },
             "&.Mui-selected": {
               backgroundColor: isDark
-                ? "rgba(129, 140, 248, 0.28)"
-                : "rgba(99, 102, 241, 0.14)",
-              color: isDark ? "#FFFFFF" : "#312E81",
+                ? "rgba(52, 211, 153, 0.2)"
+                : "#D1FAE5",
+              color: isDark ? "#6EE7B7" : "#065F46",
               fontWeight: 600,
+            },
+          },
+        },
+      },
+      MuiCheckbox: {
+        styleOverrides: {
+          root: {
+            color: t.textSecondary,
+            "&.Mui-checked": {
+              color: t.primary,
+            },
+          },
+        },
+      },
+      MuiRadio: {
+        styleOverrides: {
+          root: {
+            color: t.textSecondary,
+            "&.Mui-checked": {
+              color: t.primary,
             },
           },
         },
@@ -250,5 +370,6 @@ export function getCosmicTheme(mode: ThemeMode = "light") {
   });
 }
 
-export const cosmicTheme = getCosmicTheme("light");
-export default cosmicTheme;
+export const emeraldTheme = getCosmicTheme("light");
+export const cosmicTheme = emeraldTheme;
+export default emeraldTheme;

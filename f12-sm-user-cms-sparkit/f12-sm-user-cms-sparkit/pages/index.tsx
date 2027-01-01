@@ -14,8 +14,8 @@ function Home() {
         p: 3,
       }}
     >
-      <Paper elevation={2} sx={{ maxWidth: 560, width: "100%", p: 4, borderRadius: 2 }}>
-        <Typography variant="h5" fontWeight={700} color="#039c7f" gutterBottom>
+      <Paper elevation={2} sx={{ maxWidth: 560, width: "100%", p: 4, borderRadius: "22px" }}>
+        <Typography variant="h5" fontWeight={700} color="primary" gutterBottom>
           User CMS — Module Federation 2.0 Remote (user)
         </Typography>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
@@ -28,7 +28,8 @@ function Home() {
           component="a"
           href={mainCmsUrl}
           variant="contained"
-          sx={{ bgcolor: "#039c7f", "&:hover": { bgcolor: "#02826a" }, textTransform: "none" }}
+          color="primary"
+          sx={{ textTransform: "none" }}
         >
           Open Main CMS
         </Button>
